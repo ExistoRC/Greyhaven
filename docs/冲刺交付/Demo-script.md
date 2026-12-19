@@ -1,6 +1,10 @@
 # Greyhaven · The Thirteenth Bell
 
-## Current cut · Three days in town and 27 in the book
+## Bilingual release · 30-second preview
+
+The short preview is distributed separately as `Greyhaven-EN-ZH-30s.mp4`. To try the same game, launch **English.cmd** or **Chinese.cmd**. Press **F2** on the main menu to switch languages. See [controls](../../QUICKSTART.md) for the three-day investigation and the continuation in the book. The timing tables and test receipts below belong to earlier films.
+
+## Earlier walkthrough · Three days in town and 27 in the book
 
 **Greyhaven-month.mp4** runs **154 seconds** at 1280 × 720, 24 fps, H.264. The silent film has English captions over the Simplified Chinese interface. It ships separately from the source. The production copy is `outputs/demo-month/Greyhaven-month.mp4`. All 3,696 frames were decoded for review.
 
@@ -26,7 +30,7 @@ After [Windows setup](../../RUN.md), **Play.cmd** starts the original 04 case. C
 
 **Month.cmd** opens the book selector. Choose **继续我的结案记录** for a completed case or try **闭门点名**, **公开点名** or **余响未止**. These samples save separately. Days 4–30 form nine three-day cycles. Scroll the right page for actions and their costs, check **资源** for supplies, read **旧事** for replies and use **保存与读取** to save, load or undo.
 
-To try a suggestion, choose **另写一句 → 本机提议**. You can leave the question blank or ask about an errand in Chinese. The available leads and their order can change with the case. Review the action before selecting it.
+To try a suggestion, choose **另写一句 → 本机提议**. You can leave the question blank or ask about an errand in English or Chinese. The available leads and their order can change with the case. Review the action before selecting it.
 
 ## Separate live Day 4 test
 
@@ -36,7 +40,7 @@ Run `node experiments/continuation/probe.mjs --verify` from the source root to c
 
 ## Earlier cuts
 
-The 134-second council film, `outputs/demo-council/Greyhaven-council.mp4`, ends after the two hearings and the closing title. The new cut keeps its archive and council comparison and inserts 20 seconds of offline book play before the title.
+The 134-second council film, `outputs/demo-council/Greyhaven-council.mp4`, ends after the two hearings and the closing title. The 154-second cut keeps its archive and council comparison and inserts 20 seconds of offline book play before the title.
 
 ### Earlier archive cut · 114 seconds
 

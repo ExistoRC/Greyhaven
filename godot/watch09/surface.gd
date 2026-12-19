@@ -91,6 +91,9 @@ func label(words:String,x:int,y:int,w:int,h:int,px:=21,color:=PAPER,mid:=false,t
 	a.add_theme_constant_override("line_spacing",5)
 	a.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	a.mouse_filter=MOUSE_FILTER_IGNORE
+	a.set_meta("point",px)
+	a.set_meta("box_height",h)
+	a.set_meta("box_width",w)
 	body.add_child(a)
 	return a
 
@@ -111,6 +114,9 @@ func btn(txt:String,x:int,y:int,w:int,cb:Callable,accent:=false,h:=50,px:=20)->B
 	a.focus_mode=FOCUS_NONE
 	a.mouse_default_cursor_shape=CURSOR_POINTING_HAND
 	a.pressed.connect(cb)
+	a.set_meta("point",px)
+	a.set_meta("box_height",h)
+	a.set_meta("box_width",w)
 	body.add_child(a)
 	return a
 
@@ -222,6 +228,7 @@ func start(page:String)->void:
 	for i in 7:
 		rect(945,355+16*i,360,1,Color("996f47"))
 	label("G R E Y H A V E N      /      1 8 9 7",145,154,710,43,21,SEA,false,true)
+	if page=="menu":btn("中文   /   F2" if g.language.english else "English    /    F2",1080,130,200,g.switch_language,false,46,18).auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
 	label("灰港 · 第十三声钟",140,210,880,103,72,PAPER,false,true)
 	var trial:String={"hall":"市政厅","works":"工厂侧门","cape":"鸦嘴岬"}.get(g.site_trial,"北堤" if g.tide_trial else "")
 	if g.shift_id:trial="三日会商 "+g.shift_id
@@ -561,6 +568,7 @@ func pause(page:String)->void:
 	btn("恢复环境音" if g.silent else "关闭环境音",328,680,184 if d.has("saves") else 379,toggle_audio)
 	if d.has("saves"):btn("开启配乐" if g.score.muted else "关闭配乐",523,680,184,toggle_music)
 	btn(ai_title(),722,680,383,g.open.bind("ai"))
+	btn("中文   /   F2" if g.language.english else "English    /    F2",328,742,777,g.switch_language,false,40,17).auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
 
 func toggle_audio()->void:
 	g.silent=not g.silent

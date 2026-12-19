@@ -80,7 +80,7 @@ func _draw()->void:
 		draw_line(p+Vector2(0,22),r.get_center(),tint,1.5)
 		draw_circle(p+Vector2(0,22),3.,tint)
 		draw_rect(r,Color("101e20ec"))
-		draw_string(font,r.position+Vector2(0,27),Chart.WALK_NAMES[id] if foot else g.NAMES[id],HORIZONTAL_ALIGNMENT_CENTER,114,18,tint)
+		draw_string(font,r.position+Vector2(0,27),tr(Chart.WALK_NAMES[id] if foot else g.NAMES[id]),HORIZONTAL_ALIGNMENT_CENTER,114,15,tint)
 	var body:=screen(g.field.feet,10.)
 	draw_arc(body,10.,0,TAU,32,Color("81f5d3"),3.,true)
 

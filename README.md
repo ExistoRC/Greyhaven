@@ -6,9 +6,14 @@ Copyright © 2026 Manflux万象漫流 · [License map](LICENSE.md) · [Third-par
 
 Before the postman sets out, someone has already signed the return register for the letter he is about to deliver. As the town’s duty archivist, you can change the hour of delivery. You cannot make anyone open the letter, speak on the record or stand beside you at the hearing.
 
-**Spend the first three days in a 3D harbour town, then play the next 27 inside 《未定稿》, the archivist’s book.** The hearing changes what you can do the next morning. If someone answers in public, you can take the record on home visits. If the answer stays behind closed doors, you can take a sealed envelope to arrange a private hearing.
+**Spend the first three days in a 3D harbour town, then play the next 27 inside Unfinished Draft (《未定稿》), the archivist’s book.** The hearing changes what you can do the next morning. If someone answers in public, you can take the record on home visits. If the answer stays behind closed doors, you can take a sealed envelope to arrange a private hearing.
 
-The interface is in Simplified Chinese. All 30 days are playable offline. Start with the [spoiler-free controls](QUICKSTART.md) or use the English walkthrough below.
+**English and Simplified Chinese · English.cmd / Chinese.cmd**  
+All 30 days are playable offline. Press **F2** on the main menu to switch languages. Both versions share your progress. On first launch, **Play.cmd** defaults to Simplified Chinese for Chinese system locales and English elsewhere. Generated replies and earlier saved quotations can retain their original language.
+
+使用 **Chinese.cmd** 以简体中文启动，或在主菜单按 **F2** 切换语言。两个版本共用存档。前三日在港镇探索，听证结束后点击「翻到下一页」，继续书中的二十七天。
+
+Start with the [spoiler-free controls](QUICKSTART.md) or use the English walkthrough below.
 
 ## Play on Windows x64
 
@@ -21,37 +26,37 @@ npm test
 
 | Start here | Command | What opens |
 | --- | --- | --- |
-| **Play.cmd** | `npm start` | The original 04 investigation. Choose **略过序章，径入档案馆** to begin at the letter. After the hearing, choose **翻到下一页** to carry your history into Day 4. |
-| **Month.cmd** | `npm run month` | The book selector. Start with a sample or continue your own completed case with **继续我的结案记录**. |
+| **Play.cmd** | `npm start` | The original 04 investigation. Choose **Start in the archives** to begin at the letter. After the hearing, choose **Next Page** to carry your history into Day 4. |
+| **Month.cmd** | `npm run month` | The book selector. Start with a sample or continue your own completed case with **Continue My Case Record**. |
 | **Shift.cmd** | `npm run shift` | The 09B council comparison, with its own save on the morning of Day 3. |
 
 Use one installation at a time. The local world service listens on loopback port 47847. Keep saves with the installation that wrote them. The source edition uses built-in sound effects. The separate local rehearsal includes the soundtrack. See [setup notes](RUN.md).
 
 ## Turn the page
 
-**Month.cmd** and **文字续篇** on the main menu both open the selector. The three sample books start after a private hearing (**闭门点名**), a public hearing (**公开点名**) or an unanswered roll call (**余响未止**). Each sample keeps its own progress. Your own book inherits the hearing result, delivery history, remaining ink and earlier losses. Playing a continuation leaves the original 3D case intact.
+**Month.cmd** and **The book** on the main menu both open the selector. The three sample books start after a private hearing (**Behind Closed Doors**), a public hearing (**Open Roll Call**) or an unanswered roll call (**The Lingering Echo**). Each sample keeps its own progress. Your own book inherits the hearing result, delivery history, remaining ink and earlier losses. Playing a continuation leaves the original 3D case intact.
 
-November 1–27 covers Days 4–30 in **nine three-day cycles**. Each opens with a new entry under **旧事**. Scroll the two pages independently. Read the scene on the left, then check the time and cost beside each action on the right. A morning job may earn a meal ticket but cost you the noon post. You can also wait and see what happens without you. Some choices end the story early.
+November 1–27 covers Days 4–30 in **nine three-day cycles**. Each opens with a new entry under **Journal**. Scroll the two pages independently. Read the scene on the left, then check the time and cost beside each action on the right. A morning job may earn a meal ticket but cost you the noon post. You can also wait and see what happens without you. Some choices end the story early.
 
-- **资源** shows the current cycle, ink, meal tickets and visitors who have arrived. **旧事** records decisions, letters and replies.
-- **另写一句 → 本机提议** finds an available errand offline for free. Leave the line blank or ask a question in Chinese using up to 120 characters. Try **匿名补薪条可以托谁转交？** (“Who could pass on an anonymous wage claim?”) on Day 4. Review the proposed action and its cost. Only selecting the action commits it. A messenger’s reply can arrive the next morning.
-- **保存与读取** lets you save the current page, load it or step back repeatedly with **撤回上一步**. Undo also covers saves, overwrites and loads. **Esc** returns from a panel or closes the book.
+- **Supplies** shows the current cycle, ink, meal tickets and visitors who have arrived. **Journal** records decisions, letters and replies.
+- **Ask the book → Local suggestion** finds an available errand offline for free. Leave the line blank or ask a question in English or Chinese using up to 120 characters. Try **Who could pass on an anonymous wage claim?** (匿名补薪条可以托谁转交？) on Day 4. Review the proposed action and its cost. Only selecting the action commits it. A messenger’s reply can arrive the next morning.
+- **Save / Load** lets you save the current page, load it or step back repeatedly with **Undo last step**. Undo also covers saves, overwrites and loads. **Esc** returns from a panel or closes the book.
 
 ## Optional live request in the book
 
 To enable SubQ, set **`SUBQ_API_KEY`** in the local backend environment before starting the launcher. Restart the local service if it is already running. Keep the key out of the game client, questions, recordings and repository.
 
-Open **另写一句 → 实时推演** to review what would be sent. Only **只发送这一次** authorizes a single request. SubQ receives the fictional history of this run, character and town records, available leads and your question. The request excludes the raw save and previous chats. Avoid personal details. The provider may retain the request and charge for it even if it fails. A reply can take several minutes.
+Open **Ask the book → Live deduction** to review what would be sent. Only **Send once only** authorizes a single request. SubQ receives the fictional history of this run, character and town records, available leads and your question. The request excludes the raw save and previous chats. Avoid personal details. The provider may retain the request and charge for it even if it fails. A reply can take several minutes.
 
 Savant can recommend an available errand and cite a record. The game checks the selection and source ID and, for a referral, the messenger’s connections. You still decide whether to act. The free local option remains available.
 
 **What we tested.** In [one separate live Day 4 test](experiments/continuation/README.md), we asked who could carry an anonymous wage claim after a fictional private hearing. The game accepted the proposed messenger. The test then took that action locally and recorded a reply on Day 5. The [receipt](experiments/continuation/receipt.json) records 15,207 input tokens, 1,274 output tokens and 22.252 seconds for that single request. To check the recorded choice and its consequences offline, run `node experiments/continuation/probe.mjs --verify` after installing dependencies.
 
-The [guide to the 154-second English demo](docs/冲刺交付/Demo-script.md) identifies the source of each scene. The gameplay was captured offline. The Day 4 suggestion on screen came from local matching. Both the captures and the separate Day 4 test predate the final Chinese text revisions. The earlier 09 council data and archive result below come from separate tests.
+The bilingual release has a separate 30-second preview. The [guide to the earlier 154-second English demo](docs/冲刺交付/Demo-script.md) identifies the source of each scene. The gameplay was captured offline. The Day 4 suggestion on screen came from local matching. Both the captures and the separate Day 4 test predate the final Chinese text revisions. The earlier 09 council data and archive result below come from separate tests.
 
 ## Compare two recorded council decisions in 09
 
-Start **Shift.cmd**. In **打开会商记录**, compare **合读全镇卷** and **合读三人卷**. Each is a recorded Savant decision. Use **看出处** to inspect the citations and **照单办理，谁来付钱？** to simulate both bills without advancing the clock. Choose **采用这份提议**, open the two letters with **R** and inspect Otto's request with **G**. To switch decisions, leave the menus and use **Esc → 保存与读档 → 上次关键行动前** before doing another consequential action. Use the 09A or 09C launcher and **合读索引选页** to discover the optional courier.
+Start **Shift.cmd**. In **Open council log**, compare **Combined full-town dossier** and **Combined trio dossier**. Each is a recorded Savant decision. Use **Show sources** to inspect the citations and **Follow all petitions—who pays?** to simulate both bills without advancing the clock. Choose **Adopt this proposal**, open the two letters with **R** and inspect Otto's request with **G**. To switch decisions, leave the menus and use **Esc → Save / Load → Before last key action** before doing another consequential action. Use the 09A or 09C launcher and **Indexed page selection** to discover the optional courier.
 
 For the same empty-house history, the 104,057-token town request and 3,249-token three-person request changed both letters. Under a fixed policy the engine charged residents seven and two pence respectively. The difference was Otto’s. Players can respond differently or decline. The referee can verify a route for anonymous relief, but only the player can take it to the post office.
 
@@ -70,7 +75,7 @@ The replay reconstructs the recorded inputs, checks their fingerprints and regra
 
 ## The separate archive check in the 3D investigation
 
-When the delivery report arrives, return to the archive desk. Open the ledger with **B** and choose **查档**. Inspect the consent screen for free or go back to the manual ledger. For an optional live check, configure `SUBQ_API_KEY` in the local backend environment before launch and approve one potentially billable request. Never put a credential in a client, recording or repository.
+When the delivery report arrives, return to the archive desk. Open the ledger with **B** and choose **Archives**. Inspect the consent screen for free or go back to the manual ledger. For an optional live check, configure `SUBQ_API_KEY` in the local backend environment before launch and approve one potentially billable request. Never put a credential in a client, recording or repository.
 
 The backend checks model availability, then sends nine fictional records and the reconciliation question. The archive request excludes player conversations and saves. The game checks the four supporting document IDs, total and share count before showing a verified result. A failed check leaves the manual route available. You still enter the count, obtain testimony, invite a claimant and choose who can hear the case. Live character conversations, where enabled, have separate consent and may send dialogue and relevant character context.
 
@@ -84,13 +89,13 @@ On December 19 we called the game’s `checkArchive` function directly against t
 <summary>Walkthrough with puzzle answers and ending choices</summary>
 
 1. Press **F**. Identify the wax seal (**辨认火漆**), dim the light (**压低灯光**), trace the pattern (**拓记蜡**), turn to the address (**翻到地址**) and read the perforation (**查读市政**).
-2. Wait for the copies with the watch (**拨表静候 → 原地等副联**). Identify the return signature dated before dispatch (**签上了退回**). Move delivery to **上午十点**. Close each report with **Esc** to return to the street. Repeat **B → 拨动怀表** for the next three events. Following the postman on foot is optional.
-3. At the archive desk open **B**. You can inspect the Savant consent page and select **返回手动**. Press **Esc** to return to the street and **Q** to face Lin (**林**). Walk into range and press **E**. Ask about verifying the wages (**核实工钱**). Press **Esc** and reopen the ledger with **B**. Enter **13** and submit (**提交账目**).
+2. Wait for the copies with the watch (**拨表静候 → 原地等副联**). Identify the return signature dated before dispatch (**签上了退回**). Move delivery to **10:00 AM**. Close each report with **Esc** to return to the street. Repeat **B → Turn Watch & Await Delivery** for the next three events. Following the postman on foot is optional.
+3. At the archive desk open **B**. You can inspect the Savant consent page and select **Audit by hand**. Press **Esc** to return to the street and **Q** to face Lin (**林**). Walk into range and press **E**. Ask about verifying the wages (**核实工钱**). Press **Esc** and reopen the ledger with **B**. Enter **13** and submit (**提交账目**).
 4. Use the map and the suggested questions to speak to Hermann about roll call and Grace about the soup. Their evidence gives you a way to establish the name without spending the ink on it.
 5. In the book recheck the old ledger (**再查一次旧账**), wait for the parish (**等教区**), keep the papers with the witness (**只把材料**), then send Edward a handwritten invitation (**把手写请柬**).
-6. Return to the archive desk. Choose a closed hearing (**关上门**) or open it to the town (**敞开大门**). From the ending choose **读取检查点 → 主持点名前 → 读取 → 确认读取** to try the other door. An incomplete investigation can leave the case unresolved.
+6. Return to the archive desk. Choose a closed hearing (**关上门**) or open it to the town (**敞开大门**). From the ending choose **Load Checkpoint → Before taking roll call → Load → Confirm load** to try the other door. An incomplete investigation can leave the case unresolved.
 
 </details>
 
-From the street press **Esc → 保存与读档**. You have three manual slots, decision checkpoints and a return point created before loading. The game also records progress as you act. Save before experimenting. Loading cancels pending proposals and returns online conversation to local mode. Each successful manual save also attempts a separate database backup in the same data directory. If the original SQLite file is unreadable at startup, the game can open a recovery copy while retaining the original. Keep another copy on a separate drive to guard against disk loss.
+From the street press **Esc → Save / Load**. You have three manual slots, decision checkpoints and a return point created before loading. The game also records progress as you act. Save before experimenting. Loading cancels pending proposals and returns online conversation to local mode. Each successful manual save also attempts a separate database backup in the same data directory. If the original SQLite file is unreadable at startup, the game can open a recovery copy while retaining the original. Keep another copy on a separate drive to guard against disk loss.
 

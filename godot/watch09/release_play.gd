@@ -95,6 +95,7 @@ func run()->void:
 	if not press("保存与读档") or not press("读取") or not press("确认读取") or not await settle():return
 	if not check(g.page=="" and g.data.marks.is_empty() and g.data.saves.any(func(x):return x.id=="back"),"Manual rewind"):return
 	print("MANUAL SAVE + RESTORE PASS")
+	await shot("street")
 	await record_view()
 	key(KEY_F)
 	await shot("letter")

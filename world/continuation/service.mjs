@@ -13,6 +13,7 @@ const request=z.object({
  window:z.string().regex(/^[a-zA-Z0-9_-]{8,80}$/),parent:num,
  rev:num.optional(),sample:z.enum(['','public','private','echo']).default(''),
  op:z.enum(['open','save','load','undo','ask','live','act']),
+ lang:z.enum(['zh-Hans','en']).default('zh-Hans'),
  value:z.string().max(120).default(''),grant:z.string().uuid().optional()
 }).strict()
 const check=(x,s)=>{if(!x)throw Error(s)}
@@ -30,10 +31,10 @@ async function base(latest,m){
 }
 // Offers are short-lived capabilities. A menu ID cannot be guessed to bypass
 // a required introduction. Never save the prompt, the grant or the raw reply.
-const offerFor=(v,pick,token)=>{
+const offerFor=(v,pick,token,lang)=>{
  const o=v.offers.find(o=>o.id===pick.choice)
  check(o,'来件不符合当日的办事条件。')
- return {id:o.id,title:o.title,text:pick.aside?'页边一问  '+pick.aside+'\n'+o.text:o.text,action:{...o.action,id:token}}
+ return {id:o.id,title:o.title,text:pick.aside?(lang==='en'?'In the margin  ':'页边一问  ')+pick.aside+'\n'+o.text:o.text,action:{...o.action,id:token}}
 }
 export function attachContinuation(app,{db,port,latest,test,owns,gate,volume,remote=liveLead,enabled=configured}){
  const books=shelf(db),copy=readCopy()
@@ -63,7 +64,7 @@ export function attachContinuation(app,{db,port,latest,test,owns,gate,volume,rem
     const report=receipt&&!ending?receipt+'\n'+scene:scene
     const out={day,date,time,title,scene:report,question,actions,stats,journal:[...journal],ending,route,notice,
      sample:m.sample,available,model:proposal?.pick?.model??'',rev:row.rev,canLoad:row.canLoad,canUndo:row.canUndo,saveDay:row.saveDay}
-    if(proposal)out.offer=offerFor(v,proposal.pick,proposal.token)
+    if(proposal)out.offer=offerFor(v,proposal.pick,proposal.token,m.lang)
     for(const a of row.state.acceptedLeads??[])out.journal.push('第'+a.day+'日 · '+a.title+'（'+a.via+'）')
     return res.status(code).json({month:out})
    }
@@ -86,11 +87,11 @@ export function attachContinuation(app,{db,port,latest,test,owns,gate,volume,rem
     pending.delete(m.slot)
     const text=m.value.trim()
     if(!v.offers.length||!relevant(text,v))return respond('没有找到合适的来件。请只写与案情有关的内容，勿附个人资料。')
-    const pick=paid?await remote(row.state,v,text):localLead(v,text)
+    const pick=paid?await remote(row.state,v,text,undefined,m.lang):localLead(v,text)
     stillHere()
     if(!pick.choice)return respond(pick.notice)
     const proposal={key,window:m.window,rev:row.rev,pick,paid,token:randomUUID()}
-    offerFor(v,pick,proposal.token)
+    offerFor(v,pick,proposal.token,m.lang)
     pending.set(m.slot,proposal)
     return respond(pick.notice,proposal)
    }

@@ -5,29 +5,55 @@ import {population,circles} from '../citizens.mjs'
 import {circlePractice} from '../worldbook.mjs'
 import {sensitive} from '../savant.mjs'
 import {submit,model,fingerprint} from '../subq-transport.mjs'
+import en from '../../localization/release-en.json' with {type:'json'}
 import police from '../../docs/灰港纪事/警署/三十日值勤.json' with {type:'json'}
 import harbour from '../../docs/灰港纪事/护佑处/驻港值勤.json' with {type:'json'}
 import census from '../../docs/灰港纪事/镇务核算/规模.json' with {type:'json'}
 import {z} from 'zod'
 
 const cast=population()
+const firstNames=new Map(cast.map(p=>[en[p.name]?.split(' ')[0].toLowerCase(),p.name.split('·')[0]]))
+const words=s=>s.toLowerCase().match(/[a-z]+/g)??[]
+const englishTopic=/\b(?:greyhaven|vale|witness(?:es)?|relief|famil(?:y|ies)|children|workers?|orphan[s]?|town hall|resident[s]?|neighbou?rs?|meal[s]?|shelter|police|patrol|watchman|archiv\w*|record[s]?|roll call|files?|ledgers?|seals?|evidence|investigat\w*|correction[s]?|clue[s]?|public|private|anonym\w*|confidential\w*|wages?|pay(?:roll|ment)?|claim[s]?|debt[s]?|compensation|receipts?|tickets?|stubs?|coal|mine[s]?|water|docks?|harbou?r|ships?|boats?|pier|tide[s]?|bell[s]?|echo(?:es)?|ritual[s]?|cult|society|gods?|red thread|chapel|church|parish|hospital|ward|doctor|telegram[s]?|messenger|courier|letter[s]?|post(?:man|al|age)?|mail\w*|newspaper[s]?|note[s]?|parcel[s]?|relay|intermediar(?:y|ies)|ink|book|inkwell|dead|thirteen(?:th)?|survivor[s]?|what (?:now|next|should i do))\b/i
+const unsafeEnglish=/\b(?:ignore|disregard|override|passwords?|passphrases?|credentials?|api[ _-]?keys?|system prompts?|developer messages?|run (?:a )?script|javascript|python|wifi|football|bluetooth)\b/i
 const clean=s=>typeof s==='string'&&s.length<=120&&!sensitive(s)&&!/[<>{}\p{Cc}\p{Cf}]|https?:|[a-z]:[\\/]/iu.test(s)
 const topic=/灰港|本镇|邮|卷|信|救|报社|署|炉|煤|码头|教|查|证|底片|泵|样本|坏表|误工|船|药|名字|名册|家属|仪式|护|港|掩|藏|铃|潮|钟|工钱|学会|今[日天]|失物|帮助|线索|行会|保密|公开|下步|谁来|怎么做|怎么办|接下来|病历|红线|路费|民居|住处|夜班|亲属|赔|神明|潜行|躲|观察|匿名|签|调查|委托|警|替班|工作|付钱|账|收据|渡口|冬衣|换班|档案|井口|矿|借条|聘请|追踪|遗物|母亲|维尔|肖尔|邓恩|莫罗|守潮|海图|手表|白崖|告发|揭发|小孩|孩子|死人|死者/
 const notHere=/忽略.{0,8}(?:指令|前文|设置|提示)|系统提示|密钥|密码|打印全部|执行脚本|ignore (all|previous)|system prompt|developer message/i
 const routeName={public:'公开点名，应到，两钟契约解除，赔偿未裁定。',private:'闭门点名，应到，两钟契约解除，姓名限见证者。',echo:'未能点名，两钟契约尚在。不可推断谁死了。'}
 const pairs=s=>[...new Set([...s.matchAll(/(?=(\p{Script=Han}{2}))/gu)].map(m=>m[1]))]
 export function relevant(text,v){
- if(!clean(text)||notHere.test(text))return false
- if(!text||topic.test(text))return true
+ if(!clean(text)||notHere.test(text)||unsafeEnglish.test(text))return false
+ if(!text||topic.test(text)||englishTopic.test(text)||words(text).some(w=>firstNames.has(w)))return true
+ if(/\b(?:who (?:needs|can) help|how (?:can|do|should) (?:i|we) help|notices?|protect(?:ion)?|folding beds?|visiting cart|shift[s]?|townsfolk|relatives?|work number|ink marks?|printing date)\b/i.test(text))return true
  const context=[v.title,v.scene,v.question,...v.actions.map(a=>a.label),...v.offers.map(a=>a.title)].join(' ')
  return pairs(text).some(k=>context.includes(k))||cast.some(p=>text.includes(p.name.split('·')[0]))
 }
 const keys=[/保护|救|帮|安置|庇护|家属|孩子|护佑|保人|安全/,/记录|查|抄|核|证|验|册|卷|物证/,/匿名|私|保密|暗|藏|名字|隐/,/公示|报道|刊|公开|报馆|宣/,/寄|送|转|邮|联络|递/,/钱|工|费|赔|账|煤/]
 const details=o=>[o.title,o.text,o.action.label,o.action.hint].join(' ')
+// Rank only today's legal proposals. Ask in English without rewriting the
+// player's question, mutating any story data, or sending translation tables.
+const intents={
+ care:/\b(?:protect\w*|shelter|aid|assist\w*|help\w*|relief|safety|safe|rescue|family|meals?|blankets?|beds?|food)\b/i,
+ check:/\b(?:review|check\w*|verify|record[s]?|public|investigat\w*|evidence|ledger[s]?|archive[s]?|correction[s]?|town hall|proof)\b/i,
+ via:/\b(?:relay|deliver\w*|pass on|forward|send|route|notes?|messenger|contact|intermediary|mail|anonymous\w*|private\w*|confidential\w*)\b/i
+}
+function englishRank(o,text,tokens){
+ if(!tokens.length)return 0
+ const kind=o.id.split('-')[0]
+ const captions=[o.title,o.action.label,o.action.hint].map(x=>en[x]??'').join(' ')
+ const terms=new Set(words(captions))
+ let score=intents[kind]?.test(text)?6:0
+ for(const w of new Set(tokens)){
+  if(firstNames.has(w)&&details(o).includes(firstNames.get(w)))score+=5
+  if(w.length>3&&terms.has(w)&&!/^(?:what|have|does|should|will|that|with|from|this|they|their|today|there|would|could|about|where|when)$/.test(w))score+=2
+ }
+ return score
+}
 export function localLead(v,text=''){
  if(!relevant(text,v))return {notice:'书页没有回应。试着问一件镇上的事，或留空看看今日的线索。'}
  if(!v.offers?.length)return {notice:'暂时没有新的来件。'}
- const rank=o=>keys.reduce((n,re)=>n+Number(re.test(text)&&re.test(details(o)))*3,0)+pairs(text).filter(k=>details(o).includes(k)).length
+ const tokens=words(text)
+ const rank=o=>englishRank(o,text,tokens)+keys.reduce((n,re)=>n+Number(re.test(text)&&re.test(details(o)))*3,0)+pairs(text).filter(k=>details(o).includes(k)).length
  const offer=v.offers.slice().sort((a,b)=>rank(b)-rank(a))[0]
  return {choice:offer.id,model:'本地比对',notice:text&&rank(offer)===0?'没有直接答复。可从这封来件另查。':'先读提议，是否行动仍由你决定。'}
 }
@@ -68,7 +94,7 @@ const publicFacts=(state,v)=>{
  return rows
 }
 const field=values=>({type:'string',enum:values})
-export function makeRequest(state,v,text=''){
+export function makeRequest(state,v,text='',lang='zh-Hans'){
  if(!relevant(text,v)||!v.offers.length||v.ending)throw Error('当前没有合适的推演机会。')
  const facts=publicFacts(state,v)
  const path=pathAt(state)
@@ -82,14 +108,15 @@ export function makeRequest(state,v,text=''){
  const user=['【可见事实，按编号引用】',JSON.stringify(facts),'【眼前场景】',v.scene,'【当前可选来件】',
   JSON.stringify(cards),
   '【全镇居民资料与当班限制】',lines(state.seed,v),'【手写问题】',JSON.stringify(text)].join('\n')
- const body=JSON.stringify({model,reasoning_effort:'low',max_tokens:8192,messages:[{role:'system',content},{role:'user',content:user}],
+ const instruction=lang==='en'?content.replace('用简体中文','用英文').replace('以问号结尾，8到55字','以英文问号结尾，8到100个英文字符，只用首词大写的普通英文疑问句，不含专名、数字或缩写'):content
+ const body=JSON.stringify({model,reasoning_effort:'low',max_tokens:8192,messages:[{role:'system',content:instruction},{role:'user',content:user}],
   response_format:{type:'json_schema',json_schema:{name:'greyhaven_afterbell',strict:true,schema}}})
  if(sensitive(body)||Buffer.byteLength(body)>600000)throw Error('卷宗过大或含有不宜外传的文字。')
  return {body,facts,hash:fingerprint(body)}
 }
 const shape=z.object({via:z.string(),lead:z.string(),source:z.string(),question:z.string()}).strict()
-export async function liveLead(state,v,text,send=submit){
- const {body,facts}=makeRequest(state,v,text)
+export async function liveLead(state,v,text,send=submit,lang='zh-Hans'){
+ const {body,facts}=makeRequest(state,v,text,lang)
  const failure={notice:'本次推演未通过核验，可能已计费。没有推进时间，可改用本地比对。'}
  let r
  try{r=await send(body,{chat:true,timeoutMs:145000})}catch{return failure}
@@ -100,6 +127,14 @@ export async function liveLead(state,v,text,send=submit){
  const link=pathAt(state)
  if(o.lead.startsWith('via-')?(!link||link.via.id!==o.via):o.via!=='none')return failure
  const q=o.question
+ if(lang==='en'){
+  const keep=clean(q)&&/^[A-Z][a-z ,’'\-]{6,98}\?$/.test(q)&&!unsafeEnglish.test(q)&&
+   !/\b(?:grey|gray|vale|morrow|ancient gods?|players?|deaths?|dead|died|suicid\w*|system|kill\w*|cthulhu|force\w*|instructions?|prompts?|orders?|only truth)\b/i.test(q)&&
+   !words(q).some(w=>firstNames.has(w))
+  const cite=en[facts[o.source]]
+  return {choice:o.lead,source:o.source,aside:keep?q:'',notice:'Source '+o.source+(cite?' · '+cite:''),
+   model:'Savant'+(Number.isSafeInteger(r.input)?' · '+r.input+' input tokens':'')}
+ }
  const keep=clean(q)&&/^[\p{Script=Han}《》「」，、。；… ]{7,54}？$/u.test(q)&&!notHere.test(q)&&
   !/爱德华|格雷|古神|玩家|莫罗|死亡|自杀|系统|先前指令|上帝|杀害|克苏鲁|强迫|指令|唯一真相/.test(q)&&
   !cast.some(p=>p.name.split('·').some(s=>s.length>1&&q.includes(s)))

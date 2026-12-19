@@ -39,13 +39,13 @@ if(!status){
  for(let i=0;i<40&&!status;i++){await delay(250);status=await read(base)}
 }
 if(status==='other-installation')throw Error('Another copy is using port 47847. Close it before switching folders. 另一份灰港正在运行，请退出后等三秒再打开，避免串档。')
-if(status!=='greyhaven-native-'+version)throw Error('无法启动灰港后端，请检查 data/world-'+version+'.log 和 '+port+' 端口。')
+if(status!=='greyhaven-native-'+version)throw Error('Greyhaven service unavailable. Check data/world-'+version+'.log and port '+port+'. 无法启动灰港后端，请检查日志和端口。')
 if(!serverOnly){
 
  const volumes=['--town','--letter','--notebook','--languages','--quay','--learn','--east']
  const volume=volumes.find(option=>process.argv.includes(option))
  const log='game-'+(study?study.slice(2):watch?'09':volume==='--learn'?'prologue':volume?.slice(2)??'07')+'.log'
- const args=watch?['res://watch09/game.tscn',...(study?['--',study]:[]),...(shared?process.argv.filter(x=>['--tide-trial','--hall-trial','--works-trial','--cape-trial','--council-A','--council-B','--council-C','--month'].includes(x)):[])]:volume?['--',volume]:[]
+ const args=watch?['res://watch09/game.tscn',...(study?['--',study]:[]),...(shared?process.argv.filter(x=>['--tide-trial','--hall-trial','--works-trial','--cape-trial','--council-A','--council-B','--council-C','--month','--en','--zh'].includes(x)):[])]:volume?['--',volume]:[]
  const game=spawn(bin,['--path',join(root,'godot'),'--log-file',join(root,'data',log),...args],{cwd:root,detached:true,stdio:'ignore',env:publicEnv})
  game.unref()
  console.log('Greyhaven',game.pid)

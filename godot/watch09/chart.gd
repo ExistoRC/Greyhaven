@@ -74,7 +74,7 @@ func _draw() -> void:
 		draw_line(p,q,color,1.35)
 		draw_circle(p,4,color)
 		draw_rect(Rect2(q-Vector2(51,16),Vector2(102,32)),Color("385050") if focus==key else Color("112425"))
-		draw_string(font,Vector2(q.x-51,q.y+7),names[key],HORIZONTAL_ALIGNMENT_CENTER,102,18,color)
+		draw_string(font,Vector2(q.x-51,q.y+7),tr(names[key]),HORIZONTAL_ALIGNMENT_CENTER,102,14,color)
 	var me:=plot(feet)
 	var dir:=Vector2(0,-1).rotated(-heading)
 	draw_circle(me,8.,Color("133438"))

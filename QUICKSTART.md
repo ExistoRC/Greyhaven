@@ -1,32 +1,36 @@
 # Greyhaven · The Thirteenth Bell
 
-**Spoiler-free controls for the Chinese edition**
+**Spoiler-free controls · English and Simplified Chinese**
+
+Choose **English.cmd** or **Chinese.cmd**. Press **F2** at the main menu to change the language without starting a new case. **Play.cmd** follows the system language on first use.
+
+使用 **Chinese.cmd** 启动简体中文版，或在主菜单按 **F2** 切换界面语言。两种语言共用存档。
 
 Follow [RUN.md](RUN.md) for setup. All three routes work offline.
 
 | Choose | To start |
 | --- | --- |
-| **Play.cmd** | Play Days 1–3 in 3D. After the hearing, click **翻到下一页** to continue inside the book for Days 4–30. |
-| **Month.cmd** | Go straight to the book selector. Choose any **样卷** for an independent sample, or **继续我的结案记录** if you have finished your own investigation. |
+| **Play.cmd** | Play Days 1–3 in 3D. After the hearing, click **Next Page** (翻到下一页) to continue inside the book for Days 4–30. |
+| **Month.cmd** | Go straight to the book selector. Choose any **Standalone sample** (样卷) for an independent sample, or **Continue My Case Record** (继续我的结案记录) if you have finished your own investigation. |
 | **Shift.cmd** | Try the 09 council comparison in a separate Day 3 save. |
 
 ## In the book
 
-Select **文字续篇** from the main menu or launch **Month.cmd**. The samples are **闭门点名**, **公开点名** and **余响未止**. Each remembers your progress separately from your own case.
+Select **The book** (文字续篇) from the main menu or launch **Month.cmd**. The samples are **Behind Closed Doors** (闭门点名), **Open Roll Call** (公开点名) and **The Lingering Echo** (余响未止). Each remembers your progress separately from your own case.
 
 1. Read the left page. Scroll on the right to see all choices. Check the time and cost before clicking an action. Only actions advance the story here.
-2. Open **资源** to check your ink, meal tickets and current cycle. The 27 days form **nine three-day cycles**. Read **旧事** for each cycle’s opening note and later replies.
-3. Try **另写一句 → 本机提议** for a free local suggestion. Leave the field blank or type a question in Chinese, up to 120 characters. **Enter** also requests a local suggestion. Click the proposed action to accept, or **回到正文** to keep looking.
-4. Under **保存与读取**, use **保存此页** to save, **读取存档** to load or **撤回上一步** to undo. You can undo repeatedly, including a save or load. **Esc** goes back or closes the book.
+2. Open **Supplies** (资源) to check your ink, meal tickets and current cycle. The 27 days form **nine three-day cycles**. Read **Journal** (旧事) for each cycle’s opening note and later replies.
+3. Try **Ask the book → Local suggestion** (另写一句 → 本机提议) for a free local suggestion. Leave the field blank or type a question in English or Chinese, up to 120 characters. **Enter** also requests a local suggestion. Click the proposed action to accept, or **Back to text** (回到正文) to keep looking.
+4. Under **Save / Load** (保存与读取), use **Save this page** (保存此页) to save, **Load save** (读取存档) to load or **Undo last step** (撤回上一步) to undo. You can undo repeatedly, including a save or load. **Esc** goes back or closes the book.
 
-**Optional online play.** Set `SUBQ_API_KEY` in the local backend environment before launching. In **另写一句**, **实时推演** opens a preview. **只发送这一次** authorizes one SubQ request with your question and fictional case, character and town records. It excludes raw saves and previous chats. Avoid personal details. SubQ may retain the request and charge even if it fails. You decide whether to take the suggested action.
+**Optional online play.** Set `SUBQ_API_KEY` in the local backend environment before launching. In **Ask the book** (另写一句), **Live deduction** (实时推演) opens a preview. **Send once only** (只发送这一次) authorizes one SubQ request with your question and fictional case, character and town records. It excludes raw saves and previous chats. Avoid personal details. SubQ may retain the request and charge even if it fails. You decide whether to take the suggested action.
 
 ## Your first few minutes in 3D
 
-Start **Play.cmd**. Choose **略过序章，径入档案馆** to begin at the desk or **续查旧卷** to continue.
+Start **Play.cmd**. Choose **Start in the archives** (略过序章，径入档案馆) to begin at the desk or **Resume case** (续查旧卷) to continue.
 
 1. Press **F** by the letter. Inspect both sides and try the lamp. A report opens after three findings.
-2. Follow the postman or press **C** and choose **原地等副联** to wait for copies where you stand.
+2. Follow the postman or press **C** and choose **Wait here for duplicate** (原地等副联) to wait for copies where you stand.
 3. Compare the records when they appear. Reopen them with **B** from the street. The mailbag closes at **09:41**. Leave more than two game minutes if you want to spend ink.
 
 **In the 3D investigation**, reading the book takes game time. Opening the watch pauses it. Waiting or speeding up can cross a deadline and close choices. Read the next event before advancing.
@@ -41,12 +45,12 @@ Press **Esc** to close a report or panel before using these keys.
 | Q · M | Face your lead or travel by map |
 | E | Face someone nearby and choose a conversation prompt |
 | B · J | Open the book or review your notes |
-| G → 主案 | Return to the main lead from side cases |
+| G → Main case (主案) | Return to the main lead from side cases |
 | R | Read incoming requests |
-| Esc → 保存与读档 | Pause and save or load a checkpoint |
+| Esc → Save / Load (保存与读档) | Pause and save or load a checkpoint |
 
-If someone refuses, check **G → 主案** for another lead. At **查档 · Savant（可选）**, choose **返回手动核账** to stay offline. Sending an archive request may incur a charge.
+If someone refuses, check **G → Main case** (G → 主案) for another lead. At **Audit · Savant (optional)** (查档 · Savant（可选）), choose **Audit by hand** (返回手动核账) to stay offline. Sending an archive request may incur a charge.
 
 ## Compare the 09 council plans
 
-Start **Shift.cmd**. Select **打开会商记录**, compare the recorded options along the top and choose **采用这份提议**. Try **R** for today's letters and **G** for the note. **U** returns to the proposals. To compare choices, load **上次关键行动前** before making another important decision. **拼接回放** combines recorded votes from separate requests.
+Start **Shift.cmd**. Select **Open council log** (打开会商记录), compare the recorded options along the top and choose **Adopt this proposal** (采用这份提议). Try **R** for today's letters and **G** for the note. **U** returns to the proposals. To compare choices, load **Before last key action** (上次关键行动前) before making another important decision. **Spliced replay** (拼接回放) combines recorded votes from separate requests.

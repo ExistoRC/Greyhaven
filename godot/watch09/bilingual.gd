@@ -1,0 +1,174 @@
+extends Node
+
+# English is a view of the existing save. Godot keeps the original strings on
+# the controls, so selection, receipts, playback and the server use canonical IDs.
+var english:=false
+var words:Dictionary={}
+var english_resource:=Translation.new()
+var buckets:Dictionary={}
+var formats:Array=[]
+var han:=RegEx.create_from_string("[一-龥]")
+var dates:=RegEx.create_from_string("(10|11)\\s*月\\s*([0-9]{1,2})\\s*日")
+var day:=RegEx.create_from_string("第\\s*(\\d+)\\s*日")
+var stamp:=RegEx.create_from_string("([23]\\d) 日\\s+([0-9]{2}:[0-9]{2})")
+var cache:Dictionary={}
+var controls:Array[WeakRef]=[]
+var audit:=false
+var interval:=0.
+var test_mode:=false
+var prefs:="user://greyhaven-language.cfg"
+
+func _ready()->void:
+	var args:=OS.get_cmdline_user_args()
+	test_mode="--watch-test" in args
+	audit="--audit-en" in args
+	var cfg:=ConfigFile.new()
+	if not test_mode and cfg.load(prefs)==OK:english=cfg.get_value("display","english",false)
+	elif not test_mode:english=not OS.get_locale_language().begins_with("zh")
+	if "--en" in args:english=true
+	if "--zh" in args:english=false
+	var table=JSON.parse_string(FileAccess.get_file_as_string("res://../localization/release-en.json"))
+	if not table is Dictionary or table.size()<4000:
+		english=false
+		push_error("English display pack unavailable")
+		return
+	words=table
+	english_resource.locale="en"
+	var spec:=RegEx.create_from_string("%(?:[0-9.]*)([sdf])|\\{\\w+\\}")
+	for entry in words:
+		var key:String=entry
+		var val:String=words[key]
+		english_resource.add_message(key,val)
+		var argspec:=spec.search_all(key)
+		if not argspec.is_empty():
+			var fmt:="^"
+			var start:=0
+			var tokens:Array=[]
+			for m in argspec:
+				fmt+="\\Q"+key.substr(start,m.get_start()-start)+"\\E"
+				fmt+="(.{1,260}?)" if m.get_string(1) not in ["d","f"] else "([0-9.]+)"
+				start=m.get_end()
+				tokens.append(m.get_string())
+			fmt+="\\Q"+key.substr(start)+"\\E$"
+			formats.append([RegEx.create_from_string(fmt),tokens,val])
+			continue
+		if not han.search(key) or key.length()>900:continue
+		if not buckets.has(key[0]):buckets[key[0]]=[]
+		buckets[key[0]].append(key)
+	for letter in buckets:
+		buckets[letter].sort_custom(func(a,b):return a.length()>b.length())
+	get_tree().node_added.connect(_bind)
+	activate(english,false)
+
+func activate(enabled:bool,save:=true)->void:
+	english=enabled
+	if english:TranslationServer.add_translation(english_resource)
+	else:TranslationServer.remove_translation(english_resource)
+	TranslationServer.set_locale("en" if english else "zh_CN")
+	DisplayServer.window_set_title("Greyhaven  /  The Thirteenth Bell" if english else "灰港  /  第十三声钟")
+	if not test_mode and save:
+		var cfg:=ConfigFile.new()
+		cfg.set_value("display","english",english)
+		cfg.save(prefs)
+	set_process(true)
+
+func render(s:String)->String:
+	if not english or s.is_empty():return s
+	if words.has(s):return words[s]
+	if cache.has(s):return cache[s]
+	if not han.search(s):return s
+	var result:=_convert(s)
+	if cache.size()>3500:cache.clear()
+	cache[s]=result
+	if result!=s:english_resource.add_message(s,result)
+	if audit and han.search(result):print("EN_MISS ",s.left(160).replace("\n","|")," = ",result.left(180).replace("\n","|"))
+	return result
+
+func _convert(s:String)->String:
+	if s.contains("\n"):
+		var out:=PackedStringArray()
+		for item in s.split("\n"):out.append(render(item))
+		return "\n".join(out)
+	if words.has(s.strip_edges()):return words[s.strip_edges()]
+	for rule in formats:
+		var found:RegExMatch=rule[0].search(s)
+		if not found:continue
+		var response:String=rule[2]
+		for i in rule[1].size():
+			var param:String=found.get_string(i+1)
+			var token:String=rule[1][i]
+			var pos:=response.find(token)
+			if pos>=0:response=response.substr(0,pos)+render(param)+response.substr(pos+token.length())
+		return response
+	var t:=day.sub(s,"Day $1",true)
+	t=stamp.sub(t,"Oct $1   $2",true)
+	for m in dates.search_all(t):
+		t=t.replace(m.get_string(),("Oct " if m.get_string(1)=="10" else "Nov ")+m.get_string(2))
+	var out:=""
+	var pos:=0
+	while pos<t.length():
+		var hit:=""
+		for key in buckets.get(t[pos],[]):
+			if t.substr(pos,key.length())==key:
+				hit=key
+				break
+		if hit.is_empty():
+			out+=t[pos]
+			pos+=1
+		else:
+			var en:String=words[hit]
+			if out.length() and out[-1] in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.!?)" and en[0] in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789(":out+=" "
+			out+=en
+			pos+=hit.length()
+	return out.replace("，",", ").replace("。",". ").replace("：",": ").replace("！","! ").replace("「","“").replace("」","”").replace("　","  ").strip_edges()
+
+func _bind(node:Node)->void:
+	if node is Label or node is Button or node is Label3D or node is LineEdit:
+		controls.append(weakref(node))
+		if english:
+			node.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_ALWAYS
+			_refresh(node)
+
+func _process(dt:float)->void:
+	interval-=dt
+	if interval>0:return
+	interval=.06
+	var active:Array[WeakRef]=[]
+	for weak in controls:
+		var c=weak.get_ref()
+		if c==null or not c.is_inside_tree():continue
+		active.append(weak)
+		if english and c.is_visible_in_tree():_refresh(c)
+	controls=active
+
+func _refresh(c)->void:
+	var s:String=c.placeholder_text if c is LineEdit else c.text
+	if not s or c.get_meta("last_src","")==s:return
+	c.set_meta("last_src",s)
+	var text:=render(s)
+	if text!=s:
+		c.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_ALWAYS
+		c.notification(NOTIFICATION_TRANSLATION_CHANGED)
+	if c is Button or c is Label:
+		if c.has_meta("box_height") and c.get_meta("box_height")>0:
+			fit(c,text)
+
+func fit(c,text:String)->void:
+	if not english:return
+	var size0:int=c.get_meta("point")
+	var pt:=size0
+	var w:float=c.get_meta("box_width")
+	var h:float=c.get_meta("box_height")
+	var f:Font=c.get_theme_font("font")
+	if c is Button:
+		if c.autowrap_mode!=TextServer.AUTOWRAP_OFF:return
+		while pt>12 and f.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,pt).x>w-21:pt-=1
+		if pt==12 and h>=40:c.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	elif h>0:
+		while pt>12:
+			var ext:=f.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,w-3,pt)
+			var line_count:=maxi(1,ceili(ext.y/f.get_height(pt)-.12))
+			if ext.y+(line_count-1)*c.get_theme_constant("line_spacing")<=h+3:break
+			pt-=1
+	c.add_theme_font_size_override("font_size",pt)
+

@@ -19,7 +19,7 @@ var _print:=FontVariation.new()
 
 func _init()->void:
 	var font:=SystemFont.new()
-	font.font_names=PackedStringArray(["FangSong","SimSun","Microsoft YaHei"])
+	font.font_names=PackedStringArray(["Georgia","FangSong","SimSun","Microsoft YaHei"])
 	_print.base_font=font
 	_print.variation_embolden=.42
 
@@ -81,6 +81,7 @@ func _scroll(ui,x:int,y:int,w:int,h:int,gap:=12)->VBoxContainer:
 	return rows
 
 func _words(ui,rows:VBoxContainer,words:String,px:int,color:Color,title:=false)->Label:
+	if TranslationServer.get_locale().begins_with("en"):px=maxi(16,px-3)
 	var l:Label=ui.label(words,0,0,int(rows.custom_minimum_size.x),0,px,color,false,title)
 	if title:
 		l.add_theme_font_override("font",_print)
@@ -108,7 +109,7 @@ func _left(ui,m:Dictionary)->void:
 	ui.label("第",119,43,58,24,16,ui.PAPER,true)
 	ui.label("%02d"%int(m.day),119,65,58,39,30,ui.PAPER,true,true)
 	ui.label("日",119,105,58,24,16,ui.PAPER,true)
-	ui.label("未定稿",209,78,139,42,32,ui.GOLD,false,true).add_theme_font_override("font",_print)
+	ui.label("未定稿",209,78,220,42,29,ui.GOLD,false,true).add_theme_font_override("font",_print)
 	var route:String={"public":"公开应到","private":"闭门应到","echo":"无人应到"}.get(m.route,"")
 	ui.label(("独立样卷" if m.get("sample","") else "灰港档案馆")+" · "+route,209,121,198,31,16,ui.GREY)
 	var date:Label=ui.label(m.date+"    ·    "+m.time,374,91,320,50,20,ui.SEA)
@@ -144,8 +145,8 @@ func _choice(g,ui,rows:VBoxContainer,a:Dictionary)->void:
 	var cost:String=a.get("cost","")
 	var amount:=0
 	if cost:
-		var cost_width:=ceili(ui.font.get_string_size(cost,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x)+4
-		var action_width:=ceili(ui.font.get_string_size(a.label,HORIZONTAL_ALIGNMENT_LEFT,-1,21).x)
+		var cost_width:=ceili(ui.font.get_string_size(g.language.render(cost) if "language" in g else cost,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x)+12
+		var action_width:=ceili(ui.font.get_string_size(ui.tr(a.label),HORIZONTAL_ALIGNMENT_LEFT,-1,21).x)
 		if action_width+cost_width+56<=w:
 			amount=cost_width+16
 			var price:Label=ui.label(cost,w-amount,10,cost_width,28,17,ui.GOLD)

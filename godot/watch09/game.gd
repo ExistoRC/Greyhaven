@@ -4,6 +4,7 @@ const Plan=preload("res://town09/plan.gd")
 const Surface=preload("res://watch09/surface.gd")
 const NAMES={"desk":"档案馆","post":"邮局","chapel":"圣维尔堂","hall":"市政厅","pier":"北堤","counter":"分拣窗","east":"东街三号","alley":"东街后巷","market":"梨市","mine":"旧井","gate":"厂门","inn":"酒馆","street":"石板街"}
 const SEAL=Vector2(17.55,43.5)
+var language:=preload("res://watch09/bilingual.gd").new()
 var field:=Field.new()
 var yard=preload("res://watch09/yard.gd").new()
 var cape=preload("res://watch09/cape.gd").new()
@@ -97,6 +98,7 @@ func month_send(op:String,value:String="")->void:
 	month_busy=true
 	month_authorizing=op=="live"
 	month_pending={"op":op,"value":value,"slot":slot,"window":window_id,"sample":month_sample,"parent":month_parent,"rev":int(month.get("rev",0))}
+	if op in ["ask","live"] and language.english:month_pending.lang="en"
 	ui.show_page("continuation")
 	if month_authorizing:
 		_month_post("entry",{"mode":"continuation","accepted":true,"policy":"greyhaven-preview-1","slot":slot})
@@ -158,10 +160,11 @@ func world_port()->int:
 	return 47844 if study else 47843
 
 func _ready() -> void:
+	add_child(language)
 	add_child(field)
 	field.visible=false
 	select_study(OS.get_cmdline_user_args())
-	DisplayServer.window_set_title("灰港  /  第十三声钟     •     轮值官"+("  ·  页边 V%d"%study if study else ""))
+	if not language.english:DisplayServer.window_set_title("灰港  /  第十三声钟     •     轮值官"+("  ·  页边 V%d"%study if study else ""))
 	get_tree().auto_accept_quit=false
 	var layer:=CanvasLayer.new()
 	add_child(layer)
@@ -310,6 +313,9 @@ func _process(dt:float)->void:
 		if now-last_pulse>interval:send({"type":"pulse"})
 
 func send(cmd:Dictionary)->void:
+	if cmd.get("type")=="talk" and cmd.get("free",false) and language.english:
+		cmd=cmd.duplicate()
+		cmd.lang="en"
 	if busy:
 		if sent.get("type")=="pulse" or sent.get("type")=="step":queued=cmd
 		elif cmd.get("type")!="step":ui.notice("上一笔还在登记。")
@@ -802,7 +808,15 @@ func bearing()->Vector2:
 func book()->void:
 	open("deduce" if data.turn==0 and data.tail.stage==4 and not data.inferred else "book")
 
+func switch_language()->void:
+	language.activate(not language.english)
+	ui.show_page(page)
+
 func _input(event:InputEvent)->void:
+	if page in ["menu","pause","samples"] and event is InputEventKey and event.keycode==KEY_F2 and event.pressed and not event.echo:
+		get_viewport().set_input_as_handled()
+		switch_language()
+		return
 	if not active or not focused or page or closing:return
 	if event is InputEventKey and event.keycode==KEY_TAB and event.pressed and not event.echo:
 		toggle_cursor()

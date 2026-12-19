@@ -5,6 +5,7 @@ const Surface=preload("res://watch09/surface.gd")
 const NAMES={"desk":"档案馆","post":"邮局","chapel":"圣维尔堂","hall":"市政厅","pier":"北堤","counter":"分拣窗","east":"东街三号","alley":"东街后巷","market":"梨市","mine":"旧井","gate":"厂门","inn":"酒馆","street":"石板街"}
 const SEAL=Vector2(17.55,43.5)
 var language:=preload("res://watch09/bilingual.gd").new()
+var access:=preload("res://watch09/access.gd").new()
 var field:=Field.new()
 var yard=preload("res://watch09/yard.gd").new()
 var cape=preload("res://watch09/cape.gd").new()
@@ -107,7 +108,7 @@ func month_send(op:String,value:String="")->void:
 func _month_post(path:String,payload:Dictionary)->void:
 	month_req.timeout=165. if payload.get("op")=="live" else 28.
 	var url:="http://127.0.0.1:%s/%s"%[world_port(),path]
-	if month_req.request(url,["Content-Type: application/json"],HTTPClient.METHOD_POST,JSON.stringify(payload))!=OK:
+	if month_req.request(url,access.headers(),HTTPClient.METHOD_POST,JSON.stringify(payload))!=OK:
 		_month_finish("未能连接值房。请重新读取进度。")
 
 func _month_finish(reason:String)->void:
@@ -161,6 +162,7 @@ func world_port()->int:
 
 func _ready() -> void:
 	add_child(language)
+	add_child(access)
 	add_child(field)
 	field.visible=false
 	select_study(OS.get_cmdline_user_args())
@@ -268,7 +270,7 @@ func check_sight(dt:float)->void:
 		send({"type":"observe","stage":int(data.tail.stage)})
 
 func frozen()->bool:
-	if page in ["council","continuation","samples"]:return true
+	if page in ["council","continuation","samples","access"]:return true
 	return not active or not focused or page in ["clock","pause","restart","saves","archive","ai","offline","boot","menu","film","credits"] or (page=="margin" and data.get("route")) or closing or (busy and (sent.get("free",false) or sent.get("type") in ["ending","subq","rewind","bookmark"]))
 
 func _process(dt:float)->void:
@@ -329,7 +331,7 @@ func send(cmd:Dictionary)->void:
 		req.timeout=25.
 		var entry={"slot":slot,"mode":"council","policy":"greyhaven-preview-1","accepted":true}
 		var url_entry="http://127.0.0.1:%s/entry"%world_port()
-		if req.request(url_entry,["Content-Type: application/json"],HTTPClient.METHOD_POST,JSON.stringify(entry))!=OK:
+		if req.request(url_entry,access.headers(),HTTPClient.METHOD_POST,JSON.stringify(entry))!=OK:
 			shift_failed("未能取得本次授权，未发送档案。")
 		return
 	req.timeout=255. if shift_live else 110.
@@ -353,7 +355,7 @@ func send(cmd:Dictionary)->void:
 	if cmd.get("free",false):ui.reply_status()
 	if key=="ending":ui.notice("正在整理见证者的手记……",75.)
 	var url:="http://127.0.0.1:%s/world"%world_port()
-	if req.request(url,["Content-Type: application/json"],HTTPClient.METHOD_POST,JSON.stringify(obj))!=OK:
+	if req.request(url,access.headers(),HTTPClient.METHOD_POST,JSON.stringify(obj))!=OK:
 		if shift_live:
 			reread_shift()
 			return
@@ -389,7 +391,7 @@ func reread_shift()->void:
 	req.timeout=8.
 	var body:={"window":window_id,"slot":slot,"elapsed":elapsed}
 	var url:="http://127.0.0.1:%s/world"%world_port()
-	if req.request(url,["Content-Type: application/json"],HTTPClient.METHOD_POST,JSON.stringify(body))!=OK:
+	if req.request(url,access.headers(),HTTPClient.METHOD_POST,JSON.stringify(body))!=OK:
 		connection("暂时无法核对本机进度。重新连接只会读取案卷，不会再次请求推演。")
 
 func connection(message:String)->void:
@@ -669,6 +671,7 @@ func begin()->void:
 	began=true
 
 func open(which:String)->void:
+	if page=="access" and which!="access":access.leave()
 	if which in ["map","travel","agency","book","deduce","margin","clock","overlook","talk","notes","cases","tide","works","listening","copy","cape"] and yard.inside(self):
 		ui.notice("先回到街上。侧院里可以按 Esc 暂停。")
 		return
@@ -699,6 +702,10 @@ func open(which:String)->void:
 	if not which:capture_mouse()
 
 func back()->void:
+	if page=="access":
+		if access.waiting in ["clear","save","use"]:return
+		open(access.prior)
+		return
 	if page=="continuation":
 		continuation.back(self)
 		return
@@ -826,7 +833,7 @@ func _input(event:InputEvent)->void:
 		get_viewport().set_input_as_handled()
 
 func _unhandled_input(event:InputEvent)->void:
-	if page in ["continuation","samples"]:
+	if page in ["continuation","samples","access"]:
 		if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE:
 			back()
 			get_viewport().set_input_as_handled()

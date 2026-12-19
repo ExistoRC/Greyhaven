@@ -2,6 +2,8 @@
 
 Launch English.cmd for English or Chinese.cmd for Simplified Chinese. Press F2 on the main menu to change the saved language. Play.cmd starts in your system language on first use (Chinese for zh locales, English otherwise). Both languages use the same saves. To launch the book or council directly in English, run npm run month -- --en or npm run shift -- --en. Use --zh for Chinese.
 
+For optional live play, choose SubQ API key from the title or pause menu. Test the connection or choose a storage option. Review online play opens the separate consent screen. See QUICKSTART.md for details.
+
 Month.cmd or npm run month opens the sequel selector. Choose a sample to start on November 1. You can also open the book from the final hearing in Play.cmd. Sample saves and the player’s own history remain separate.
 
 Play.cmd or npm start opens the full three-day case (04). Shift.cmd or npm run shift opens the day-three shift experiment in case B (09). Use the 09A, 09B and 09C launchers in 玩法重铸 for alternate histories. After installing dependencies, npm run council regrades the recorded decisions offline.

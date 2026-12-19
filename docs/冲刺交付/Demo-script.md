@@ -36,7 +36,7 @@ To try a suggestion, choose **另写一句 → 本机提议**. You can leave the
 
 In [one live continuation test](../../experiments/continuation/README.md), we asked Savant to find a messenger for an anonymous wage slip after a private hearing. This test used a synthetic case and the earlier Chinese text. The [receipt](../../experiments/continuation/receipt.json) records one request to `subq-savant-latest`, the choice `via-0` and the citation `J3`. The test accepted the errand locally and checked for a reply on Day 5. This result is separate from the filmed errand, the archive check and the 09 council comparison.
 
-Run `node experiments/continuation/probe.mjs --verify` from the source root to check the recorded branch offline. For optional live play, set `SUBQ_API_KEY` in the backend environment before launch. In the book, **另写一句 → 实时推演** previews the request. **只发送这一次** authorizes one call. SubQ receives the fictional history, character and town records, eligible leads and your question. It may retain the request and charge even on failure. Leave personal information out of the question.
+Run `node experiments/continuation/probe.mjs --verify` from the source root to check the recorded branch offline. For optional live play, open **SubQ API key** on the main menu and choose **Use for this session**. In the book, **另写一句 → 实时推演** previews the request. **只发送这一次** authorizes one call. SubQ receives the fictional history, character and town records, eligible leads and your question. It may retain the request and charge even on failure. Leave personal information out of the question.
 
 ## Earlier cuts
 

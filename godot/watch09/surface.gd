@@ -207,6 +207,7 @@ func show_page(page:String)->void:
 		"travel":travel()
 		"pause","restart":pause(page)
 		"ai":ai_options()
+		"access":g.access.show_panel(self)
 		"agency":mail()
 		"council":
 			if g.busy and g.sent.get("type")=="shift_read":
@@ -234,6 +235,7 @@ func start(page:String)->void:
 	if g.shift_id:trial="三日会商 "+g.shift_id
 	label(trial+"试走     /     独立存档" if trial else ("第四版 · 谁替谁出面" if g.study==4 else "第一卷     /     档案馆轮值官"),146,325,800,57,28,GOLD)
 	if page=="menu":
+		if g.study==4:btn("SubQ API key" if g.language.english else "SubQ 密钥设置",644,718,320,g.access.enter,false,50,19)
 		var fresh:bool=int(d.revision)==0 and d.turn==0
 		if g.shift_id:
 			label("十月三十一日。三个人想请你出面，今天的申复席却只有一个。",147,403,805,75,24)
@@ -568,7 +570,8 @@ func pause(page:String)->void:
 	btn("恢复环境音" if g.silent else "关闭环境音",328,680,184 if d.has("saves") else 379,toggle_audio)
 	if d.has("saves"):btn("开启配乐" if g.score.muted else "关闭配乐",523,680,184,toggle_music)
 	btn(ai_title(),722,680,383,g.open.bind("ai"))
-	btn("中文   /   F2" if g.language.english else "English    /    F2",328,742,777,g.switch_language,false,40,17).auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
+	btn("中文   /   F2" if g.language.english else "English    /    F2",328,742,379,g.switch_language,false,40,17).auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
+	if g.study==4:btn("SubQ API key" if g.language.english else "SubQ 密钥设置",722,742,383,g.access.enter,false,40,17)
 
 func toggle_audio()->void:
 	g.silent=not g.silent
@@ -586,6 +589,7 @@ func ai_options()->void:
 	var enabled:bool=ai.get("enabled",false)
 	var available:bool=ai.get("available",false)
 	panel("交谈与推演","隐私与联网    /    "+("本次已启用 SubQ" if enabled else "本地模式"))
+	if g.study==4:btn("SubQ API key" if g.language.english else "SubQ 密钥设置",328,728,777,g.access.enter,false,46,18)
 	label("启用后，SubQ Savant 将参与人物自由交谈、主动请托、复杂委托判断和组织交班。",328,253,775,78,22,GOLD)
 	label("本机会向 SubQ 发送你的提问、与同一人的近期对话，以及相关角色的认知、日程、虚构事件、候选行动和组织工作记录。请勿输入个人隐私或机密信息。",328,345,775,118,20,PAPER)
 	label("调用可能计费。密钥仅保存在服务端。授权只在本次启动期间有效，可从暂停菜单随时停用。停用后停止新请求，已发出的内容无法撤回。",328,461,775,104,19,GREY)
@@ -815,7 +819,8 @@ func sample_books()->void:
 		var y:=447+85*i
 		btn(s[1]+"   ·   样卷",270,y,241,g.month_enter.bind(s[0]),false,62,20)
 		label(s[2],541,y,630,62,20,PAPER)
-	label("本机可完整游玩。另写一句时，可单次授权 Savant 参与推演。",270,721,899,49,18,SEA)
+	label("本机可完整游玩。另写一句时，可单次授权 Savant 参与推演。",270,721,641,49,18,SEA)
+	btn("SubQ API key" if g.language.english else "SubQ 密钥设置",934,721,234,g.access.enter,false,49,18)
 
 func credits()->void:
 	panel(d.route[0],"灰港 · 第十三声钟    /    本卷封存")

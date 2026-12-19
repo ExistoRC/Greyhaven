@@ -62,7 +62,7 @@ func request(g)->void:
 	_probe.request_completed.connect(_received.bind(g,_serial),CONNECT_ONE_SHOT)
 	var body:={"slot":g.slot,"mode":"subq","policy":"greyhaven-preview-1","accepted":true}
 	var url:="http://127.0.0.1:%s/entry"%g.world_port()
-	if _probe.request(url,["Content-Type: application/json"],HTTPClient.METHOD_POST,JSON.stringify(body))!=OK:
+	if _probe.request(url,g.access.headers(),HTTPClient.METHOD_POST,JSON.stringify(body))!=OK:
 		failed(g,"本地值房暂时无法接单。可返回手动核账。")
 
 func _received(result:int,status:int,_headers:PackedStringArray,body:PackedByteArray,g,serial:int)->void:

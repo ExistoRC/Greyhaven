@@ -6,6 +6,8 @@ Choose **English.cmd** or **Chinese.cmd**. Press **F2** at the main menu to chan
 
 使用 **Chinese.cmd** 启动简体中文版，或在主菜单按 **F2** 切换界面语言。两种语言共用存档。
 
+需要联网时，在主菜单或暂停页打开 **SubQ 密钥设置**，粘贴自己的密钥，选择 **仅本次使用** 或 **用 Windows 加密保存**。测试连接只查模型列表，不保存密钥。点击 **查看联网授权** 单独开启对话和组织推演。档案核账、会商、续篇另行单次授权，可能产生费用。可随时离线游玩。
+
 Follow [RUN.md](RUN.md) for setup. All three routes work offline.
 
 | Choose | To start |
@@ -23,7 +25,7 @@ Select **The book** (文字续篇) from the main menu or launch **Month.cmd**. T
 3. Try **Ask the book → Local suggestion** (另写一句 → 本机提议) for a free local suggestion. Leave the field blank or type a question in English or Chinese, up to 120 characters. **Enter** also requests a local suggestion. Click the proposed action to accept, or **Back to text** (回到正文) to keep looking.
 4. Under **Save / Load** (保存与读取), use **Save this page** (保存此页) to save, **Load save** (读取存档) to load or **Undo last step** (撤回上一步) to undo. You can undo repeatedly, including a save or load. **Esc** goes back or closes the book.
 
-**Optional online play.** Set `SUBQ_API_KEY` in the local backend environment before launching. In **Ask the book** (另写一句), **Live deduction** (实时推演) opens a preview. **Send once only** (只发送这一次) authorizes one SubQ request with your question and fictional case, character and town records. It excludes raw saves and previous chats. Avoid personal details. SubQ may retain the request and charge even if it fails. You decide whether to take the suggested action.
+**Optional online play.** Open **SubQ API key** from the main menu or pause screen. Paste your key and choose **Use for this session** or **Save with Windows encryption**. **Test connection** alone checks the model list. Open **Review online play** to allow live conversations. In **Ask the book** (另写一句), **Live deduction** (实时推演) opens a preview. **Send once only** (只发送这一次) authorizes one SubQ request with your question and fictional case, character and town records. It excludes raw saves and previous chats. Avoid personal details. SubQ may retain the request and charge even if it fails. You decide whether to take the suggested action.
 
 ## Your first few minutes in 3D
 

@@ -37,6 +37,14 @@ export function attachTown(app,{db,latest,insert,port,gate,test,speak,query,rule
  let closing
  const shelf=rules?.openBook?bookshelf(db,rules.stops):null
  const owns=(slot,id)=>state.get(slot)?.id===id
+ owns.refreshAccess=()=>{
+  remote=configured()?callSavant:null
+  for(const owner of state.values())if(owner.live){
+   owner.live.reset()
+   owner.live.remote=remote
+   if(owner.draft?.value?.ai)owner.draft=null
+  }
+ }
  app.post('/world',async(req,res)=>{
   if(req.headers.host!=='127.0.0.1:'+port||req.headers.origin)return res.sendStatus(403)
   const parsed=input.safeParse(req.body)

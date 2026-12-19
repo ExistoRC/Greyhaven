@@ -12,12 +12,15 @@ const application=z.object({
 // exported saves. A local client cannot upgrade its session by setting act.live.
 export function sessions(probe=probeSavant,now=Date.now){
  const grants=new Map()
+ let generation=0
  function expire(){
   const time=now()
   for(const [id,entry] of grants)if(entry.until<=time)grants.delete(id)
  }
  return {
+  reset(){generation++;grants.clear()},
   async enter(raw){
+   const initial=generation
    const parsed=application.safeParse(raw)
    if(!parsed.success)return {status:'invalid'}
    if(parsed.data.mode==='local')return {status:'local'}
@@ -25,7 +28,7 @@ export function sessions(probe=probeSavant,now=Date.now){
    if(purpose==='council'&&!/^(?:test_)?margin_v4_council[ABC]$/.test(parsed.data.slot))return {status:'invalid'}
    if(purpose==='continuation'&&!/^(?:test_)?margin_v4(?:_council[ABC])?$/.test(parsed.data.slot))return {status:'invalid'}
    const status=purpose==='council'||purpose==='continuation'?await probe(undefined,undefined,true):await probe()
-   if(status!=='ready')return {status:status==='missing'?'missing':'failed'}
+   if(initial!==generation||status!=='ready')return {status:status==='missing'?'missing':'failed'}
    expire()
    if(grants.size>=128)grants.delete(grants.keys().next().value)
    const grant=randomUUID()

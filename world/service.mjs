@@ -1,5 +1,7 @@
 import {DatabaseSync} from 'node:sqlite'
 import {editionId,openEdition} from './volume.mjs'
+import {protectBackend} from './access.mjs'
+import {probeSavant} from './subq.mjs'
 import {existsSync,mkdirSync} from 'node:fs'
 import express from 'express'
 import {z} from 'zod'
@@ -35,7 +37,10 @@ const query=z.discriminatedUnion('type',[
  ...['ending','restart','subq'].map(type=>z.object({type:z.literal(type)}))
 ])
 const app=express()
+const access=shared&&!test&&process.argv.includes('--managed')?
+ protectBackend(app,{id:editionId(root),port,probe:key=>probeSavant(key,undefined,true)}):null
 app.use(express.json({limit:'5kb'}))
+app.use((err,req,res,next)=>res.sendStatus(400))
 const active=new Set()
 const drafts=new Map()
 app.get('/ready',(_,res)=>res.set('X-Greyhaven-Install',editionId(root)).send(watch?(test?'greyhaven-watch-test':shared?'greyhaven-native-margin-4':study?'greyhaven-native-margin':'greyhaven-native-091'):test?'greyhaven-east-test':town?'greyhaven-native-08':'greyhaven-native-07'))
@@ -57,6 +62,7 @@ if(town){
  }
  const onEmpty=volume&&process.argv.includes('--auto-stop')?()=>server.close(()=>db.close()):null
  const owns=attachTown(app,{db,latest,insert,port,gate,test,speak,query,rules,volume,onEmpty})
+ access?.(owns,gate)
  if(watch&&(shared||test)){
   const {attachContinuation}=await import('./continuation/service.mjs')
   attachContinuation(app,{db,latest,port,gate,test,owns,volume})

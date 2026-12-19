@@ -2,14 +2,14 @@ import {parseEnv} from 'node:util'
 import {readFileSync} from 'node:fs'
 import {z} from 'zod'
 import {archive,request} from '../server/model.mjs'
+import {activeKey} from './access.mjs'
 
 // The running service must notice a key added after launch. Never put it in a snapshot.
-const inherited=process.env.SUBQ_API_KEY?.trim()
-function key(){
- if(inherited)return inherited
+function legacy(){
  try{return parseEnv(readFileSync(new URL('../.env',import.meta.url),'utf8')).SUBQ_API_KEY?.trim()}
  catch{return ''}
 }
+function key(){return activeKey(legacy)}
 // Authenticate without sending a prompt or consuming a generation.
 export async function probeSavant(apiKey=key(),send=fetch,council=false){
  if(!apiKey)return 'missing'
@@ -25,7 +25,7 @@ export async function probeSavant(apiKey=key(),send=fetch,council=false){
 }
 const errors={
  400:'请求参数未被接受，请核对官方接口版本。',
- 401:'密钥无效或已撤销。请检查 .env 中的 SUBQ_API_KEY。',
+ 401:'密钥无效或已撤销。请检查 SubQ 密钥设置。',
  402:'请在控制台查看账户额度和计费状态。',
  403:'当前账号无访问权限，请核对 Savant 预览权限。',
  404:'接口或模型不可用，请核对模型权限。',
@@ -37,7 +37,7 @@ const answer=z.object({
 }).strict()
 
 export async function checkArchive(apiKey=key()){
- if(!apiKey)throw Error('尚未配置 SubQ 密钥。请在灰港目录的 .env 中填写 SUBQ_API_KEY。')
+ if(!apiKey)throw Error('尚未配置 SubQ 密钥。请在主菜单中打开 SubQ 密钥设置。')
  const start=performance.now()
  const task={
   question:'核对1897年港口扩建用地在1884年10月31日凌晨的井下津贴。一先令等于十二便士。给出原始档案编号：place 为地名合并的报纸，rate 为当年适用的计价规定，bill 为该地块支出原件，check 为后续复核。以整数给出核准总便士 pence 和津贴份数 shares。每个编号只填原件 ID。',

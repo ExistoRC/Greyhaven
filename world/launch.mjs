@@ -1,5 +1,6 @@
 import {spawn} from 'node:child_process'
 import {editionId} from './volume.mjs'
+import {readTicket} from './access.mjs'
 import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import {existsSync,mkdirSync,openSync,closeSync} from 'node:fs'
@@ -35,12 +36,13 @@ const publicEnv=Object.fromEntries(Object.entries(process.env).filter(([k])=>k.t
 if((!shared||process.env.GH_END_MODEL)&&!await read(ai))start('ollama.exe',['serve'],'local-model',{...publicEnv,OLLAMA_HOST:'127.0.0.1:47835',OLLAMA_NO_CLOUD:'1'})
 let status=await read(base)
 if(!status){
- start(process.execPath,['world/service.mjs',...(watch?['--watch09']:town?['--town']:[]),...(shared?['--margin-4',...(serverOnly?[]:['--auto-stop'])]:study?['--margin-lab']:[])],'world-'+version)
+ start(process.execPath,['world/service.mjs',...(watch?['--watch09']:town?['--town']:[]),...(shared?['--margin-4','--managed',...(serverOnly?[]:['--auto-stop'])]:study?['--margin-lab']:[])],'world-'+version)
  for(let i=0;i<40&&!status;i++){await delay(250);status=await read(base)}
 }
 if(status==='other-installation')throw Error('Another copy is using port 47847. Close it before switching folders. 另一份灰港正在运行，请退出后等三秒再打开，避免串档。')
 if(status!=='greyhaven-native-'+version)throw Error('Greyhaven service unavailable. Check data/world-'+version+'.log and port '+port+'. 无法启动灰港后端，请检查日志和端口。')
 if(!serverOnly){
+ if(shared)publicEnv.GH_LOCAL_SESSION=readTicket(editionId(root))
 
  const volumes=['--town','--letter','--notebook','--languages','--quay','--learn','--east']
  const volume=volumes.find(option=>process.argv.includes(option))

@@ -44,7 +44,11 @@ November 1–27 covers Days 4–30 in **nine three-day cycles**. Each opens with
 
 ## Optional live request in the book
 
-To enable SubQ, set **`SUBQ_API_KEY`** in the local backend environment before starting the launcher. Restart the local service if it is already running. Keep the key out of the game client, questions, recordings and repository.
+Open **SubQ API key** on the main menu or pause screen. Paste your key into the masked field. **Test connection** checks the SubQ model list without sending a prompt or saving the key. **Use for this session** keeps it until the local service exits. **Save with Windows encryption** uses Windows DPAPI under your account for this installation. Applying a key checks the model list again. Keep it out of chat, screenshots and the repository.
+
+**Review online play** opens the separate consent screen for conversation and agency. Live requests can incur charges. The council, archive and book each ask before sending a request. You can keep playing offline.
+
+**Clear key** requires confirmation and disables the current connection. It removes the encrypted key from this installation. An external `SUBQ_API_KEY` environment variable remains available on the next start. A session key temporarily takes priority over a saved key, which takes priority over an environment key. The local service and settings are shared by open windows in the same installation. Close all windows before moving the game.
 
 Open **Ask the book → Live deduction** to review what would be sent. Only **Send once only** authorizes a single request. SubQ receives the fictional history of this run, character and town records, available leads and your question. The request excludes the raw save and previous chats. Avoid personal details. The provider may retain the request and charge for it even if it fails. A reply can take several minutes.
 
@@ -75,7 +79,7 @@ The replay reconstructs the recorded inputs, checks their fingerprints and regra
 
 ## The separate archive check in the 3D investigation
 
-When the delivery report arrives, return to the archive desk. Open the ledger with **B** and choose **Archives**. Inspect the consent screen for free or go back to the manual ledger. For an optional live check, configure `SUBQ_API_KEY` in the local backend environment before launch and approve one potentially billable request. Never put a credential in a client, recording or repository.
+When the delivery report arrives, return to the archive desk. Open the ledger with **B** and choose **Archives**. Inspect the consent screen for free or go back to the manual ledger. For an optional live check, use **SubQ API key** on the main menu and approve one potentially billable request. Keep keys out of chat, recordings and repositories.
 
 The backend checks model availability, then sends nine fictional records and the reconciliation question. The archive request excludes player conversations and saves. The game checks the four supporting document IDs, total and share count before showing a verified result. A failed check leaves the manual route available. You still enter the count, obtain testimony, invite a claimant and choose who can hear the case. Live character conversations, where enabled, have separate consent and may send dialogue and relevant character context.
 

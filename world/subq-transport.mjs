@@ -3,6 +3,7 @@ import {Agent,request} from 'node:https'
 import {lookup} from 'node:dns/promises'
 import {connect} from 'node:tls'
 import {createHash} from 'node:crypto'
+import {activeKey} from './access.mjs'
 const host='api.subq.ai'
 export const model='subq-savant-latest'
 export const fingerprint=data=>createHash('sha256').update(data).digest('hex')
@@ -27,7 +28,7 @@ async function socketFor(signal){
  }
 }
 export async function submit(body,{chat=false,stop,timeoutMs=180000}={}){
- const key=process.env.SUBQ_API_KEY?.trim()
+ const key=activeKey()
  if(!key||body.includes(key)||/sk-proj-|authorization:\s*bearer/i.test(body))throw Error('Project credentials missing or invalid request')
  const signal=AbortSignal.any([AbortSignal.timeout(timeoutMs),...(stop?[stop]:[])]),start=performance.now(),elapsed=()=>Math.round(performance.now()-start)
  const meta={startUTC:new Date().toISOString(),hash:fingerprint(body),sent:false,model:null,http:null,status:'error',raw:''}

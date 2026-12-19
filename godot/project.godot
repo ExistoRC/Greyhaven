@@ -1,0 +1,21 @@
+config_version=5
+
+[application]
+config/name="书外之人 · 灰港的第十三声钟"
+run/main_scene="res://watch09/game.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[autoload]
+Editorial="*res://editorial.gd"
+
+[display]
+window/size/viewport_width=1440
+window/size/viewport_height=900
+window/size/window_width_override=1200
+window/size/window_height_override=750
+window/stretch/mode="canvas_items"
+
+[rendering]
+anti_aliasing/quality/msaa_3d=2
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.045,0.08,0.1,1)

@@ -1,0 +1,191 @@
+{
+  "zh-Hans": {
+    "a_north": "1 细看纸签    ·    2 听人念词",
+    "a_hint": "看提示",
+    "a_hide": "收起提示",
+    "a_when": "诺亚敲响门环时，屋里谁会在家？",
+    "a_investigate": "先查访    ·    看原件或找人问",
+    "a_receipt": "留在这里干等，回头只能收到一纸回执——错过了投递那一刻，可没法事后重看。",
+    "a_find": "按 J 翻开手记，点选人名即可查阅小传，或登门拜访。"
+  },
+  "zh-Hant": {
+    "a_north": "1 看紙籤    ·    2 聽念詞",
+    "a_hint": "看提示",
+    "a_hide": "收起提示",
+    "a_when": "諾亞敲門時，誰會在家？",
+    "a_investigate": "先調查    ·    查原件或找人",
+    "a_receipt": "留在這裡只能收到回執。錯過投遞現場，事後無法補看。",
+    "a_find": "按 J 打開手記，點姓名查看小傳或拜訪。"
+  },
+  "en": {
+    "a_north": "1 Read the tag    ·    2 Listen in",
+    "a_hint": "Hint",
+    "a_hide": "Hide hint",
+    "a_when": "Who will be home when Noah knocks?",
+    "a_investigate": "Investigate first    ·    Records and people",
+    "a_receipt": "Stay here and you’ll only get a receipt. You can’t replay a delivery you missed.",
+    "a_find": "Press J to open your notebook. Select a name to read a profile or visit."
+  },
+  "ja": {
+    "a_north": "1 紙札を見る    ·    2 耳を澄ます",
+    "a_hint": "ヒント",
+    "a_hide": "閉じる",
+    "a_when": "ノアが扉を叩くとき、誰が家にいるだろう？",
+    "a_investigate": "先に調べる    ·    原本と人物",
+    "a_receipt": "ここで待つと届くのは配達記録だけです。見逃した配達は後から再生できません。",
+    "a_find": "Jで手帳を開き、名前を選ぶと人物紹介を読んだり訪問したりできます。"
+  },
+  "ko": {
+    "a_north": "1 종이표 보기    ·    2 엿듣기",
+    "a_hint": "힌트 보기",
+    "a_hide": "힌트 접기",
+    "a_when": "노아가 문을 두드릴 때 누가 집에 있을까?",
+    "a_investigate": "먼저 조사하기    ·    원본과 인물",
+    "a_receipt": "여기서 기다리면 배달 결과만 받습니다. 놓친 배달 장면은 다시 볼 수 없습니다.",
+    "a_find": "J로 수첩을 열고 이름을 선택하면 인물 정보를 보거나 찾아갈 수 있습니다."
+  },
+  "fr": {
+    "a_north": "1 Lire l’étiquette    ·    2 Écouter",
+    "a_hint": "Indice",
+    "a_hide": "Masquer",
+    "a_when": "Qui sera là quand Noah frappera à la porte ?",
+    "a_investigate": "Enquêter d’abord    ·    Archives et habitants",
+    "a_receipt": "Ici, vous ne recevrez que le récépissé. Si vous manquez la livraison, vous ne pourrez pas la revoir.",
+    "a_find": "Appuyez sur J pour ouvrir le carnet. Choisissez un nom pour lire la fiche ou rendre visite à la personne."
+  },
+  "es": {
+    "a_north": "1 Leer la etiqueta    ·    2 Escuchar",
+    "a_hint": "Ver pista",
+    "a_hide": "Ocultar",
+    "a_when": "¿Quién estará en casa cuando Noah llame a la puerta?",
+    "a_investigate": "Investigar primero    ·    Archivos y vecinos",
+    "a_receipt": "Aquí solo recibirás el comprobante. Si te pierdes la entrega, no podrás volver a verla.",
+    "a_find": "Pulsa J para abrir el cuaderno. Elige un nombre para leer su ficha o visitar a esa persona."
+  },
+  "pt": {
+    "a_north": "1 Ler a etiqueta    ·    2 Escutar",
+    "a_hint": "Ver dica",
+    "a_hide": "Ocultar",
+    "a_when": "Quem estará em casa quando Noah bater à porta?",
+    "a_investigate": "Investigar primeiro    ·    Registros e moradores",
+    "a_receipt": "Aqui você só receberá o comprovante. Se perder a entrega, não poderá rever a cena.",
+    "a_find": "Pressione J para abrir o caderno. Selecione um nome para ler o perfil ou visitar a pessoa."
+  },
+  "de": {
+    "a_north": "1 Zettel lesen    ·    2 Lauschen",
+    "a_hint": "Hinweis",
+    "a_hide": "Ausblenden",
+    "a_when": "Wer ist zu Hause, wenn Noah anklopft?",
+    "a_investigate": "Erst nachforschen    ·    Akten und Personen",
+    "a_receipt": "Hier bekommst du nur den Beleg. Wenn du die Zustellung verpasst, kannst du sie später nicht ansehen.",
+    "a_find": "Mit J öffnest du dein Notizbuch. Wähle einen Namen, um das Profil zu lesen oder die Person zu besuchen."
+  },
+  "it": {
+    "a_north": "1 Leggi il cartellino    ·    2 Ascolta",
+    "a_hint": "Indizio",
+    "a_hide": "Nascondi",
+    "a_when": "Chi sarà in casa quando Noah busserà?",
+    "a_investigate": "Prima indaga    ·    Archivi e abitanti",
+    "a_receipt": "Qui riceverai solo la ricevuta. Se perdi la consegna, non potrai rivederla.",
+    "a_find": "Premi J per aprire il taccuino. Scegli un nome per leggere la scheda o fare visita alla persona."
+  },
+  "ru": {
+    "a_north": "1 Прочесть бирку    ·    2 Прислушаться",
+    "a_hint": "Подсказка",
+    "a_hide": "Скрыть",
+    "a_when": "Кто будет дома, когда Ноа постучит?",
+    "a_investigate": "Сначала выяснить    ·    Документы и жители",
+    "a_receipt": "Здесь вы получите только квитанцию. Пропущенную сцену вручения нельзя будет посмотреть позже.",
+    "a_find": "Нажмите J, чтобы открыть записную книжку. Выберите имя, чтобы прочесть биографию или навестить человека."
+  },
+  "ar": {
+    "a_north": "1 اقرأ البطاقة    ·    2 أصغِ",
+    "a_hint": "تلميح",
+    "a_hide": "إخفاء",
+    "a_when": "من سيكون في المنزل حين يطرق نوح الباب؟",
+    "a_investigate": "تحرَّ أولًا    ·    الوثائق والأشخاص",
+    "a_receipt": "إذا بقيت هنا فلن يصلك سوى الإيصال. لن تتمكن من مشاهدة مشهد التسليم لاحقًا إذا فاتك.",
+    "a_find": "اضغط J لفتح المفكرة. اختر اسمًا لقراءة نبذة عن الشخص أو زيارته."
+  },
+  "vi": {
+    "a_north": "1 Đọc thẻ giấy    ·    2 Lắng nghe",
+    "a_hint": "Gợi ý",
+    "a_hide": "Ẩn gợi ý",
+    "a_when": "Khi Noah gõ cửa, ai sẽ có nhà?",
+    "a_investigate": "Điều tra trước    ·    Hồ sơ và người dân",
+    "a_receipt": "Ở lại đây, bạn chỉ nhận được biên nhận. Nếu bỏ lỡ cảnh phát thư, bạn sẽ không thể xem lại.",
+    "a_find": "Nhấn J để mở sổ tay. Chọn một tên để xem tiểu sử hoặc đến gặp người đó."
+  },
+  "th": {
+    "a_north": "1 อ่านป้าย    ·    2 เงี่ยหูฟัง",
+    "a_hint": "ดูคำใบ้",
+    "a_hide": "ซ่อนคำใบ้",
+    "a_when": "ตอนโนอาห์เคาะประตู ใครจะอยู่บ้านบ้าง",
+    "a_investigate": "สืบก่อน    ·    เอกสารและผู้คน",
+    "a_receipt": "ถ้ารอที่นี่ คุณจะได้แค่ใบรับ หากพลาดฉากส่งจดหมายจะย้อนดูไม่ได้",
+    "a_find": "กด J เพื่อเปิดสมุด เลือกชื่อเพื่ออ่านประวัติหรือไปพบคนนั้น"
+  },
+  "id": {
+    "a_north": "1 Baca label    ·    2 Dengarkan",
+    "a_hint": "Petunjuk",
+    "a_hide": "Tutup",
+    "a_when": "Siapa yang ada di rumah saat Noah mengetuk pintu?",
+    "a_investigate": "Selidiki dulu    ·    Arsip dan warga",
+    "a_receipt": "Di sini kamu hanya akan menerima tanda terima. Adegan pengantaran yang terlewat tidak bisa diputar ulang.",
+    "a_find": "Tekan J untuk membuka buku catatan. Pilih nama untuk membaca profil atau berkunjung."
+  },
+  "uk": {
+    "a_north": "1 Прочитати бирку    ·    2 Дослухатися",
+    "a_hint": "Підказка",
+    "a_hide": "Сховати",
+    "a_when": "Хто буде вдома, коли Ноа постукає?",
+    "a_investigate": "Спершу з’ясувати    ·    Документи й мешканці",
+    "a_receipt": "Тут ви отримаєте лише квитанцію. Пропущену сцену вручення не можна буде переглянути пізніше.",
+    "a_find": "Натисніть J, щоб відкрити записник. Виберіть ім’я, щоб прочитати біографію або відвідати людину."
+  },
+  "pl": {
+    "a_north": "1 Przeczytaj zawieszkę    ·    2 Posłuchaj",
+    "a_hint": "Wskazówka",
+    "a_hide": "Ukryj",
+    "a_when": "Kto będzie w domu, gdy Noah zapuka?",
+    "a_investigate": "Najpierw zbadaj    ·    Akta i mieszkańcy",
+    "a_receipt": "Tutaj dostaniesz tylko pokwitowanie. Jeśli przegapisz doręczenie, nie zobaczysz tej sceny później.",
+    "a_find": "Naciśnij J, aby otworzyć notatnik. Wybierz nazwisko, żeby przeczytać biogram lub odwiedzić tę osobę."
+  },
+  "cs": {
+    "a_north": "1 Přečíst štítek    ·    2 Naslouchat",
+    "a_hint": "Nápověda",
+    "a_hide": "Skrýt",
+    "a_when": "Kdo bude doma, až Noah zaklepe?",
+    "a_investigate": "Nejdřív pátrat    ·    Spisy a obyvatelé",
+    "a_receipt": "Tady dostaneš jen stvrzenku. Zmeškanou scénu doručení si později nepřehraješ.",
+    "a_find": "Stisknutím J otevřeš zápisník. Vyber jméno a přečti si medailonek nebo se za dotyčným vydej."
+  },
+  "nl": {
+    "a_north": "1 Lees het label    ·    2 Luister mee",
+    "a_hint": "Tip",
+    "a_hide": "Verbergen",
+    "a_when": "Wie is er thuis als Noah aanklopt?",
+    "a_investigate": "Eerst onderzoeken    ·    Dossiers en inwoners",
+    "a_receipt": "Hier krijg je alleen een ontvangstbewijs. Als je de bezorging mist, kun je die later niet terugkijken.",
+    "a_find": "Druk op J voor je notitieboek. Kies een naam om het profiel te lezen of op bezoek te gaan."
+  },
+  "sv": {
+    "a_north": "1 Läs lappen    ·    2 Lyssna",
+    "a_hint": "Ledtråd",
+    "a_hide": "Dölj",
+    "a_when": "Vem är hemma när Noah knackar på?",
+    "a_investigate": "Undersök först    ·    Arkiv och invånare",
+    "a_receipt": "Här får du bara ett kvitto. Om du missar leveransen kan du inte se scenen i efterhand.",
+    "a_find": "Tryck på J för att öppna anteckningsboken. Välj ett namn för att läsa en presentation eller göra ett besök."
+  },
+  "tr": {
+    "a_north": "1 Etiketi oku    ·    2 Kulak ver",
+    "a_hint": "İpucu",
+    "a_hide": "Gizle",
+    "a_when": "Noah kapıyı çaldığında kim evde olacak?",
+    "a_investigate": "Önce araştır    ·    Belgeler ve kasabalılar",
+    "a_receipt": "Burada yalnızca makbuz alırsın. Teslimatı kaçırırsan sahneyi sonradan izleyemezsin.",
+    "a_find": "Defterini açmak için J tuşuna bas. Bilgilerini okumak veya ziyaret etmek için bir isim seç."
+  }
+}

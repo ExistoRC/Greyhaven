@@ -1,0 +1,22 @@
+{
+  "name": "greyhaven-10",
+  "version": "0.10.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE.md",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node world/launch.mjs --watch09 --margin-4",
+    "shift": "node world/launch.mjs --watch09 --margin-4 --council-B",
+    "month": "node world/launch.mjs --watch09 --margin-4 --month",
+    "council": "node experiments/long-town/replay.mjs && node experiments/long-town/audit.mjs",
+    "test": "node --test --test-concurrency=1 social-core/core.test.mjs tests/*.test.mjs experiments/three-days/*.test.mjs experiments/absence/*.test.mjs experiments/associations/*.test.mjs experiments/subq-field/*.test.mjs experiments/long-town/*.test.mjs",
+    "replay": "node experiments/subq-field/replay-public.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "zod": "^4.1.12"
+  }
+}

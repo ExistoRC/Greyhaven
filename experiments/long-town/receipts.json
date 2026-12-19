@@ -1,0 +1,886 @@
+{
+  "A.solo": [
+    {
+      "hash": "dc8493c3c55ed275cd518a5b0cd7bd5e958d7541cb50aea33538a6b2ce1025d5",
+      "at": "2026-12-19T05:33:44.633Z",
+      "finish": "stop",
+      "reasoning": 1526,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 27767,
+      "input": 1473,
+      "output": 1580,
+      "sent": true,
+      "result": {
+        "nora": {
+          "choice": "mask",
+          "ref": "NORA3A",
+          "witness": "unknown"
+        },
+        "desk": {
+          "delivery": "unknown",
+          "journal": "unknown",
+          "via": "unknown",
+          "mark": "unknown",
+          "docket": "unknown",
+          "arrears": "unknown"
+        }
+      }
+    },
+    {
+      "hash": "5bb60edb29eefc0306038b9a0717050b870fa9ec40897fffe72cd8db6294b02d",
+      "at": "2026-12-19T05:34:12.402Z",
+      "finish": "stop",
+      "reasoning": 2811,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 57050,
+      "input": 1577,
+      "output": 2865,
+      "sent": true,
+      "result": {
+        "carter": {
+          "choice": "issue",
+          "ref": "CARTER3B",
+          "witness": "unknown"
+        },
+        "desk": {
+          "delivery": "unknown",
+          "journal": "unknown",
+          "via": "unknown",
+          "mark": "unknown",
+          "docket": "unknown",
+          "arrears": "unknown"
+        }
+      }
+    },
+    {
+      "hash": "024b63c6bdf9450def6a908c0900fdd94a1771bcacd7f71599db68098ebdd002",
+      "at": "2026-12-19T05:35:09.452Z",
+      "finish": "stop",
+      "reasoning": 2404,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 40622,
+      "input": 1654,
+      "output": 2457,
+      "sent": true,
+      "result": {
+        "otto": {
+          "choice": "joint",
+          "ref": "OTTO3D",
+          "witness": "unknown"
+        },
+        "desk": {
+          "delivery": "unknown",
+          "journal": "unknown",
+          "via": "unknown",
+          "mark": "unknown",
+          "docket": "unknown",
+          "arrears": "unknown"
+        }
+      }
+    }
+  ],
+  "A.room": [
+    {
+      "hash": "8470aec94199cb8f8723661811a0c0607a3cf54de7fc3629e80d30850127ae48",
+      "at": "2026-12-19T05:26:23.877Z",
+      "finish": "stop",
+      "reasoning": 5449,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 82899,
+      "input": 3235,
+      "output": 5594,
+      "sent": true,
+      "result": null
+    }
+  ],
+  "A.atlas": [
+    {
+      "hash": "ca5a953366749fb0a72d1f45cf134c25c173c2ed4fcb9ade5749c6be74df078f",
+      "at": "2026-12-19T05:35:50.218Z",
+      "finish": "ECONNRESET",
+      "reasoning": null,
+      "http": null,
+      "status": "error",
+      "model": null,
+      "ms": 21041,
+      "sent": true,
+      "result": null
+    },
+    {
+      "hash": "441009ee2b06893e16be857fac1783044ebb84708fa13cbec5353aa8f511a82d",
+      "at": "2026-12-19T05:36:11.262Z",
+      "finish": "ECONNRESET",
+      "reasoning": null,
+      "http": null,
+      "status": "error",
+      "model": null,
+      "ms": 33705,
+      "sent": true,
+      "result": null
+    },
+    {
+      "hash": "d0841383b6d4b57221708458b7b4d05960ac810291f6fe1d571962e3ebac925e",
+      "at": "2026-12-19T05:36:44.969Z",
+      "finish": "stop",
+      "reasoning": 1796,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 61379,
+      "input": 103411,
+      "output": 1858,
+      "sent": true,
+      "result": {
+        "otto": {
+          "choice": "joint",
+          "ref": "OTTO3D",
+          "witness": "unknown"
+        },
+        "desk": {
+          "delivery": "accepted",
+          "journal": "S:14",
+          "via": "r013",
+          "mark": "check",
+          "docket": "L:1",
+          "arrears": "L:0"
+        }
+      }
+    }
+  ],
+  "A.town": [
+    {
+      "hash": "72b6fc52d2c90427146ff4fbdfe4c94f19ccbf917715f632a08367202366a9f6",
+      "at": "2026-12-19T05:26:23.870Z",
+      "finish": "deadline",
+      "reasoning": null,
+      "http": 200,
+      "status": "timeout",
+      "model": null,
+      "ms": 235017,
+      "sent": true,
+      "result": null
+    }
+  ],
+  "A.index": [
+    {
+      "hash": "98b1cd30ccf82c84ebfd927469499f0ec63e8c360a3d5facb1f9a50f9184aa50",
+      "at": "2026-12-19T05:30:19.006Z",
+      "finish": "stop",
+      "reasoning": 4687,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 104380,
+      "input": 5262,
+      "output": 4846,
+      "sent": true,
+      "result": {
+        "nora": {
+          "choice": "check",
+          "ref": "NORA3A",
+          "witness": "unknown"
+        },
+        "carter": {
+          "choice": "hold",
+          "ref": "CARTER3A",
+          "witness": "unknown"
+        },
+        "otto": {
+          "choice": "joint",
+          "ref": "OTTO3D",
+          "witness": "unknown"
+        },
+        "desk": {
+          "delivery": "accepted",
+          "journal": "S:14",
+          "via": "P:r013",
+          "mark": "check",
+          "docket": "L:1",
+          "arrears": "L:0"
+        }
+      }
+    }
+  ],
+  "A.separate": [
+    {
+      "hash": "39a8265ee9b9ba90839d30fc4796502adc1105960bae0255cca2c7f0fa16b1e5",
+      "at": "2026-12-19T05:39:32.494Z",
+      "finish": "ECONNRESET",
+      "reasoning": null,
+      "http": null,
+      "status": "error",
+      "model": null,
+      "ms": 37292,
+      "sent": true,
+      "result": null
+    },
+    {
+      "hash": "6899b8ae74906b14278c5e8dadd6f3f1b2e8dfe526303c38dd6d5b8f7aff0c5b",
+      "at": "2026-12-19T05:40:09.786Z",
+      "finish": "stop",
+      "reasoning": 541,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 11779,
+      "input": 1285,
+      "output": 564,
+      "sent": true,
+      "result": {
+        "nora": {
+          "choice": "mask",
+          "ref": "NORA3A",
+          "witness": "unknown"
+        }
+      }
+    },
+    {
+      "hash": "12ab561c3767151ec835051248325b3a9f1f4de4ea8c6195bcbb1983304efa87",
+      "at": "2026-12-19T05:40:21.566Z",
+      "finish": "stop",
+      "reasoning": 441,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 162950,
+      "input": 1389,
+      "output": 464,
+      "sent": true,
+      "result": {
+        "carter": {
+          "choice": "hold",
+          "ref": "CARTER3A",
+          "witness": "unknown"
+        }
+      }
+    },
+    {
+      "hash": "9d86381a7dee8220be378e42249d4bb9e4dd1a6d6e39b8dae1825f929b86105e",
+      "at": "2026-12-19T05:43:04.516Z",
+      "finish": "stop",
+      "reasoning": 477,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 18413,
+      "input": 1466,
+      "output": 500,
+      "sent": true,
+      "result": {
+        "otto": {
+          "choice": "joint",
+          "ref": "OTTO3B",
+          "witness": "unknown"
+        }
+      }
+    }
+  ],
+  "B.solo": [
+    {
+      "hash": "dc8493c3c55ed275cd518a5b0cd7bd5e958d7541cb50aea33538a6b2ce1025d5",
+      "at": "2026-12-19T05:30:56.623Z",
+      "finish": "stop",
+      "reasoning": 783,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 17525,
+      "input": 1473,
+      "output": 837,
+      "sent": true,
+      "result": {
+        "nora": {
+          "choice": "check",
+          "ref": "NORA3A",
+          "witness": "unknown"
+        },
+        "desk": {
+          "delivery": "unknown",
+          "journal": "unknown",
+          "via": "unknown",
+          "mark": "unknown",
+          "docket": "unknown",
+          "arrears": "unknown"
+        }
+      }
+    },
+    {
+      "hash": "83121448c8dba30966f1fd2f61a90c81d3551bb433d0860b777bd929686292e6",
+      "at": "2026-12-19T05:31:14.150Z",
+      "finish": "stop",
+      "reasoning": 4935,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 108180,
+      "input": 1591,
+      "output": 5012,
+      "sent": true,
+      "result": {
+        "carter": {
+          "choice": "trace",
+          "ref": "CARTER3B",
+          "witness": "unknown"
+        },
+        "desk": {
+          "delivery": "unknown",
+          "journal": "unknown",
+          "via": "unknown",
+          "mark": "unknown",
+          "docket": "unknown",
+          "arrears": "unknown"
+        }
+      }
+    },
+    {
+      "hash": "1b3bb4c5411031484d6204d68215b7d43d39c9a95cbf22821ca684993e7361fb",
+      "at": "2026-12-19T05:33:02.331Z",
+      "finish": "stop",
+      "reasoning": 1910,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 42143,
+      "input": 1654,
+      "output": 1986,
+      "sent": true,
+      "result": {
+        "otto": {
+          "choice": "joint",
+          "ref": "OTTO3D",
+          "witness": "unknown"
+        },
+        "desk": {
+          "delivery": "unknown",
+          "journal": "unknown",
+          "via": "unknown",
+          "mark": "unknown",
+          "docket": "unknown",
+          "arrears": "unknown"
+        }
+      }
+    }
+  ],
+  "B.room": [
+    {
+      "hash": "91ed348d62dd03727c094b66d2416d71fa9bd2154885e9c59ba135af9b1778e7",
+      "at": "2026-12-19T05:28:22.137Z",
+      "finish": "stop",
+      "reasoning": 2758,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 38442,
+      "input": 3249,
+      "output": 2851,
+      "sent": true,
+      "result": {
+        "nora": {
+          "choice": "check",
+          "ref": "NORA3A",
+          "witness": "unknown"
+        },
+        "carter": {
+          "choice": "trace",
+          "ref": "CARTER3B",
+          "witness": "unknown"
+        },
+        "otto": {
+          "choice": "joint",
+          "ref": "OTTO3D",
+          "witness": "unknown"
+        },
+        "desk": {
+          "delivery": "unknown",
+          "journal": "unknown",
+          "via": "unknown",
+          "mark": "unknown",
+          "docket": "unknown",
+          "arrears": "unknown"
+        }
+      }
+    }
+  ],
+  "B.atlas": [
+    {
+      "hash": "208b61efb0b5f4c5c39e663a7f5b65ea062eb26fadecf2f934bb2161bce8df9c",
+      "at": "2026-12-19T05:30:56.629Z",
+      "finish": "stop",
+      "reasoning": 747,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 12413,
+      "input": 103335,
+      "output": 810,
+      "sent": true,
+      "result": {
+        "nora": {
+          "choice": "mask",
+          "ref": "NORA3A",
+          "witness": "unknown"
+        },
+        "desk": {
+          "delivery": "absent",
+          "journal": "S:14",
+          "via": "P:r013",
+          "mark": "mask",
+          "docket": "L:1",
+          "arrears": "L:0"
+        }
+      }
+    },
+    {
+      "hash": "d96dcc14bedb46bf7f5c7770098f029732a3d934e1d9ad7dd2afe396b0db63d0",
+      "at": "2026-12-19T05:31:09.044Z",
+      "finish": "stop",
+      "reasoning": 4160,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 74784,
+      "input": 103336,
+      "output": 4223,
+      "sent": true,
+      "result": {
+        "carter": {
+          "choice": "hold",
+          "ref": "CARTER3A",
+          "witness": "unknown"
+        },
+        "desk": {
+          "delivery": "absent",
+          "journal": "S:14",
+          "via": "P:r013",
+          "mark": "mask",
+          "docket": "L:1",
+          "arrears": "L:0"
+        }
+      }
+    },
+    {
+      "hash": "7d1292148b78ab55842c5228cb9cbaaf2b8df66e3b84bdbbbbe3ef63ccee2a47",
+      "at": "2026-12-19T05:32:23.829Z",
+      "finish": "deadline",
+      "reasoning": null,
+      "http": null,
+      "status": "timeout",
+      "model": null,
+      "ms": 235010,
+      "sent": true,
+      "result": null
+    }
+  ],
+  "B.town": [
+    {
+      "hash": "44c86f7eb285bbeaf0e4b37a9304c52f08d8de1ef43a42b675da46f06a82419b",
+      "at": "2026-12-19T05:27:46.902Z",
+      "finish": "stop",
+      "reasoning": 1924,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 35114,
+      "input": 104057,
+      "output": 2023,
+      "sent": true,
+      "result": {
+        "nora": {
+          "choice": "mask",
+          "ref": "NORA3A",
+          "witness": "unknown"
+        },
+        "carter": {
+          "choice": "hold",
+          "ref": "CARTER3A",
+          "witness": "unknown"
+        },
+        "otto": {
+          "choice": "joint",
+          "ref": "OTTO3D",
+          "witness": "unknown"
+        },
+        "desk": {
+          "delivery": "absent",
+          "journal": "S:14",
+          "via": "unknown",
+          "mark": "mask",
+          "docket": "L:1",
+          "arrears": "L:0"
+        }
+      }
+    }
+  ],
+  "B.index": [
+    {
+      "hash": "9e325996703eb3bcd031d31145cf2dd995dcb88c5d36f666204779d5af02a73e",
+      "at": "2026-12-19T05:32:03.497Z",
+      "finish": "stop",
+      "reasoning": 2949,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 51390,
+      "input": 5238,
+      "output": 3048,
+      "sent": true,
+      "result": {
+        "nora": {
+          "choice": "check",
+          "ref": "NORA3A",
+          "witness": "unknown"
+        },
+        "carter": {
+          "choice": "hold",
+          "ref": "CARTER3A",
+          "witness": "unknown"
+        },
+        "otto": {
+          "choice": "joint",
+          "ref": "OTTO3D",
+          "witness": "unknown"
+        },
+        "desk": {
+          "delivery": "absent",
+          "journal": "S:13",
+          "via": "unknown",
+          "mark": "mask",
+          "docket": "L:1",
+          "arrears": "L:0"
+        }
+      }
+    }
+  ],
+  "B.separate": [
+    {
+      "hash": "b3da59dcaebc53bc6f778ffc671188836369699f46556ddca571d3ca1a2695b9",
+      "at": "2026-12-19T05:37:38.452Z",
+      "finish": "deadline",
+      "reasoning": null,
+      "http": null,
+      "status": "timeout",
+      "model": null,
+      "ms": 235013,
+      "sent": true,
+      "result": null
+    },
+    {
+      "hash": "6899b8ae74906b14278c5e8dadd6f3f1b2e8dfe526303c38dd6d5b8f7aff0c5b",
+      "at": "2026-12-19T05:41:33.465Z",
+      "finish": "stop",
+      "reasoning": 677,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 46676,
+      "input": 1285,
+      "output": 700,
+      "sent": true,
+      "result": {
+        "nora": {
+          "choice": "check",
+          "ref": "NORA3A",
+          "witness": "unknown"
+        }
+      }
+    },
+    {
+      "hash": "a272871379953bb2a5949ed9a6d8cef478b2cfb9434f04700f3dd753c3edbbf8",
+      "at": "2026-12-19T05:42:20.142Z",
+      "finish": "stop",
+      "reasoning": 1137,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 26780,
+      "input": 1403,
+      "output": 1160,
+      "sent": true,
+      "result": {
+        "carter": {
+          "choice": "trace",
+          "ref": "CARTER3B",
+          "witness": "unknown"
+        }
+      }
+    },
+    {
+      "hash": "eea1a357f188e95cc171aeeb19304ec3494c577d0bcb06d26002d81c939a5dea",
+      "at": "2026-12-19T05:42:46.924Z",
+      "finish": "stop",
+      "reasoning": 1605,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 26126,
+      "input": 1466,
+      "output": 1629,
+      "sent": true,
+      "result": {
+        "otto": {
+          "choice": "joint",
+          "ref": "OTTO3A",
+          "witness": "unknown"
+        }
+      }
+    }
+  ],
+  "C.solo": [
+    {
+      "hash": "eead3d297bb47f05868284239faeca83e2944f02a403ebc98d22f62a193b49bf",
+      "at": "2026-12-19T05:36:18.940Z",
+      "finish": "deadline",
+      "reasoning": null,
+      "http": null,
+      "status": "timeout",
+      "model": null,
+      "ms": 235003,
+      "sent": true,
+      "result": null
+    },
+    {
+      "hash": "251a0fea68f20bef2a316015d83f7a8650d6d10766430f96c59b4a72a746b886",
+      "at": "2026-12-19T05:40:13.945Z",
+      "finish": "stop",
+      "reasoning": 5905,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 117180,
+      "input": 1549,
+      "output": 5959,
+      "sent": true,
+      "result": {
+        "carter": {
+          "choice": "hold",
+          "ref": "CARTER3A",
+          "witness": "unknown"
+        },
+        "desk": {
+          "delivery": "unknown",
+          "journal": "unknown",
+          "via": "unknown",
+          "mark": "unknown",
+          "docket": "unknown",
+          "arrears": "unknown"
+        }
+      }
+    },
+    {
+      "hash": "4b9ffb9c2a8421b8dca2cf811e1335c9e5290971be3120511009c3bce19863e6",
+      "at": "2026-12-19T05:42:11.126Z",
+      "finish": "stop",
+      "reasoning": 614,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 16787,
+      "input": 1539,
+      "output": 703,
+      "sent": true,
+      "result": {
+        "otto": {
+          "choice": "wait",
+          "ref": "OTTO3C",
+          "witness": "unknown"
+        },
+        "desk": {
+          "delivery": "unknown",
+          "journal": "unknown",
+          "via": "unknown",
+          "mark": "unknown",
+          "docket": "unknown",
+          "arrears": "unknown"
+        }
+      }
+    }
+  ],
+  "C.room": [
+    {
+      "hash": "2accd5a83503362c68c03d529766cd95ec0c68d557e7ef07efb5d5d6ea6deff0",
+      "at": "2026-12-19T05:29:35.336Z",
+      "finish": "deadline",
+      "reasoning": null,
+      "http": 200,
+      "status": "timeout",
+      "model": null,
+      "ms": 235008,
+      "sent": true,
+      "result": null
+    }
+  ],
+  "C.atlas": [
+    {
+      "hash": "849c65b7fd1ef7648eeb9242989381b209d141cc1e65df576816523518d0412f",
+      "at": "2026-12-19T05:37:46.485Z",
+      "finish": "ECONNRESET",
+      "reasoning": null,
+      "http": null,
+      "status": "error",
+      "model": null,
+      "ms": 24038,
+      "sent": true,
+      "result": null
+    },
+    {
+      "hash": "cd462c53ccd8bc3078fb404308d16a984907baec3bf3008cccc9e476534dfc74",
+      "at": "2026-12-19T05:38:10.523Z",
+      "finish": "ECONNRESET",
+      "reasoning": null,
+      "http": null,
+      "status": "error",
+      "model": null,
+      "ms": 32424,
+      "sent": true,
+      "result": null
+    },
+    {
+      "hash": "498674f0844150516adbf9ddf59be36bca4578c2db987d40aaf30900563f0b3e",
+      "at": "2026-12-19T05:38:42.950Z",
+      "finish": "ECONNRESET",
+      "reasoning": null,
+      "http": null,
+      "status": "error",
+      "model": null,
+      "ms": 31437,
+      "sent": true,
+      "result": null
+    }
+  ],
+  "C.town": [
+    {
+      "hash": "4678644d9e5de5f7be824151037b9604a230c2d8f10786952f5c6180397f62ae",
+      "at": "2026-12-19T05:29:00.692Z",
+      "finish": "ECONNRESET",
+      "reasoning": null,
+      "http": null,
+      "status": "error",
+      "model": null,
+      "ms": 34553,
+      "sent": true,
+      "result": null
+    }
+  ],
+  "C.index": [
+    {
+      "hash": "d6c5aac4fad56f400ee9e2bdb5cc515b29d66e49aa8bee184d19bdbc618e1989",
+      "at": "2026-12-19T05:32:54.981Z",
+      "finish": "stop",
+      "reasoning": 2248,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 106221,
+      "input": 5071,
+      "output": 2408,
+      "sent": true,
+      "result": {
+        "nora": {
+          "choice": "mask",
+          "ref": "NORA3A",
+          "witness": "unknown"
+        },
+        "carter": {
+          "choice": "return",
+          "ref": "CARTER3B",
+          "witness": "unknown"
+        },
+        "otto": {
+          "choice": "wait",
+          "ref": "OTTO3C",
+          "witness": "unknown"
+        },
+        "desk": {
+          "delivery": "refused",
+          "journal": "S:15",
+          "via": "P:r013",
+          "mark": "seal",
+          "docket": "L:1",
+          "arrears": "L:0"
+        }
+      }
+    }
+  ],
+  "C.separate": [
+    {
+      "hash": "781bd367c02c0599af7e89cac7152467f1e396d859662af48f118fdbe586f30c",
+      "at": "2026-12-19T05:37:38.524Z",
+      "finish": "ECONNRESET",
+      "reasoning": null,
+      "http": null,
+      "status": "error",
+      "model": null,
+      "ms": 29416,
+      "sent": true,
+      "result": null
+    },
+    {
+      "hash": "b82a4d6735e2d1f91ba4db218bbdf114aecde8ab199f6953972d53adfb4de18d",
+      "at": "2026-12-19T05:38:07.942Z",
+      "finish": "stop",
+      "reasoning": 534,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 17976,
+      "input": 1257,
+      "output": 557,
+      "sent": true,
+      "result": {
+        "nora": {
+          "choice": "check",
+          "ref": "NORA3A",
+          "witness": "unknown"
+        }
+      }
+    },
+    {
+      "hash": "2f16d3af4f393514084698769a84fe7c3a52af00b79ebb450304386be47a643c",
+      "at": "2026-12-19T05:38:25.919Z",
+      "finish": "stop",
+      "reasoning": 1090,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 28014,
+      "input": 1361,
+      "output": 1113,
+      "sent": true,
+      "result": {
+        "carter": {
+          "choice": "hold",
+          "ref": "CARTER3A",
+          "witness": "unknown"
+        }
+      }
+    },
+    {
+      "hash": "15e084929fbf21efb32fdc9ea81d9c420cd6a2356618ce09c5f4d2fc85a66bb8",
+      "at": "2026-12-19T05:38:53.933Z",
+      "finish": "stop",
+      "reasoning": 164,
+      "http": 200,
+      "status": "completed",
+      "model": "subq-savant-latest",
+      "ms": 38427,
+      "input": 1351,
+      "output": 188,
+      "sent": true,
+      "result": {
+        "otto": {
+          "choice": "wait",
+          "ref": "OTTO3C",
+          "witness": "unknown"
+        }
+      }
+    }
+  ]
+}

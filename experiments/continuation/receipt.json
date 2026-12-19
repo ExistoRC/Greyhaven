@@ -1,0 +1,20 @@
+{
+  "case": "private",
+  "day": 4,
+  "bytes": 45085,
+  "hash": "b989dd00b78c29f2c64636af56858869b20e44d26605b42cfac4e41bce1616f7",
+  "model": "subq-savant-latest",
+  "input": 15207,
+  "output": 1274,
+  "status": "completed",
+  "http": 200,
+  "ms": 22252,
+  "sent": true,
+  "verified": true,
+  "choice": "via-0",
+  "source": "J3",
+  "checkedQuestion": true,
+  "action": "请艾伦·费雪转一张便条",
+  "dayAfter": 5,
+  "receivedReply": true
+}

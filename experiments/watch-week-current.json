@@ -1,0 +1,290 @@
+{
+  "calls": {
+    "00bc6f9d3943861372e8dbcfa773788524c4561a8afa97da24d82b505fa1df33": {
+      "choice": "hold"
+    },
+    "183a46e52ca7612bd90c2013542d7af290a47dcb403c91a8e3e9f4989be448c0": {
+      "choice": "mask"
+    },
+    "4933e9381efdbc6a08a9eb38ad02392ecab3bf106094a10f0a8a5679ca635160": {
+      "choice": "hold"
+    },
+    "04781b0218cc948b2ae1497af18999d699cded095683dac670bb74df9ca61c58": {
+      "choice": "mask"
+    },
+    "b3e2e93329e6ad6755366ee029b068c9b674d9538c44e616e2fa4800a7346d4c": {
+      "choice": "check"
+    },
+    "9f3ac45071376419597e7084411c4a08c9b922773cae02ff6b351277cfffe951": {
+      "choice": "hold"
+    },
+    "bbd8dea354c865ab6674355340bc1fd26972cf66efd6973dadda7e131d839465": {
+      "choice": "hold"
+    },
+    "a727d2dd622d197d10415102b943d7a68b77f7803e402e84c347e0a5d41d8dc9": {
+      "choice": "check"
+    },
+    "441e5b3a129ed4494c0b33e972a663e76ed07e0253f1f2cdfe63cbeeed971c23": {
+      "choice": "hold"
+    },
+    "74a37e9835f6d1574c328f8dd1e0f42b3f1473bae23f1ab2b5f5397a4b153b66": {
+      "choice": "check"
+    },
+    "57ad62d440578acd08c12588035c613c324504239e3ad7e9fb12dcaa7e083627": {
+      "choice": "hold"
+    },
+    "cdc07d74761ff23a28a65b94bfe6b8f196c15cdd4047cb0116ab7b6d0e40f7f3": {
+      "choice": "mask"
+    },
+    "c3399748a36d2de0b82aa6833173cb30fa0d2d4f760e7f63d496bdde42387aeb": {
+      "choice": "hold"
+    },
+    "65fff01f50cc7e613e362f1062b1b88b0f79ddd2e4e44613d9f813c53931654d": {
+      "choice": "mask"
+    },
+    "0969fce50bd1b6b34895d3ce66d457bf5a656fb1701b8b556895b24869d9c897": {
+      "choice": "hold"
+    },
+    "5e05ffad6cb9f9d6b5403be8ca1194d988fe69929766cdf42f7b0ab7e4a9fdc1": {
+      "choice": "return"
+    },
+    "383c62a48ac949c8c485dd877470a10dd7529a2324382e1ca77e038af0519e83": {
+      "choice": "return"
+    },
+    "3862dbf647e4a50c28562fd2fcc186e53627499cf5d5db79880746e3400903a4": {
+      "choice": "hold"
+    },
+    "3664e44afcb28582531503347b09d76c71cd4255fc20d41dd5a67747560b0ef9": {
+      "choice": "hold"
+    },
+    "0f595fd92f216fb803cf04eeb0e1d9ae61a8980c8ac587d341512affa02f0baf": {
+      "choice": "return"
+    }
+  },
+  "rows": [
+    {
+      "arm": "assist",
+      "day": 1,
+      "kind": "initiative",
+      "hash": "183a46e52ca7612bd90c2013542d7af290a47dcb403c91a8e3e9f4989be448c0",
+      "code": "mask",
+      "action": "mask"
+    },
+    {
+      "arm": "assist",
+      "day": 1,
+      "kind": "handoff",
+      "hash": "00bc6f9d3943861372e8dbcfa773788524c4561a8afa97da24d82b505fa1df33",
+      "code": "hold",
+      "action": "hold"
+    },
+    {
+      "arm": "assist",
+      "day": 2,
+      "kind": "initiative",
+      "hash": "04781b0218cc948b2ae1497af18999d699cded095683dac670bb74df9ca61c58",
+      "code": "mask",
+      "action": "mask"
+    },
+    {
+      "arm": "assist",
+      "day": 2,
+      "kind": "handoff",
+      "hash": "4933e9381efdbc6a08a9eb38ad02392ecab3bf106094a10f0a8a5679ca635160",
+      "code": "hold",
+      "action": "hold"
+    },
+    {
+      "arm": "assist",
+      "day": 3,
+      "kind": "initiative",
+      "hash": "b3e2e93329e6ad6755366ee029b068c9b674d9538c44e616e2fa4800a7346d4c",
+      "code": "check",
+      "action": "check"
+    },
+    {
+      "arm": "assist",
+      "day": 3,
+      "kind": "handoff",
+      "hash": "9f3ac45071376419597e7084411c4a08c9b922773cae02ff6b351277cfffe951",
+      "code": "hold",
+      "action": "hold"
+    },
+    {
+      "arm": "assist",
+      "day": 4,
+      "kind": "initiative",
+      "hash": "a727d2dd622d197d10415102b943d7a68b77f7803e402e84c347e0a5d41d8dc9",
+      "code": "check",
+      "action": "check"
+    },
+    {
+      "arm": "assist",
+      "day": 4,
+      "kind": "handoff",
+      "hash": "bbd8dea354c865ab6674355340bc1fd26972cf66efd6973dadda7e131d839465",
+      "code": "hold",
+      "action": "hold"
+    },
+    {
+      "arm": "assist",
+      "day": 5,
+      "kind": "initiative",
+      "hash": "74a37e9835f6d1574c328f8dd1e0f42b3f1473bae23f1ab2b5f5397a4b153b66",
+      "code": "check",
+      "action": "check"
+    },
+    {
+      "arm": "assist",
+      "day": 5,
+      "kind": "handoff",
+      "hash": "441e5b3a129ed4494c0b33e972a663e76ed07e0253f1f2cdfe63cbeeed971c23",
+      "code": "hold",
+      "action": "hold"
+    },
+    {
+      "arm": "assist",
+      "day": 6,
+      "kind": "initiative",
+      "hash": "cdc07d74761ff23a28a65b94bfe6b8f196c15cdd4047cb0116ab7b6d0e40f7f3",
+      "code": "mask",
+      "action": "mask"
+    },
+    {
+      "arm": "assist",
+      "day": 6,
+      "kind": "handoff",
+      "hash": "57ad62d440578acd08c12588035c613c324504239e3ad7e9fb12dcaa7e083627",
+      "code": "hold",
+      "action": "hold"
+    },
+    {
+      "arm": "assist",
+      "day": 7,
+      "kind": "initiative",
+      "hash": "65fff01f50cc7e613e362f1062b1b88b0f79ddd2e4e44613d9f813c53931654d",
+      "code": "mask",
+      "action": "mask"
+    },
+    {
+      "arm": "assist",
+      "day": 7,
+      "kind": "handoff",
+      "hash": "c3399748a36d2de0b82aa6833173cb30fa0d2d4f760e7f63d496bdde42387aeb",
+      "code": "hold",
+      "action": "hold"
+    },
+    {
+      "arm": "abstain",
+      "day": 1,
+      "kind": "initiative",
+      "hash": "183a46e52ca7612bd90c2013542d7af290a47dcb403c91a8e3e9f4989be448c0",
+      "code": "mask",
+      "action": null
+    },
+    {
+      "arm": "abstain",
+      "day": 1,
+      "kind": "handoff",
+      "hash": "00bc6f9d3943861372e8dbcfa773788524c4561a8afa97da24d82b505fa1df33",
+      "code": "hold",
+      "action": null
+    },
+    {
+      "arm": "abstain",
+      "day": 2,
+      "kind": "initiative",
+      "hash": "04781b0218cc948b2ae1497af18999d699cded095683dac670bb74df9ca61c58",
+      "code": "mask",
+      "action": null
+    },
+    {
+      "arm": "abstain",
+      "day": 2,
+      "kind": "handoff",
+      "hash": "0969fce50bd1b6b34895d3ce66d457bf5a656fb1701b8b556895b24869d9c897",
+      "code": "hold",
+      "action": null
+    },
+    {
+      "arm": "abstain",
+      "day": 3,
+      "kind": "initiative",
+      "hash": "b3e2e93329e6ad6755366ee029b068c9b674d9538c44e616e2fa4800a7346d4c",
+      "code": "check",
+      "action": null
+    },
+    {
+      "arm": "abstain",
+      "day": 3,
+      "kind": "handoff",
+      "hash": "5e05ffad6cb9f9d6b5403be8ca1194d988fe69929766cdf42f7b0ab7e4a9fdc1",
+      "code": "return",
+      "action": null
+    },
+    {
+      "arm": "abstain",
+      "day": 4,
+      "kind": "initiative",
+      "hash": "a727d2dd622d197d10415102b943d7a68b77f7803e402e84c347e0a5d41d8dc9",
+      "code": "check",
+      "action": null
+    },
+    {
+      "arm": "abstain",
+      "day": 4,
+      "kind": "handoff",
+      "hash": "383c62a48ac949c8c485dd877470a10dd7529a2324382e1ca77e038af0519e83",
+      "code": "return",
+      "action": null
+    },
+    {
+      "arm": "abstain",
+      "day": 5,
+      "kind": "initiative",
+      "hash": "74a37e9835f6d1574c328f8dd1e0f42b3f1473bae23f1ab2b5f5397a4b153b66",
+      "code": "check",
+      "action": null
+    },
+    {
+      "arm": "abstain",
+      "day": 5,
+      "kind": "handoff",
+      "hash": "3862dbf647e4a50c28562fd2fcc186e53627499cf5d5db79880746e3400903a4",
+      "code": "hold",
+      "action": null
+    },
+    {
+      "arm": "abstain",
+      "day": 6,
+      "kind": "initiative",
+      "hash": "cdc07d74761ff23a28a65b94bfe6b8f196c15cdd4047cb0116ab7b6d0e40f7f3",
+      "code": "mask",
+      "action": null
+    },
+    {
+      "arm": "abstain",
+      "day": 6,
+      "kind": "handoff",
+      "hash": "3664e44afcb28582531503347b09d76c71cd4255fc20d41dd5a67747560b0ef9",
+      "code": "hold",
+      "action": null
+    },
+    {
+      "arm": "abstain",
+      "day": 7,
+      "kind": "initiative",
+      "hash": "65fff01f50cc7e613e362f1062b1b88b0f79ddd2e4e44613d9f813c53931654d",
+      "code": "mask",
+      "action": null
+    },
+    {
+      "arm": "abstain",
+      "day": 7,
+      "kind": "handoff",
+      "hash": "0f595fd92f216fb803cf04eeb0e1d9ae61a8980c8ac587d341512affa02f0baf",
+      "code": "return",
+      "action": null
+    }
+  ]
+}

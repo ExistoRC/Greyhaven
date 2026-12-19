@@ -1,0 +1,15 @@
+# Greyhaven · three days in 3D and twenty-seven in the book
+
+Month.cmd or npm run month opens the sequel selector. Choose a sample to start on November 1. You can also open the book from the final hearing in Play.cmd. Sample saves and the player’s own history remain separate.
+
+Play.cmd or npm start opens the full three-day case (04). Shift.cmd or npm run shift opens the day-three shift experiment in case B (09). Use the 09A, 09B and 09C launchers in 玩法重铸 for alternate histories. After installing dependencies, npm run council regrades the recorded decisions offline.
+
+Source edition for Windows x64. Install Node 24, then run npm ci --ignore-scripts --no-audit --no-fund. Place the official Godot 4.5.1 binary at tools/godot451/Godot_v4.5.1-stable_win64.exe and double-click Play.cmd. This edition uses the in-engine sound effects with no external soundtrack.
+
+Use a writable directory. The launcher opens a local service at 127.0.0.1:47847. Close any other Greyhaven 04 service before switching folders. It creates its own data directory on launch. Start with a new save in this copy.
+
+The standalone game uses world/release-memory.mjs for the three-day story. It checks known recipients, confirmed records, direct quotations, chronology and branch identity. Its offstage priorities are specific to the demo. The authoring environment is excluded. Do not transfer saves between the two engines.
+
+Node 24 can replay the redacted evidence exercise without a server, API key, npm installation or model request. Run node experiments/subq-field/replay-public.mjs. The package does not include live request logs, watch-grid result sets or private databases. Grid analysis tools require your own runs. Tests use local fixtures.
+
+See the upstream Godot and Node.js projects for third-party license notices. This source bundle does not grant rights to original recordings or to unrelated private projects.

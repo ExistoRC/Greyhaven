@@ -1,0 +1,13 @@
+.env
+.env.*
+node_modules/
+data/
+/runtime/
+music/
+outputs/
+godot/.godot/
+tools/godot451/
+*.log
+*.db*
+*.sqlite*
+*.exe

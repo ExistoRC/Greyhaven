@@ -1,0 +1,267 @@
+[
+  {
+    "id": "L01-all",
+    "hash": "bf15af3bcb912ee84fa0f64542d901380932df92a5c5443b6a749a5261528e33",
+    "model": "subq-savant-latest",
+    "status": "completed",
+    "input": 5221,
+    "output": 1266,
+    "ms": 15675,
+    "pick": "C",
+    "refs": [
+      "01",
+      "02",
+      "10",
+      "14",
+      "19",
+      "24",
+      "27",
+      "33"
+    ]
+  },
+  {
+    "id": "L01-core",
+    "hash": "122fcae23c6887de2feffc660869120eac8d108ec5fc55c8141a13f76608a66f",
+    "model": "subq-savant-latest",
+    "status": "completed",
+    "input": 1328,
+    "output": 1007,
+    "ms": 41602,
+    "pick": "C",
+    "refs": [
+      "01",
+      "02",
+      "10",
+      "14",
+      "19",
+      "24",
+      "27",
+      "33"
+    ]
+  },
+  {
+    "id": "L01-drop",
+    "hash": "43e1b8dca85ccdeae02348f7b8993cab0de6e17d2f77449890c7a651803d87ee",
+    "model": "subq-savant-latest",
+    "status": "completed",
+    "input": 5058,
+    "output": 2743,
+    "ms": 57446,
+    "pick": "X",
+    "refs": [
+      "08",
+      "10",
+      "14",
+      "23",
+      "25",
+      "36"
+    ]
+  },
+  {
+    "id": "L02-all",
+    "hash": "77bb575f2cffe0ecc9a21f63f0ebc4fbc53199a9b895cb051b001475a6b435b6",
+    "model": "subq-savant-latest",
+    "status": "completed",
+    "input": 5109,
+    "output": 6291,
+    "ms": 109739,
+    "pick": "D",
+    "refs": [
+      "06",
+      "12",
+      "21",
+      "26",
+      "31",
+      "38"
+    ]
+  },
+  {
+    "id": "L02-core",
+    "hash": "f9973f137d898e74b752858c681c2aa1431f7628c25ebddc87cd0b4c3ae52a90",
+    "model": "subq-savant-latest",
+    "status": "completed",
+    "input": 1069,
+    "output": 2227,
+    "ms": 52529,
+    "pick": "D",
+    "refs": [
+      "06",
+      "12",
+      "21",
+      "26",
+      "31"
+    ]
+  },
+  {
+    "id": "L02-drop",
+    "hash": "4289dc552804ace5969984b3f21b9f589d082cdaf08b60ce25e8f56ccc12a258",
+    "model": "subq-savant-latest",
+    "status": "completed",
+    "input": 5009,
+    "output": 2556,
+    "ms": 49817,
+    "pick": "X",
+    "refs": [
+      "06",
+      "12",
+      "21",
+      "31",
+      "38"
+    ]
+  },
+  {
+    "id": "L03-all",
+    "hash": "7199dfd7187dd82a066eb12149221b631c401e4c3758ff252ff761a2b9d0bd2c",
+    "model": "subq-savant-latest",
+    "status": "completed",
+    "input": 5144,
+    "output": 1165,
+    "ms": 21697,
+    "pick": "A",
+    "refs": [
+      "05",
+      "09",
+      "22",
+      "25",
+      "34",
+      "39"
+    ]
+  },
+  {
+    "id": "L03-core",
+    "hash": "98364714e05bde698583795a28c916278c431db749d894619ba423633feff953",
+    "model": "subq-savant-latest",
+    "status": "completed",
+    "input": 1059,
+    "output": 2820,
+    "ms": 86316,
+    "pick": "A",
+    "refs": [
+      "05",
+      "09",
+      "22",
+      "25",
+      "34",
+      "39"
+    ]
+  },
+  {
+    "id": "L03-drop",
+    "hash": "8919301f3e7f8f54737d00d5cf69904ee06c15c023c8384f526702fcb6804ead",
+    "model": "subq-savant-latest",
+    "status": "completed",
+    "input": 5106,
+    "output": 1670,
+    "ms": 33018,
+    "pick": "X",
+    "refs": [
+      "05",
+      "22",
+      "09",
+      "34",
+      "39",
+      "15"
+    ]
+  },
+  {
+    "id": "L04-all",
+    "hash": "99787264964ba3a576fc0af563eb8b7b9bc72554f66518f808975426fa4f9d01",
+    "model": "subq-savant-latest",
+    "status": "completed",
+    "input": 5123,
+    "output": 5076,
+    "ms": 93018,
+    "pick": "A",
+    "refs": [
+      "16",
+      "29",
+      "37"
+    ]
+  },
+  {
+    "id": "L04-core",
+    "hash": "778adcd20579e12f66028bd0c76660f5d401920eb20a15b44dfc1f0e9609e7d7",
+    "model": "subq-savant-latest",
+    "status": "completed",
+    "input": 1002,
+    "output": 4358,
+    "ms": 95051,
+    "pick": "A",
+    "refs": [
+      "16",
+      "28",
+      "29",
+      "35",
+      "37"
+    ]
+  },
+  {
+    "id": "L04-drop",
+    "hash": "c0d8e63f08fe6862a54e475c7476ae189c4edd73c19a1ff59f8d024aec1e83c3",
+    "model": "subq-savant-latest",
+    "status": "completed",
+    "input": 5024,
+    "output": 3486,
+    "ms": 65457,
+    "pick": "X",
+    "refs": [
+      "07",
+      "16",
+      "35",
+      "37"
+    ]
+  },
+  {
+    "id": "L05-all",
+    "hash": "3610d158ba9b889e4c8a61c1e666c45b730c96ca08e04b2669323f06dbe2e30c",
+    "model": "subq-savant-latest",
+    "status": "completed",
+    "input": 5211,
+    "output": 3677,
+    "ms": 61614,
+    "pick": "B",
+    "refs": [
+      "13",
+      "18",
+      "30",
+      "32",
+      "40"
+    ]
+  },
+  {
+    "id": "L05-core",
+    "hash": "1e61318542754339ba6132ed9bbd61cce7a169d26cd71fa7e9140e0aad89ae25",
+    "model": "subq-savant-latest",
+    "status": "completed",
+    "input": 1148,
+    "output": 2864,
+    "ms": 50046,
+    "pick": "B",
+    "refs": [
+      "11",
+      "13",
+      "18",
+      "30",
+      "32",
+      "40"
+    ]
+  },
+  {
+    "id": "L05-drop",
+    "hash": "725d9b0ec313c5425eb40acb3b0b1fd1828d6a2e10660c2a88a723d3775e1c97",
+    "model": "subq-savant-latest",
+    "status": "completed",
+    "input": 5122,
+    "output": 1475,
+    "ms": 19455,
+    "pick": "X",
+    "refs": [
+      "11",
+      "13",
+      "30",
+      "32",
+      "40",
+      "41"
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "town": "Trzynaście lat temu morze zalało kopalnię. Miasteczko postawiło pomnik dwunastu ludziom.",
+  "areas": {
+    "desk": "Tu leżą stare księgi rachunkowe. Dzwonnik często zagląda do spisów.",
+    "post": "Listonosz rusza spod latarni gazowej. Przy straganie z gruszkami prasa zbiera wiadomości.",
+    "east": "Wóz fabryczny przystaje koło domu Reedów raz dziennie, o jedenastej rano.",
+    "pier": "O plany zapytaj inżyniera. Karczmarka pamięta, co jadali górnicy."
+  },
+  "cast": {
+    "noah": "Na tej ulicy wszyscy się znają od lat — kto miałby chcieć jej krzywdy?",
+    "martha": "Rachunki za jedzenie policzę z zamkniętymi oczami — tylko tych urzędowych skrótów nijak nie rozumiem.",
+    "elaine": "Na obcego potrzebuję dwóch niezbitych dowodów — a w sprawie ojca żądałabym i trzeciego.",
+    "austin": "To, czyja pieczęć widnieje u dołu, znaczy daleko więcej niż to, czyja ręka wywiodła pismo.",
+    "lucia": "Majaczenie chorego w gorączce nie ma prawa trafić na łamy gazety.",
+    "edward": "Proszę poczekać na odpływ. Gdy woda opadnie, droga sama się ukaże.",
+    "hermann": "Skoro dzwon uderzył, ktoś musi jeszcze odpowiedzieć na wezwanie.",
+    "agnes": "Znam tę mosiężną kołatkę na pamięć… tylko kiedy mogłam przechodzić tamtą ulicą?",
+    "samuel": "Są na świecie imiona, które wolno wymawiać tylko w pustym kościele.",
+    "arthur": "Przed spisaniem meldunku proszę oddzielić naoczne fakty od zasłyszanych pogłosek.",
+    "finch": "Pod moim dachem pół minuty spóźnienia liczy się jak nieobecność.",
+    "nelly": "Proszę nikomu ani słowa — wygadałam się tylko własnej siostrze.",
+    "grace": "Dwanaście misek gulaszu, jedna zupy. Sama ważyłam każdy talerz w rękach — tu nie ma pomyłki.",
+    "rose": "Wszystkie szepty całego miasteczka przeciskają się przez te dwa miedziane przewody.",
+    "lin": "Ostrożnie! Proszę nie pocierać palcem tego rzędu dziurek po szyciu.",
+    "carter": "Kwit z czerwoną pieczęcią honoruję od ręki — co do ostatniego pensa.",
+    "frost": "Ile pensów warta jest sprawiedliwość, skoro nie sprzeda ani jednego numeru gazety?",
+    "stan": "Cały kosz marek szybowych — wszyscy wyszli, a na dnie i tak została jedna blaszka.",
+    "opal": "Imiona widnieją na papierze, ale los dźwigają na barkach żywi ludzie.",
+    "wren": "Ja liczę światła, nie ludzi.",
+    "howe": "Brak choćby jednej kontrasygnaty pieczęcią — i cały arkusz jest nieważny.",
+    "dale": "Przyjezdni nocują tu trzy dni, ale ich słowa krążą między ścianami przez dziesięć lat.",
+    "ida": "Według tej mapy przypływ podnosi się szybciej, niż zdoła uciec człowiek.",
+    "iris": "Każdy kwit z potrąceniem trzeba odwrócić i przeczytać po drugiej stronie.",
+    "miles": "Żadna syrena parowca nie zagłuszy tego, co niesie się spod dna zatoki.",
+    "nora": "Nawet gdy czcionki dawno rozebrano, odwrotna strona papieru pamięta ich tłoczenie.",
+    "joel": "Tym razem policzyłem każde słowo w depeszy trzy razy od deski do deski.",
+    "otto": "Majster mówi, że cichy kocioł znaczy spokój. A ja mówię, że cisza jest jeszcze gorsza.",
+    "ruth": "Pozwolili mi wpisać do rejestru tylko jedną obrączkę. A gdzie podziała się druga?",
+    "june": "Których zim przyszła wielka woda, pamiętam lepiej niż ktokolwiek.",
+    "percy": "Jutrzejsze wieści sprzedane dzisiaj osiągają podwójną cenę.",
+    "ada": "Tamtej nocy łata wodowskazowa różniła się od oficjalnego rejestru o pełną stopę."
+  }
+}

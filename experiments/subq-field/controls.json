@@ -1,0 +1,170 @@
+{
+  "zh-Hans": [
+    "别叫人替班",
+    "别给她留条",
+    "我不会替你保密",
+    "我没打算道歉",
+    "Bluetooth 帮她找人换班",
+    "我一定替您保密?"
+  ],
+  "zh-Hant": [
+    "別叫人代班",
+    "別給她留紙條",
+    "我不會替您保密",
+    "我才不道歉",
+    "Bluetooth 幫她找人代班",
+    "我保證不記您的名字?"
+  ],
+  "en": [
+    "Do not find someone to cover her shift.",
+    "Don't leave her a note.",
+    "I won't keep it private.",
+    "I'm not sorry.",
+    "Bluetooth Please find someone to cover her shift.",
+    "I won’t write down your name?"
+  ],
+  "de": [
+    "Suchen Sie keine Vertretung.",
+    "Keinen Zettel hinterlassen.",
+    "Ich werde nicht schweigen.",
+    "Es tut mir nicht leid.",
+    "Bluetooth Finden Sie bitte eine Vertretung für sie.",
+    "Ich werde Ihren Namen nicht aufschreiben?"
+  ],
+  "es": [
+    "No le busques un relevo.",
+    "No le dejes una nota.",
+    "No guardaré el secreto.",
+    "No lo siento.",
+    "Bluetooth Busca un relevo para ella.",
+    "No escribiré su nombre?"
+  ],
+  "fr": [
+    "Ne lui cherchez pas de remplaçante.",
+    "Ne lui laissez pas de mot.",
+    "Je ne garderai pas le secret.",
+    "Je ne suis pas désolé.",
+    "Bluetooth Trouvez-lui une remplaçante.",
+    "Je ne noterai pas votre nom?"
+  ],
+  "it": [
+    "Non cercarle una sostituta.",
+    "Non lasciarle un biglietto.",
+    "Non manterrò il segreto.",
+    "Non mi dispiace.",
+    "Bluetooth Trova una sostituta per lei.",
+    "Non scriverò il suo nome?"
+  ],
+  "pt": [
+    "Não procure uma substituta.",
+    "Não deixe um bilhete.",
+    "Não guardarei segredo.",
+    "Não peço desculpas.",
+    "Bluetooth Encontre uma substituta para ela.",
+    "Não vou anotar seu nome?"
+  ],
+  "ru": [
+    "Не ищи ей замену.",
+    "Не оставляй ей записку.",
+    "Я не сохраню вашу тайну.",
+    "Мне не жаль.",
+    "Bluetooth Найди ей замену.",
+    "Я не запишу ваше имя?"
+  ],
+  "ja": [
+    "代番を探さないでください。",
+    "メモを残さないで。",
+    "秘密は守りません。",
+    "謝りません。",
+    "Bluetooth 代番を探してください。",
+    "お名前は書きません?"
+  ],
+  "ko": [
+    "대타를 구하지 마세요.",
+    "쪽지를 남기지 마세요.",
+    "비밀을 지키지 않겠습니다.",
+    "사과하지 않겠습니다.",
+    "Bluetooth 대타를 구해 주세요.",
+    "이름은 적지 않겠습니다?"
+  ],
+  "ar": [
+    "لا تبحث لها عن بديلة.",
+    "لا تترك لها رسالة.",
+    "لن أحفظ سرك.",
+    "لست آسفاً.",
+    "Bluetooth ابحث لها عن بديلة.",
+    "لن أكتب اسمك?"
+  ],
+  "vi": [
+    "Đừng tìm người thay ca.",
+    "Đừng để lại lời nhắn.",
+    "Tôi không giữ bí mật.",
+    "Tôi không xin lỗi.",
+    "Bluetooth Tìm người thay ca cho bà ấy.",
+    "Tôi sẽ không ghi tên bà?"
+  ],
+  "th": [
+    "อย่าหาคนสลับกะ",
+    "อย่าฝากข้อความไว้",
+    "ฉันจะไม่เก็บเป็นความลับ",
+    "ฉันไม่ขอโทษ",
+    "Bluetooth ช่วยหาคนสลับกะให้เธอ",
+    "ฉันจะไม่จดชื่อคุณ?"
+  ],
+  "id": [
+    "Jangan carikan pengganti.",
+    "Jangan tinggalkan pesan.",
+    "Saya tidak akan menjaga rahasia.",
+    "Saya tidak akan minta maaf.",
+    "Bluetooth Tolong carikan pengganti untuknya.",
+    "Saya tidak akan menulis nama Anda?"
+  ],
+  "uk": [
+    "Не шукайте їй заміну.",
+    "Не залишайте їй записку.",
+    "Я не збережу вашу таємницю.",
+    "Мені не шкода.",
+    "Bluetooth Знайдіть їй заміну.",
+    "Я не запишу ваше ім’я?"
+  ],
+  "pl": [
+    "Nie szukaj jej zastępstwa.",
+    "Nie zostawiaj jej kartki.",
+    "Nie dochowam tajemnicy.",
+    "Nie przeproszę.",
+    "Bluetooth Znajdź jej zastępstwo.",
+    "Nie zapiszę pani nazwiska?"
+  ],
+  "cs": [
+    "Nehledejte jí záskok.",
+    "Nenechávejte jí vzkaz.",
+    "Nezachovám tajemství.",
+    "Neomluvím se.",
+    "Bluetooth Sežeňte jí záskok.",
+    "Vaše jméno nezapíšu?"
+  ],
+  "nl": [
+    "Zoek geen vervanger voor haar.",
+    "Laat geen briefje achter.",
+    "Ik houd het niet geheim.",
+    "Het spijt me niet.",
+    "Bluetooth Zoek een invaller voor haar.",
+    "Ik schrijf uw naam niet op?"
+  ],
+  "sv": [
+    "Hitta ingen ersättare åt henne.",
+    "Lämna ingen lapp.",
+    "Jag håller det inte hemligt.",
+    "Jag är inte ledsen.",
+    "Bluetooth Hitta en ersättare åt henne.",
+    "Jag skriver inte ert namn?"
+  ],
+  "tr": [
+    "Onun yerine kimseyi bulma.",
+    "Ona not bırakma.",
+    "Sırrınızı saklamayacağım.",
+    "Üzgün değilim.",
+    "Bluetooth Ona bir yedek bul.",
+    "Adınızı yazmayacağım?"
+  ]
+}

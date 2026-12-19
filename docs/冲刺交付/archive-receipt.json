@@ -1,0 +1,16 @@
+{
+  "model": "subq-savant-1.4",
+  "refs": [
+    "N-11",
+    "R-07",
+    "P-08",
+    "C-12"
+  ],
+  "pence": 39,
+  "shares": 13,
+  "documents": 9,
+  "input": 428,
+  "output": 471,
+  "elapsed": 11939,
+  "at": "2026-12-19T04:39:29.068Z"
+}

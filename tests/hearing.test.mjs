@@ -1,0 +1,177 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import {playMarginStory} from '../experiments/margin/story.mjs'
+import {view,command,create,settle,boundary} from '../world/watch.mjs'
+import {LiveSession} from '../world/live-session.mjs'
+import {agencyView} from '../world/agency.mjs'
+import {actorContext} from '../world/worldbook.mjs'
+import {marginConfidence} from '../world/margin.mjs'
+import {at} from '../world/schedule.mjs'
+
+const live=new LiveSession(null)
+const days={1:['market','strip'],2:['pier','strip'],3:['gate','strip']}
+const fresh=()=>create('test_margin_v4')
+const go=(w,where)=>command(w,{type:'travel',where})
+const g=(w,op,stamp=view(w).margin.stamp)=>command(w,{type:'margin',op,stamp})
+const action=(w,id)=>view(w).margin.actions.some(a=>a.id===id)
+const atDesk=(w,id,action)=>{
+ const row=Object.values(agencyView(w)).flat().find(x=>x.actorId===id&&x.actions.some(a=>a.id===action))
+ assert.ok(row,'应当能办理 '+id+' '+action)
+ return live.operate(w,{type:'agency',id:row.id,action})
+}
+const resident=(w,id)=>w.people.find(p=>p.id===id)
+const read=(w,id)=>actorContext(w,resident(w,id)).knowledge.filter(c=>c.id==='margin').map(c=>c.text).join(' ')
+const path=async options=>(await playMarginStory('B',4,{days,omit:['map'],waitAt:'pier',...options})).world
+test('第四版只用自己的分卷，开局不靠云端，重开不继承旧签名',async()=>{
+ const w=fresh(),stamp=view(w).margin.stamp
+ assert.equal(w.margin.edition,4)
+ assert.equal(agencyView(w).items[0].actorId,'lin')
+ await go(w,'market')
+ assert.ok(action(w,'joint'))
+ await g(w,'joint')
+ assert.equal(w.agency.ledger.seats[0],'margin-hearing-0')
+ assert.equal(resident(w,'nora').dutyAccount.exposure,1)
+ assert.equal(w.agency.ledger.offices[1].field,1)
+ const next=await command(w,{type:'restart'})
+ assert.equal(next.margin.edition,4)
+ assert.deepEqual(next.agency.ledger.seats,{})
+ await assert.rejects(g(next,'ask',stamp))
+ for(const slot of ['','margin_v1','margin_v2','margin_v3']){
+  const old=create(slot)
+  assert.equal(old.agency,undefined)
+  assert.ok(!action(old,'joint')&&!action(old,'v4'))
+ }
+})
+test('R 和 G 共用席位，先签的一份留下，另一份即使有证也不能再占',async()=>{
+ const w=fresh()
+ await go(w,'market')
+ await g(w,'strip')
+ assert.doesNotMatch(read(w,'ada'),/反排/)
+ await settle(w,at(8,10,1))
+ assert.match(read(w,'ada'),/反排/)
+ assert.doesNotMatch(read(w,'ada'),/父亲|诺拉/)
+ await go(w,'hall')
+ await atDesk(w,'howe','return')
+ const other=structuredClone(w)
+ await go(w,'pier')
+ const {stamp}=view(w).margin
+ await g(w,'joint')
+ await assert.rejects(g(w,'joint',stamp))
+ await go(w,'hall')
+ assert.deepEqual(agencyView(w).echoes[0].actions,[])
+ await settle(w,at(18,1,1))
+ assert.equal(w.agency.ledger.cases[0].loss,2)
+ assert.equal(w.margin.rounds[1].loss,0)
+ assert.equal(w.agency.ledger.seats[1],'margin-hearing-1')
+ assert.doesNotMatch(read(w,'otto'),/测标时刻/)
+ await atDesk(other,'howe','sponsor')
+ await go(other,'pier')
+ assert.equal(action(other,'joint'),false)
+ await assert.rejects(g(other,'joint'))
+ await go(other,'desk')
+ await settle(other,at(18,1,1))
+ assert.equal(other.agency.ledger.cases[0].loss,0)
+ assert.equal(other.margin.rounds[1].loss,2)
+})
+test('提前给林核号能腾出第二天的席位，签交仍要本人到场',async()=>{
+ const w=fresh()
+ await atDesk(w,'lin','check')
+ await go(w,'market')
+ await g(w,'strip')
+ await settle(w,at(8,12,1))
+ await go(w,'hall')
+ await atDesk(w,'howe','issue')
+ await go(w,'pier')
+ await g(w,'joint')
+ await settle(w,at(18,1,1))
+ assert.equal(w.agency.ledger.cases[0].closed.reason,'issue')
+ assert.equal(w.agency.ledger.cases[0].loss,0)
+ assert.equal(w.margin.rounds[1].initiative,'filed')
+ assert.equal(w.margin.rounds[1].loss,0)
+})
+test('只收到普通便条不能直接联名，退回不占席，拿到换标告示可以再问',async()=>{
+ const w=fresh()
+ await settle(w,at(8,10,1))
+ await go(w,'pier')
+ await g(w,'joint')
+ assert.equal(w.margin.needProof,true)
+ assert.equal(action(w,'joint'),false)
+ assert.equal(w.agency.ledger.seats[1],undefined)
+ await g(w,'peek')
+ await go(w,'hall')
+ await g(w,'send')
+ await go(w,'pier')
+ await g(w,'joint')
+ assert.equal(w.margin.request.kind,'joint')
+ assert.equal(w.agency.ledger.seats[1],'margin-hearing-1')
+})
+test('未封的测标时刻可以配一张 R 核过的报修号，迟到的回条不能冒领',async()=>{
+ const w=fresh()
+ await go(w,'market');await g(w,'joint')
+ await settle(w,at(8,11,1));await go(w,'gate')
+ await atDesk(w,'otto','check')
+ await settle(w,at(10,1,2))
+ await g(w,'strip')
+ assert.equal(w.margin.request,undefined)
+ await atDesk(w,'carter','issue')
+ await g(w,'strip')
+ const a=structuredClone(w)
+ await settle(w,at(20,30,2))
+ await settle(a,at(17,0,2));await settle(a,at(18,10,2));await settle(a,at(20,30,2))
+ assert.deepEqual(w.margin.rounds,a.margin.rounds)
+ assert.deepEqual(w.agency.ledger,a.agency.ledger)
+ assert.equal(w.margin.rounds[2].notice,true)
+ assert.equal(w.margin.rounds[2].seen,false)
+ assert.equal(marginConfidence(w),1)
+ assert.match(read(w,'edward'),/停炉条/)
+ assert.doesNotMatch(read(w,'edward'),/验过封蜡|亲手封/)
+})
+test('停炉条可以改变一个人的选择，不补证、不代答、封蜡与来信不能叠加',async()=>{
+ const alone=await path({days:{}}),chain=await path(),both=await path({waitAt:'chapel'})
+ assert.deepEqual(alone.margin.rounds.map(r=>r.loss),[3,2,4])
+ assert.deepEqual(chain.margin.rounds.map(r=>r.loss),[3,5,4])
+ assert.deepEqual([alone.verdict.route,chain.verdict.route],['echo','public'])
+ assert.equal(chain.verdict.confidence,both.verdict.confidence)
+ assert.equal(chain.act.ink,alone.act.ink)
+ for(const cut of ['invite','witness','name','bell','hearing']){
+  const missing=await path({omit:['map',cut]})
+  assert.equal(missing.verdict.responds,false,cut)
+ }
+ const risk=await path({days:{...days,2:['pier','strip','peek'],3:['gate','strip','peek']}})
+ assert.equal(risk.margin.rounds[2].notice,true)
+ assert.equal(marginConfidence(risk),-1)
+ assert.equal(risk.verdict.route,'echo')
+})
+test('十八点截止前不足六分钟时不再承诺，补班不抹去旧损失',async()=>{
+ const w=fresh()
+ await settle(w,at(10,1,2))
+ await go(w,'gate')
+ assert.ok(action(w,'joint'))
+ await settle(w,at(17,54,2))
+ assert.equal(action(w,'joint'),false)
+ await assert.rejects(g(w,'joint'))
+ assert.equal(w.agency.ledger.cases[0].loss,2)
+})
+test('怀表在交接或收班八分钟前停下，赶一条街仍够问一次，办过不重停',async()=>{
+ for(const [d,site,h,m] of [[0,'market',17,22],[1,'pier',15,22],[2,'gate',17,52]]){
+  const w=fresh()
+  await settle(w,at(h,m-1,d))
+  assert.equal(boundary(w).kind,'hearingCall')
+  await command(w,{type:'chime',until:'hearingCall'})
+  assert.equal(w.clock.nowMs,at(h,m,d))
+  assert.notEqual(boundary(w).kind,'hearingCall')
+  await go(w,site)
+  assert.ok(action(w,'joint'))
+ }
+ const w=fresh()
+ await go(w,'market');await g(w,'strip')
+ await settle(w,at(17,21))
+ assert.equal(boundary(w).kind,'marginBell')
+})
+test('原先四条主线在新版本也能不求助走到点名，不因多了一张便条平白改结局',async()=>{
+ for(const [id,route,confidence] of [['A','private',4],['B','public',2],['C','private',3],['D','echo',0]]){
+  const {world:w}=await playMarginStory(id,4)
+  assert.deepEqual([w.verdict.route,w.verdict.confidence],[route,confidence])
+ }
+})
+

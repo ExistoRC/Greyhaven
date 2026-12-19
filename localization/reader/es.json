@@ -1,0 +1,43 @@
+{
+  "town": "Hace trece años, el mar inundó la mina. El pueblo levantó un monumento por doce personas.",
+  "areas": {
+    "desk": "Aquí se guardan los libros de cuentas antiguos. El campanero suele consultar las listas.",
+    "post": "El cartero parte del farol de gas. La prensa recoge noticias en el puesto de peras.",
+    "east": "El carro de la fábrica para junto a la casa de los Reed una vez al día, a las once de la mañana.",
+    "pier": "Pregunte al ingeniero por los planos. La tabernera recuerda qué comían los mineros."
+  },
+  "cast": {
+    "noah": "Aquí en la calle todos nos conocemos de vista: ¿quién iba a querer hacerle daño?",
+    "martha": "Las cuentas de la comida las saco con los ojos cerrados; lo que no entiendo son esas abreviaturas de oficina.",
+    "elaine": "Para cualquier otro exijo dos pruebas; tratándose de mi padre, quisiera una tercera.",
+    "austin": "De quién sea el sello importa mucho más que de quién sea la letra.",
+    "lucia": "Un murmullo febril de un paciente jamás debe acabar impreso en un diario.",
+    "edward": "Espere a que baje el mar. Cuando se retira la marea, el camino aparece solo.",
+    "hermann": "Cuando dobla la campana, alguien tiene que responder todavía por su nombre.",
+    "agnes": "Reconozco esa aldaba de latón… pero ¿cuándo estuve yo alguna vez en esa calle?",
+    "samuel": "En este mundo hay nombres que solo pueden susurrarse en una iglesia vacía.",
+    "arthur": "Antes de levantar acta, separe lo que vio con sus ojos de lo que oyó de paso.",
+    "finch": "A mis órdenes, llegar medio minuto tarde cuenta como falta.",
+    "nelly": "Que quede entre nosotros, ¿eh? Solo se lo conté a mi hermana.",
+    "grace": "Doce platos de guiso y uno de sopa. Pesé cada plato en mis manos; no me equivoco.",
+    "rose": "Las penas y secretos de todo el puerto pasan apretados por estos dos hilos de cobre.",
+    "lin": "¡Cuidado! No roce con el dedo esa hilera de puntadas.",
+    "carter": "Tráigame un vale con sello rojo y se lo reconozco hasta el último penique.",
+    "frost": "¿Cuántos peniques vale una justicia que no vende periódicos?",
+    "stan": "Una cesta entera de chapas de mina: todos salieron, pero en el fondo quedó una.",
+    "opal": "Los nombres descansan en el papel, pero las penas se cargan en carne viva.",
+    "wren": "Yo cuento faroles, no personas.",
+    "howe": "Si falta un solo sello adicional, este papel no vale nada.",
+    "dale": "Los forasteros se quedan tres noches, pero sus palabras rondan las paredes diez años.",
+    "ida": "Según esta carta náutica, la marea sube más deprisa de lo que corre cualquier hombre.",
+    "iris": "Toda boleta de descuento hay que darle la vuelta y leerla por detrás.",
+    "miles": "No hay sirena de vapor capaz de tapar lo que suena bajo la bahía.",
+    "nora": "Incluso cuando ya se desmontó el plomo, el dorso del papel conserva la marca.",
+    "joel": "Esta vez conté tres veces cada palabra del telegrama de principio a fin.",
+    "otto": "El capataz dice que una caldera silenciosa marcha bien. Yo digo que tanto silencio anuncia desgracia.",
+    "ruth": "Solo me dejaron anotar una alianza. ¿Qué pasó con la otra?",
+    "june": "Qué años trajeron las grandes crecidas lo recuerdo mejor que nadie.",
+    "percy": "La noticia de mañana hoy se paga al doble.",
+    "ada": "La marca de marea de aquella noche difería un pie entero del registro oficial."
+  }
+}

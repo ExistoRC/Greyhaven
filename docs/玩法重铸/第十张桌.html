@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十张桌 · 灰港纪事</title>
+<style>
+:root{color-scheme:dark;--gold:#e8bc81;--muted:#abc1b8;--paper:#f2e7ce;--rule:#41605c;--serif:"Songti SC",SimSun,serif}
+*{box-sizing:border-box}body{margin:0;color:var(--paper);background:radial-gradient(ellipse at 15% 10%,#234740,transparent 70%),#0d2426;min-height:100vh;font:15px/1.75 "Microsoft YaHei",sans-serif}main{width:min(1100px,93%);margin:auto;padding:22px 0 50px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:#16312f;border:1px solid #57766d;padding:6px 12px;border-radius:2px}button:hover,select:hover,[aria-pressed=true]{border-color:var(--gold);color:#ffdda7}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header,.line,.choices,.pair,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid var(--rule);padding:0 0 14px;color:var(--muted);font-size:13px}header b{font:700 19px var(--serif);color:var(--gold);letter-spacing:.14em}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif)}h1{font-size:40px;letter-spacing:.08em;line-height:1.4}h2{font-size:22px}h3{font-size:19px}.intro{margin:26px 0 18px}.intro p{margin-top:6px;color:#c6d6c8}small,.mini{font-size:13px;color:var(--muted)}.mini{letter-spacing:.08em;color:var(--gold)}
+.choices{font-size:14px;justify-content:flex-start;margin:16px 0;gap:9px 18px}.choices label{display:flex;gap:6px;align-items:center}.choices select{padding:5px 9px}
+input{accent-color:var(--gold);width:16px;height:16px;cursor:pointer}.spread{display:grid;gap:34px;grid-template-columns:1.35fr 1fr;margin-top:20px;align-items:start}
+.sheet{color:#203831;background:linear-gradient(96deg,#dbc69e,#f5ecd7 12%,#f2e7cc 88%,#e6d6b7);padding:22px 28px;box-shadow:0 12px 32px #0003;outline:1px solid #87694366;outline-offset:-7px}
+.sheet small{color:#73553c}.sheet h2{font-size:23px}.sheet .line{border-bottom:1px solid #95795488;padding-bottom:10px}.figures{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:14px 0 12px}.figures b{font:700 30px Georgia;color:#914327;margin-right:4px}.figures div{font-size:13px;white-space:nowrap}
+.track{display:grid;grid-template-columns:115px 1fr 74px;align-items:center;gap:10px;border-top:1px solid #b198765c;padding:12px 0;font-size:14px;width:100%}
+button.track{background:transparent;border-width:1px 0 0;color:inherit;text-align:left;border-color:#b198765c}button.track:hover,button.track[aria-pressed=true]{color:#843612;background:#ba873721}button.track:focus-visible{outline-color:#963f22}.track strong{font:700 16px var(--serif)}.track span{text-align:right;font-size:13px}.axis{border:0;font-size:12px;color:#79644a;padding:2px 0}.axis div{display:flex;justify-content:space-between}
+.bar{height:16px;display:grid;grid-template-columns:repeat(30,1fr);gap:1px}.bar i{background:#dacdb3}.bar .held{background:#286056}.bar .co{background:#b86232}.bar .rule{box-shadow:inset 0 -4px #ad532d}.bar i:nth-child(24){outline:1px solid #473e32;outline-offset:1px}.key{font-size:12px;color:#6d563e;margin-top:8px}.key b{color:#286056}.key em{color:#a0441e;font-style:normal}.sheet p{font-size:14px;color:#604f3c;margin-top:8px}
+aside{padding:6px 0}.story h2{color:var(--gold);margin:5px 0 12px;font-size:25px}.story p{margin:10px 0}.story .quote{font:18px/1.85 var(--serif);border-left:2px solid #c89661;padding-left:16px;margin:16px 0}.story strong{color:var(--gold)}nav{justify-content:start;margin-bottom:12px;border-bottom:1px solid var(--rule)}nav button{font:700 18px var(--serif);padding:6px 0 10px;background:transparent;border:0;border-bottom:2px solid transparent}
+#opt{border-top:1px solid var(--rule);padding-top:12px;margin-top:24px}#opt label{color:#d1dfd3}.drawer{border-top:1px solid var(--rule);padding:11px 0}summary{cursor:pointer;color:var(--gold)}table{width:100%;font-size:14px;border-collapse:collapse;margin:12px 0}th,td{padding:7px;text-align:left;border-bottom:1px solid var(--rule)}th{color:#bacfc1}.minirow{display:grid;grid-template-columns:100px 1fr;gap:12px;border-top:1px solid #59746b70;margin:10px 0 0;padding:9px 0 0}.minirow b{color:var(--gold)}.minirow p{font-size:14px;line-height:1.6;margin:0}.label{font-size:13px;color:var(--muted)}.settings{display:flex;flex-wrap:wrap;gap:10px 16px;margin:14px 0;font-size:14px}.settings label{display:grid;gap:4px}.settings select{padding:6px}.foot{border-top:1px solid var(--rule);padding-top:14px;margin-top:16px}
+@media(max-width:930px){.spread{grid-template-columns:1fr;gap:14px}main{max-width:700px}.sheet{padding:22px}h1{font-size:34px}.intro{margin-top:20px}}
+@media(max-width:540px){.track{grid-template-columns:94px 1fr 55px;gap:6px}.track strong{font-size:14px}.track span{font-size:12px}.figures{gap:6px}.figures div{display:grid}.figures b{font-size:22px}.sheet{padding:17px}.sheet h2{font-size:19px}.sheet .line{gap:2px}.line small{font-size:12px}table,th,td{font-size:12px}th,td{padding:5px 2px}.story h2{font-size:22px}.intro .line{gap:4px}.intro select{max-width:100%}.track{padding:10px 0}.axis{padding:0}.choices{margin:12px 0}h1{font-size:32px}}
+</style></head>
+<body><main>
+<header><b>灰港纪事</b><span>1897 年秋　·　组织推演　05 / 06</span></header>
+<div class="intro"><div class="line"><h1>第十张桌</h1><label>选一段镇史　<select id="sample"></select></label></div>
+<p id="setup"></p></div>
+<div class="choices"><label>自立上限 <select id="policy"></select></label><label>后桌议程 <select id="rotate"><option value="0">按成立先后</option><option value="1">少办过事的先说</option></select></label></div>
+<div class="spread"><section class="sheet">
+<div class="line"><h2>三十日交接簿</h2><small>原有九处机构另计</small></div>
+<div class="figures" id="counts"></div>
+<div class="track axis"><strong>经手人</strong><div><span>1</span><span>10</span><span>20</span><span>30 日</span></div></div>
+<div id="chart"></div>
+<div class="key"><b>■ 自立期间</b>　<em>■ 单次附议</em>　□ 第二十四日　·　点行查看权力去向</div>
+<p id="result"></p>
+</section><aside><nav><button id="seat">酒馆后桌</button><button id="item">谁替谁决定</button></nav><div class="story" id="story" aria-live="polite"></div></aside></div>
+<div id="opt" class="choices">
+<label><input id="accept" type="checkbox" checked>互助会愿签试办单</label><label><input id="cooperate" type="checkbox" checked>原机构接受一次附议</label><label><input type="checkbox" checked id="relief">沿用替海蒂送衣的分支</label>
+</div>
+<details class="drawer" id="conditions"><summary>改变哪几家收到委托、谁肯再出一周工</summary><div id="settings" class="settings"></div>
+<small>每项委托都要有单独的经手人、代办、接申诉的人和能交下去的资源。委托有效期内一人只能守一处新组织的常班。第二周有人出工，仍须上一周办成过事。</small></details>
+<details class="drawer"><summary>查验交接与提案经过</summary><div id="ledger"></div></details>
+<details class="drawer"><summary>比较四套上限 · 同一批镇史</summary><div id="stats"></div></details>
+<div class="foot"><small>编剧用的独立试演。十次排次序的机会是新增的试写。记录的是这些事情谁来排，不能换算成全镇的权力百分比。调整上限只改变试演，不改游戏存档。</small></div>
+</main><script>
+const {desks,policies,samples,names,windows,rides,paths,profiles,stats}={"desks":[{"id":"work","name":"东街工时簿","people":["iris","martha","r087"],"place":"罐头厂门外","cases":[[6,"水行两班分别记工"],[10,"六箱交货的时刻"]],"petition":"两户托人按工段另存底联","old":"工人互助会","sign":"互助会无涉值事与出纳","asset":"一班代核工时的帮手","regular":"整班有章的熟工","priority":"只留下一段箱号的临工","limit":"能排下一位见证人，不能替人领薪或开启钱匣。","review":"工时复核时容许分段作证","probe":[12,19]},{"id":"hull","name":"开舱同伴","people":["r049","r105","r091"],"place":"船坞外工棚","cases":[[2,"救生艇夹层"],[14,"东街临时筏板"]],"petition":"两船主愿共同出借验舱工时","old":"北岸商会","sign":"船主与当值工头","asset":"一次独立开舱复查","regular":"赶潮交货的商船","priority":"报过夹层敲击的旧艇","limit":"能让另一条船先借工，不能发航令，听见旧响也不能替人销名。","review":"查舱误工单把实查与听声分栏","probe":[16,23]},{"id":"press","name":"听报人小组","people":["r037","r024","r025"],"place":"鱼市收摊后","cases":[[20,"东街鱼贩那一家"],[21,"另一户没等到更正"]],"petition":"两家委托另留一趟更正回访","old":"《晨星报》","sign":"报馆值版与签样人","asset":"一趟不带原文的更正回访","regular":"订户街上的整排门牌","priority":"只在鱼市听过一次的人","limit":"可以先送安全的更正提示，不能批准刊印或复述危险原文。","review":"互助会追记没听到更正的住户","probe":[23,30]},{"id":"door","name":"侧门守夜人","people":["r019","r075","r025"],"place":"收容舍侧门","cases":[[9,"收衣后无人陪坐"],[22,"留宿与报信分开问"]],"petition":"两位住客分别托付晚间陪坐","old":"圣维尔教区","sign":"教区当班管事及住客本人","asset":"一晚自愿陪坐的替班","regular":"有介绍信的寄宿客","priority":"不愿留下住址的来客","limit":"能决定谁先得到额外陪坐，不能分配教区的床或交出住址。","review":"留宿与报信各问一次","probe":[24,30]},{"id":"fare","name":"回程联保","people":["b0817","b0834","b0824"],"place":"补帆桌","cases":[[24,"两个家庭各垫一趟"],[27,"另一户托查候回改派"]],"petition":"新一户愿意委托留车和对账","old":"回声会","sign":"原车夫收押，当事人决定去留","asset":"下一趟私募候回押金","regular":"领港人想接的下一拨人","priority":"临时反悔的受邀人","limit":"只排下一趟私募车的押金。已经派出的车仍须车夫本人撤单。","review":"去程、候回分开签收","probe":[29,30]}],"policies":[{"name":"只留一家","live":1,"ever":2},{"name":"两家并存","live":2,"ever":3},{"name":"三家并存","live":3,"ever":4},{"name":"取消名额限制","live":5,"ever":5}],"samples":[{"title":"无人再托付","asks":0,"renew":0,"note":"原来几拨人照旧帮忙。没人把下一项资源交给他们。"},{"title":"工厂和渡口","asks":17,"renew":1,"note":"东街工友先试着自己记账。后来，海蒂接到了一笔新委托。"},{"title":"后桌只借半小时","asks":7,"renew":3,"note":"工厂与船坞都有人续约。试着让其中一家只办一周，看看谁能去酒馆谈下一份规矩。"},{"title":"争同一个人","asks":12,"renew":4,"note":"读报的和收容舍都想请梅格接申诉。她答应哪一边，另一边就得等。"},{"title":"五家都来","asks":31,"renew":31,"note":"试着给全部团体两周经费。早来的工友多办一周，后来的人就可能错过机会。"}],"names":{"iris":"艾瑞丝·金","martha":"玛莎·里德","r087":"丹尼尔·奥文","r049":"奥利弗·赫斯特","r105":"丹尼尔·赫斯特","r091":"弗雷德·克劳利","r037":"詹姆斯·霍尔","r024":"菲利普·阿博特","r025":"梅格·纳什","r019":"安妮丝·怀尔德","r075":"弗洛伦丝·巴顿","b0817":"海蒂·米尔斯","b0834":"蒂莉·奥克利","b0824":"玛蒂·罗宾斯"},"windows":{"iris":["07:10–07:30","07:10–07:30","07:30–07:50","17:10–17:30","17:30–17:50","18:00–18:20","17:30–17:50","07:10–07:30","17:30–17:50","07:10–07:30","17:40–18:00","17:10–17:30","07:10–07:30","19:30–19:50","17:30–17:50","07:10–07:30","07:10–07:30","18:00–18:20","07:10–07:30","17:30–17:50","07:10–07:30","18:00–18:20","07:10–07:30","07:10–07:30","17:10–17:30","18:00–18:20","17:50–18:10","17:40–18:00","17:10–17:30","18:00–18:20"],"martha":["08:10–08:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","08:40–09:00","08:00–08:20","08:00–08:20","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","08:40–09:00","08:20–08:40","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","08:40–09:00","08:00–08:20","08:00–08:20","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","08:10–08:30","08:00–08:20"],"r087":["07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30"],"r049":["07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30"],"r105":["17:20–17:40","17:20–17:40","07:10–07:30","17:00–17:20","17:00–17:20","17:20–17:40","17:20–17:40","17:00–17:20","17:20–17:40","07:10–07:30","17:30–17:50","17:00–17:20","17:20–17:40","17:50–18:10","17:20–17:40","17:00–17:20","07:10–07:30","17:20–17:40","17:20–17:40","17:20–17:40","17:20–17:40","17:20–17:40","17:20–17:40","07:10–07:30","17:00–17:20","17:20–17:40","17:40–18:00","17:30–17:50","17:00–17:20","17:20–17:40"],"r091":["07:10–07:30","07:10–07:30","07:10–07:30","18:10–18:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","18:00–18:20","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","18:10–18:30","07:10–07:30","07:10–07:30"],"r037":["15:10–15:30","07:10–07:30","15:10–15:30","14:50–15:10","15:40–16:00","15:10–15:30","15:10–15:30","15:10–15:30","07:10–07:30","15:10–15:30","15:10–15:30","15:10–15:30","14:50–15:10","15:10–15:30","15:30–15:50","07:10–07:30","14:50–15:10","15:10–15:30","15:10–15:30","15:10–15:30","14:50–15:10","15:30–15:50","07:10–07:30","15:10–15:30","15:10–15:30","15:40–16:00","15:10–15:30","15:10–15:30","15:10–15:30","07:10–07:30"],"r024":["07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:20–07:40","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30"],"r025":["17:20–17:40","17:20–17:40","17:00–17:20","17:00–17:20","07:10–07:30","17:20–17:40","17:00–17:20","17:20–17:40","17:40–18:00","17:30–17:50","17:00–17:20","07:10–07:30","18:20–18:40","17:20–17:40","17:00–17:20","17:40–18:00","17:20–17:40","17:20–17:40","07:10–07:30","17:50–18:10","17:20–17:40","17:20–17:40","17:20–17:40","17:00–17:20","17:20–17:40","07:10–07:30","17:30–17:50","17:00–17:20","17:20–17:40","17:20–17:40"],"r019":["07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30"],"r075":["07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30","07:10–07:30"],"b0817":["08:50–09:10","08:50–09:10","08:50–09:10","08:50–09:10","09:30–09:50","08:50–09:10","08:50–09:10","10:10–10:30","08:50–09:10","08:50–09:10","08:50–09:10","09:30–09:50","09:10–09:30","08:50–09:10","09:20–09:40","08:50–09:10","09:10–09:30","08:50–09:10","09:10–09:30","08:50–09:10","08:50–09:10","09:30–09:50","09:10–09:30","08:50–09:10","10:10–10:30","08:50–09:10","08:50–09:10","08:50–09:10","09:20–09:40","08:50–09:10"],"b0834":["17:20–17:40","17:00–17:20","07:10–07:30","17:20–17:40","17:20–17:40","17:00–17:20","17:20–17:40","17:20–17:40","17:00–17:20","07:10–07:30","17:20–17:40","17:20–17:40","17:20–17:40","17:00–17:20","17:40–18:00","17:20–17:40","07:10–07:30","17:20–17:40","18:10–18:30","17:20–17:40","17:20–17:40","17:20–17:40","17:00–17:20","07:10–07:30","17:20–17:40","17:00–17:20","17:00–17:20","17:20–17:40","17:20–17:40","17:20–17:40"],"b0824":["09:10–09:30",null,"08:30–08:50","09:50–10:10","09:50–10:10","09:30–09:50","08:30–08:50","09:50–10:10","09:10–09:30","08:30–08:50","09:50–10:10","09:30–09:50","09:50–10:10","09:30–09:50","08:30–08:50","10:50–11:10","08:30–08:50","10:10–10:30","10:20–10:40","09:10–09:30","09:50–10:10","08:30–08:50","10:10–10:30","08:30–08:50","10:10–10:30","09:50–10:10","09:30–09:50","09:10–09:30","09:10–09:30","08:30–08:50"]},"rides":[{"pair":false,"proof":true,"seized":false,"payer":"卢克","reply":"不接班","repair":false},{"pair":true,"proof":true,"seized":true,"payer":null,"reply":"不接班","repair":true}],"paths":{"iris":{"home":"arch","arrival":"15:51:51","back":"16:36:45","ready":true},"martha":{"home":"eastwell","arrival":"15:58:46","back":"16:44:01","ready":true},"r087":{"home":"eastwell","arrival":"15:58:46","back":"16:44:01","ready":true},"r049":{"home":"eastwell","arrival":"15:58:46","back":"16:44:01","ready":true},"r105":{"home":"eastwell","arrival":"15:58:46","back":"16:44:01","ready":true},"r091":{"home":"arch","arrival":"15:51:51","back":"16:36:45","ready":true},"r037":{"home":"ferry","arrival":"15:55:08","back":"16:40:24","ready":true},"r024":{"home":"eastwell","arrival":"15:58:46","back":"16:44:01","ready":true},"r025":{"home":"eastwell","arrival":"15:58:46","back":"16:44:01","ready":false},"r019":{"home":"eastwell","arrival":"15:58:46","back":"16:44:01","ready":false},"r075":{"home":"square","arrival":"15:56:33","back":"16:42:02","ready":false},"b0817":{"home":"square","arrival":"15:56:33","back":"16:42:02","ready":false},"b0834":{"home":"square","arrival":"15:56:33","back":"16:42:02","ready":true},"b0824":{"home":"arch","arrival":"15:51:51","back":"16:36:45","ready":false},"grace":{"home":"market","arrival":"15:54:36","back":"16:39:44","ready":true}},"profiles":{"iris":{"h":"H358"},"martha":{"h":"H001"},"r087":{"h":"H155"},"r049":{"h":"H090"},"r105":{"h":"H063"},"r091":{"h":"H367"},"r037":{"h":"H494"},"r024":{"h":"H138"},"r025":{"h":"H131"},"r019":{"h":"H060"},"r075":{"h":"H342"},"b0817":{"h":"H346"},"b0834":{"h":"H312"},"b0824":{"h":"H409"}},"stats":[{"all":{"n":243,"total":444,"peak":242,"moved":623,"distribution":[1,40,202,0,0,0],"fare":54},"demand":[{"n":1,"total":0,"peak":0,"moved":0,"distribution":[1,0,0,0,0,0],"fare":0},{"n":10,"total":10,"peak":10,"moved":15,"distribution":[0,10,0,0,0,0],"fare":2},{"n":40,"total":62,"peak":40,"moved":86,"distribution":[0,18,22,0,0,0],"fare":12},{"n":80,"total":148,"peak":80,"moved":210,"distribution":[0,12,68,0,0,0],"fare":24},{"n":80,"total":160,"peak":80,"moved":224,"distribution":[0,0,80,0,0,0],"fare":16},{"n":32,"total":64,"peak":32,"moved":88,"distribution":[0,0,32,0,0,0],"fare":0}]},{"all":{"n":243,"total":636,"peak":448,"moved":956,"distribution":[1,14,62,166,0,0],"fare":102},"demand":[{"n":1,"total":0,"peak":0,"moved":0,"distribution":[1,0,0,0,0,0],"fare":0},{"n":10,"total":10,"peak":10,"moved":15,"distribution":[0,10,0,0,0,0],"fare":2},{"n":40,"total":76,"peak":62,"moved":116,"distribution":[0,4,36,0,0,0],"fare":16},{"n":80,"total":214,"peak":152,"moved":325,"distribution":[0,0,26,54,0,0],"fare":48},{"n":80,"total":240,"peak":160,"moved":360,"distribution":[0,0,0,80,0,0],"fare":36},{"n":32,"total":96,"peak":64,"moved":140,"distribution":[0,0,0,32,0,0],"fare":0}]},{"all":{"n":243,"total":702,"peak":504,"moved":1107,"distribution":[1,14,60,104,64,0],"fare":162},"demand":[{"n":1,"total":0,"peak":0,"moved":0,"distribution":[1,0,0,0,0,0],"fare":0},{"n":10,"total":10,"peak":10,"moved":15,"distribution":[0,10,0,0,0,0],"fare":2},{"n":40,"total":76,"peak":62,"moved":116,"distribution":[0,4,36,0,0,0],"fare":16},{"n":80,"total":216,"peak":164,"moved":336,"distribution":[0,0,24,56,0,0],"fare":48},{"n":80,"total":272,"peak":188,"moved":432,"distribution":[0,0,0,48,32,0],"fare":64},{"n":32,"total":128,"peak":80,"moved":208,"distribution":[0,0,0,0,32,0],"fare":32}]},{"all":{"n":243,"total":702,"peak":504,"moved":1107,"distribution":[1,14,60,104,64,0],"fare":162},"demand":[{"n":1,"total":0,"peak":0,"moved":0,"distribution":[1,0,0,0,0,0],"fare":0},{"n":10,"total":10,"peak":10,"moved":15,"distribution":[0,10,0,0,0,0],"fare":2},{"n":40,"total":76,"peak":62,"moved":116,"distribution":[0,4,36,0,0,0],"fare":16},{"n":80,"total":216,"peak":164,"moved":336,"distribution":[0,0,24,56,0,0],"fare":48},{"n":80,"total":272,"peak":188,"moved":432,"distribution":[0,0,0,48,32,0],"fare":64},{"n":32,"total":128,"peak":80,"moved":208,"distribution":[0,0,0,0,32,0],"fare":32}]}]}
+const bit=(n,i)=>Boolean(n & (1<<i))
+const desc=(d,day,type,why)=>({id:d.id,day,type,why})
+function eligible(members,receipts,day){
+ return members.length===3&&new Set(members).size===3&&members.every(id=>!!profiles[id])
+  &&new Set(members.map(id=>profiles[id].h)).size>=2
+  &&new Set(receipts.filter(([t,root])=>t<day&&root).map(([,root])=>root)).size>=2
+}
+function month({asks=17,renew=1,policy=1,relief=true,accept=true,missing=null,rotation=false,cooperate=true}={}){
+ if(!Number.isInteger(policy)||!policies[policy]||![asks,renew].every(x=>Number.isInteger(x)&&x>=0&&x<32)
+   ||![relief,accept,rotation,cooperate].every(v=>typeof v==='boolean'))throw Error('试演参数不在范围内')
+ const limit=policies[policy],ride=rides[Number(relief)]
+ const states=desks.map((d,i)=>({
+  d,i,requested:bit(asks,i),opens:d.cases[1][0]+1,expires:Math.min(d.cases[1][0]+3,30),
+  born:0,until:0,status:'未成约',held:0,legacy:0,wait:'',renewed:false,appeal:0
+ }))
+ const history=[],log=[],decisions=[],work=[]
+ let founded=0,hearing
+ const live=s=>s.status==='自立'
+ const ready=(id,day)=>id!==missing&&windows[id][day-1]
+ function sign(s,day,extend=false){
+  const who=extend?s.d.people.slice(1):s.d.people
+  if(!who.every(id=>ready(id,day)))return false
+  for(const id of who)work.push({day,id,desk:s.d.id,slot:ready(id,day),job:extend?'续约':'交接'})
+  return true
+ }
+ for(let day=1;day<=30;day++){
+  // 一个签约期七天，至多再续一期。旧约到期先结账。续约不会产生一个新身份。
+  for(const s of states.filter(x=>live(x)&&x.until<day)){
+   const {d,i}=s
+   if(!s.renewed&&s.held&&bit(renew,i)&&sign(s,day,true)){
+    s.renewed=true
+    s.until=day+6
+    log.push(desc(d,day,'续约','代办人经手过一户，第二周的资源已经交来。'))
+   }else{
+    s.status='结清'
+    log.push(desc(d,day,'结清',s.legacy?'停发新委托，旧机构沿用已签的办法。':'原单仍要履行，下一份交还原经手处。'))
+   }
+  }
+  // 候补按第二宗委托完成的先后。旧团体未到期不强拆，来迟者能与原有机构合办一次。
+  for(const s of states){
+   if(day<s.opens||s.born||s.status==='合办'||s.status==='散约')continue
+   const {d,requested}=s
+   if(!requested||(d.id==='fare'&&!(ride.pair&&ride.proof&&ride.seized))){
+    s.status='散约'
+    log.push(desc(d,day,'散约',!requested?'没有人把下一份工时或物件交出来。':'海蒂没有收到两路核实和改派回音，只有这一次帮忙。'))
+    continue
+   }
+   const current=states.filter(live)
+   const busy=d.people.find(id=>current.some(x=>x.d.people.includes(id)))
+   let reason=''
+   if(!eligible(d.people,d.cases,day))reason='经手人或独立委托不足'
+   else if(busy)reason=names[busy]+'已在别处接班'
+   else if(founded>=limit.ever)reason='整月新立的名额已满'
+   else if(current.length>=limit.live)reason='同一时段能维持的独立组织已满'
+   else if(!sign(s,day))reason='接手人没能留出时间'
+   if(reason){
+    if(s.wait!==reason)log.push(desc(d,day,'待办',reason+'。'))
+    s.wait=reason
+    s.status='候补'
+    if(day>=s.expires||founded>=limit.ever){
+     s.status='合办'
+     log.push(desc(d,day,'合办','转给'+d.old+'。居民可要求复看下一件，不能独立排下一班。'))
+    }
+    continue
+   }
+   s.born=day
+   s.until=day+6
+   s.status='自立'
+   founded++
+   log.push(desc(d,day,'自立',names[d.people[1]]+'可以代办。'+names[d.people[2]]+'负责接申诉。'))
+  }
+  // 每条线固定两次新请求。次序可变，最后签字权始终留在原权限范围内。
+  for(const s of states.filter(x=>x.d.probe.includes(day))){
+   const {d}=s
+   const id=d.people[1]
+   const available=ready(id,day)&&!work.some(w=>w.day===day&&w.id===id)
+   const moved=Boolean(live(s)&&available)
+   // 散户也能争取复看一次。只推迟本单的最后确认，不取得第二单或调度资格。
+   const review=Boolean(s.status==='合办'&&!s.appeal&&available&&cooperate&&
+    !states.some(x=>live(x)&&x.d.people.includes(id))&&eligible(d.people,d.cases,day))
+   if(review){
+    s.appeal=day
+    work.push({day,id,desk:d.id,slot:ready(id,day),job:'附议'})
+    log.push(desc(d,day,'附议',d.old+'同意先听取「'+d.priority+'」的异议，原先排在前面的人等一轮复核。仅此一单。'))
+   }
+   if(moved){
+    work.push({day,id,desk:d.id,slot:ready(id,day),job:'代办'})
+    s.held++
+   }
+   const legacy=Boolean(s.legacy)
+   decisions.push({id:d.id,day,moved,review,legacy,by:moved?d.name:d.old,priority:moved?d.priority:d.regular,
+    waits:moved?d.regular:d.priority,sign:d.sign,operator:moved?names[id]:d.old})
+  }
+  if(day===24){
+   // 北堤酒馆只让出一个额外提案。发起人和代办须到场，接申诉的人可以留在工位。
+   const valid=states.filter(s=>s.requested&&s.opens<=24&&live(s)&&s.held>0&&
+    s.d.people.slice(0,2).every(id=>paths[id].ready&&missing!==id))
+   valid.sort((a,b)=>rotation?(a.held-b.held||b.born-a.born):a.born-b.born)
+   const seat=paths.grace.ready&&missing!=='grace'?valid[0]:null
+   hearing={eligible:valid.map(s=>s.d.id),chair:seat?.d.name??'工人互助会',id:seat?.d.id??null,
+    present:seat?seat.d.people.slice(0,2):[],signed:Boolean(seat&&accept),rule:'按原有整单手续复核'}
+   if(seat){
+    for(const id of [...hearing.present,'grace'])work.push({id,day,slot:'15:50–16:50',desk:seat.d.id,job:'后桌'})
+    log.push(desc(seat.d,day,'提出',seat.d.review+'。其余议题延后，申请人仍可单独递条。'))
+   }
+  }
+  if(day===25&&hearing.id){
+   const s=states.find(x=>x.d.id===hearing.id)
+   if(hearing.signed){
+    s.legacy=day
+    hearing.rule=s.d.review
+   }
+   log.push(desc(s.d,day,hearing.signed?'签认':'退回',hearing.signed?'互助会签认，限本会到月底。新手续由值事承接。':'值事未签，沿用原来的手续。'))
+  }
+  if(day===26){
+   const effect={work:'只带一段箱号的工人获准补交另外几段。',hull:'只有听声记录的那张误工单暂缓，另请实查人。',press:'先给鱼市听报人补送更正提示，订户街要多等一趟。'}
+   hearing.followup=hearing.signed?effect[hearing.id]:'值事先看材料齐全的旧单，缺页的人还得自己去补。'
+  }
+  const active=states.filter(live)
+  history.push({day,founded,active:active.map(s=>s.d.id),legacy:states.filter(s=>s.legacy&&s.legacy<=day).map(s=>s.d.id)})
+ }
+ const peak=Math.max(...history.map(h=>h.active.length))
+ return {ride,history,decisions,work,log,founded,peak,hearing,live:history.at(-1).active.length,moved:decisions.filter(x=>x.moved).length,
+  groups:states.map(({d,status,born,until,held,legacy,wait,renewed,appeal})=>({id:d.id,status,born,until,held,legacy:legacy<=30?legacy:0,wait,renewed,appeal}))}
+}
+
+const el=id=>document.getElementById(id)
+const opt=(name,i)=>`<option value="${i}">${name}</option>`
+el('sample').innerHTML=samples.map((s,i)=>opt(s.title,i)).join('')
+el('policy').innerHTML=policies.map((s,i)=>opt(i===3?s.name:`同时 ${s.live} 家 · 累计 ${s.ever} 家`,i)).join('')
+el('settings').innerHTML=desks.map((d,i)=>`<label>${d.name}<select id="d${i}">${['没收到','只出一周','愿续一周'].map(opt).join('')}</select></label>`).join('')
+el('policy').value=1
+el('sample').value=4
+let focus=-1,last=4
+function start(){
+ const sample=samples[+el('sample').value]
+ el('setup').textContent=sample.note
+ desks.forEach((_,i)=>{el('d'+i).value=!bit(sample.asks,i)?0:bit(sample.renew,i)?2:1})
+ focus=-1
+ draw()
+}
+function draw(){
+ let asks=0,renew=0
+ desks.forEach((_,i)=>{const n=+el('d'+i).value;if(n)asks+=1<<i;if(n===2)renew+=1<<i})
+ const policy=+el('policy').value
+ const params={asks,renew,policy,rotation:el('rotate').value==='1',accept:el('accept').checked,cooperate:el('cooperate').checked,relief:el('relief').checked}
+ const r=month(params)
+ const {hearing:h,groups:g}=r
+ const name=id=>desks.find(x=>x.id===id).name
+ const stamp=s=>s.status==='合办'&&s.appeal?'附议一次':s.status==='合办'?'未自立':s.status==='散约'?'散约':s.status==='自立'?'仍在办':'已结清'
+ el('counts').innerHTML=[[r.founded,'累计自立'],[r.peak,'最多并存'],[r.live,'月底在办'],[r.moved+'/10','居民排次序']].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join('')
+ el('chart').innerHTML=g.map((s,i)=>`<button class="track" data-i="${i}" aria-pressed="${focus===i}"><strong>${name(s.id)}</strong><div class="bar">${r.history.map(x=>`<i class="${x.active.includes(s.id)?'held':s.appeal===x.day?'co':''}" title="第 ${x.day} 日"></i>`).join('')}</div><span>${stamp(s)}</span></button>`).join('')
+ el('result').textContent=asks===0?'账上仍有私人往来。这一个月，没人把下一笔事交给一群人。':g[4].appeal?'海蒂没能自立。她替一户人家争得一次复核，下一张车单还在原班手里。':g[2].born&&g[3].wait.includes('梅格')?'梅格已答应替听报的人接申诉，守夜人要另找人。':'每家每次只约七天。结清后，办过的事和签过的字仍然算数。'
+ el('seat').setAttribute('aria-pressed',focus<0)
+ el('item').setAttribute('aria-pressed',focus>=0)
+ const hero=desks.find(x=>x.id===h.id)
+ const line=(title,t)=>`<div class="minirow"><b>${title}</b><p>${t}</p></div>`
+ if(focus<0){
+  const contenders=h.eligible.map(name)
+  el('story').innerHTML=`<div class="mini">第二十四日　16:05 — 16:35</div>
+   <h2>${hero?h.chair+'先开口':'老规矩照办'}</h2>
+   <p>${contenders.length>1?'能到场的有'+contenders.join('、')+'。酒馆只借出半小时，工人互助会只听一件新提案。':hero?'只有这一组已经办过事，也能派两个人来。':'这天下午，没有一组能带着已经办过的事派两个人到场。'}</p>
+   <p class="quote">${hero?'「'+hero.review+'。我们想请您试到月底。」':'「格蕾丝，桌子照旧留给今天来认账的人吧。」'}</p>
+   ${line('次日签认',h.signed?'值事签了。由互助会接手办理，提议人可以先散伙。':hero?'值事没有签。新办法还不能用。':'没有新提案。')}${line('两日以后',h.followup)}
+   ${hero?'<p class="label">'+h.present.map(id=>names[id]+' '+paths[id].arrival+' 到').join('　')+'</p>':''}`
+ }else{
+  const d=desks[focus],s=g[focus],c=r.decisions.filter(x=>x.id===d.id)
+  el('story').innerHTML=`<div class="mini">${d.place}　·　${stamp(s)}</div><h2>${d.name}</h2><p>${d.people.map(id=>names[id]).join('、')}。${s.born?'第 '+s.born+' 日起接手'+d.asset+'。':s.wait?s.wait+'。':r.log.find(x=>x.id===s.id)?.why??''}</p>
+  ${c.map(x=>line('第 '+x.day+' 日',`<strong>${x.by}</strong> 先排${x.priority}。${x.review?'定案前加听一次异议，原排首位的人多等一轮。':x.waits+'要等。'}`)).join('')}
+  <p>${d.limit}</p><small>拍板仍归${d.sign}。${s.legacy?'第 '+s.legacy+' 日，互助会另签了试办单。':''}</small>`
+ }
+ el('ledger').innerHTML=r.log.map(x=>line('第 '+x.day+' 日',name(x.id)+' · '+x.type+'　'+x.why)).join('')
+ el('stats').innerHTML='<table><thead><tr><th>上限</th><th>本局累计</th><th>本局改序</th><th>两处委托时平均自立</th></tr></thead><tbody>'+stats.map(({demand},i)=>{
+  const s=month({...params,policy:i})
+  return `<tr><td>${i===3?'不限':policies[i].live+' / '+policies[i].ever}</td><td>${s.founded} 家</td><td>${s.moved} 次</td><td>${(demand[2].total/demand[2].n).toFixed(2)} 家</td></tr>`
+ }).join('')+'</tbody></table><small>上限依次为同时与整月。末栏固定采用替海蒂送衣的分支，五组中恰有两组拿到委托，共 40 种等权情境。它衡量规则的响应，不代表玩家遇到的概率。</small>'
+}
+el('chart').onclick=e=>{const b=e.target.closest('[data-i]');if(b){last=focus=+b.dataset.i;draw()}}
+el('seat').onclick=()=>{focus=-1;draw()}
+el('item').onclick=()=>{focus=last;draw()}
+document.onchange=e=>{
+ if(e.target.id==='sample')start()
+ else{
+  if(e.target.closest('#conditions'))el('setup').textContent='你改动了原先的托付。换一段镇史，可以重新选择起点。'
+  draw()
+ }
+}
+start()
+</script></body></html>

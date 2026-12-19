@@ -1,0 +1,43 @@
+{
+  "town": "Il y a treize ans, la mer a envahi la mine. La ville a élevé une stèle pour douze personnes.",
+  "areas": {
+    "desk": "Les anciens livres de comptes sont ici. Le sonneur consulte souvent les registres.",
+    "post": "Le facteur part du réverbère à gaz. La presse prend des nouvelles à l’étal de poires.",
+    "east": "La voiture de l’usine s’arrête près des Reed une seule fois par jour, à onze heures du matin.",
+    "pier": "Interrogez l’ingénieur sur les plans. La tavernière se souvient des repas des mineurs."
+  },
+  "cast": {
+    "noah": "Tout le monde se connaît dans cette rue — qui donc lui voudrait du mal ?",
+    "martha": "Je compte mes sous de ménage les yeux fermés — ce sont leurs abréviations de commis que je ne lis pas.",
+    "elaine": "Deux preuves pour n’importe qui — pour mon père, j’en voudrais presque une troisième.",
+    "austin": "À qui appartient le sceau en bas importe bien plus que la main qui a tenu la plume.",
+    "lucia": "Un mot échappé dans la fièvre n’a rien à faire dans les journaux.",
+    "edward": "Attendez le jusant. Une fois l’eau retirée, le chemin réapparaît tout seul.",
+    "hermann": "Quand la cloche sonne, il faut encore quelqu’un pour répondre à son nom.",
+    "agnes": "Je connais ce heurtoir en laiton par cœur… mais quand aurais-je jamais pu passer dans cette rue ?",
+    "samuel": "Certains noms ne peuvent être prononcés que dans une église vide.",
+    "arthur": "Avant de déposer un rapport, séparez ce que vous avez vu de ce que vous avez entendu.",
+    "finch": "Sous mes ordres, trente secondes de retard valent une absence.",
+    "nelly": "Gardez ça strictement pour vous — je ne l’ai dit qu’à ma sœur.",
+    "grace": "Douze bols de ragoût, un de soupe. J’ai soupesé chaque assiette de mes propres mains.",
+    "rose": "Tous les murmures de la ville se serrent dans ces deux fils de cuivre.",
+    "lin": "Attention ! Ne frottez pas le pouce sur cette rangée de piqûres.",
+    "carter": "Apportez-moi un reçu tamponné, et je l’honorerai jusqu’au dernier sou.",
+    "frost": "Que vaut la justice si elle ne fait pas vendre un seul numéro ?",
+    "stan": "Tout un panier de jetons de fosse — tout le monde est parti, mais une plaque reste au fond.",
+    "opal": "Les noms restent sur le papier, mais la vie se porte dans la chair.",
+    "wren": "Je compte les lanternes, pas les gens.",
+    "howe": "Un seul contre-timbre manquant, et la feuille est nulle.",
+    "dale": "Les voyageurs restent trois nuits, mais leurs paroles s’accrochent aux murs pendant dix ans.",
+    "ida": "Sur cette carte, la marée monte plus vite qu’aucun homme ne court.",
+    "iris": "Il faut toujours retourner un billet d’amende pour lire le verso.",
+    "miles": "Aucun sifflet à vapeur ne couvre ce qui monte de sous la baie.",
+    "nora": "Même les plombs retirés, le verso du papier garde encore la morsure des caractères.",
+    "joel": "Cette fois, j’ai recompté trois fois chaque mot de la dépêche.",
+    "otto": "Le contremaître dit qu’une chaudière silencieuse est bon signe. Moi je dis que le silence est pire.",
+    "ruth": "On ne m’a laissé inscrire qu’une seule alliance. Où est passée l’autre ?",
+    "june": "Quels hivers ont apporté les grandes crues, je m’en souviens mieux que personne.",
+    "percy": "La nouvelle de demain vaut le double aujourd’hui.",
+    "ada": "Cette nuit-là, l’échelle de marée affichait un pied entier d’écart avec le registre officiel."
+  }
+}

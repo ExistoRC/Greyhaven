@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十张桌 · 灰港纪事</title>
+<style>
+:root{color-scheme:dark;--gold:#e8bc81;--muted:#abc1b8;--paper:#f2e7ce;--rule:#41605c;--serif:"Songti SC",SimSun,serif}
+*{box-sizing:border-box}body{margin:0;color:var(--paper);background:radial-gradient(ellipse at 15% 10%,#234740,transparent 70%),#0d2426;min-height:100vh;font:15px/1.75 "Microsoft YaHei",sans-serif}main{width:min(1100px,93%);margin:auto;padding:22px 0 50px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:#16312f;border:1px solid #57766d;padding:6px 12px;border-radius:2px}button:hover,select:hover,[aria-pressed=true]{border-color:var(--gold);color:#ffdda7}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header,.line,.choices,.pair,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid var(--rule);padding:0 0 14px;color:var(--muted);font-size:13px}header b{font:700 19px var(--serif);color:var(--gold);letter-spacing:.14em}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif)}h1{font-size:40px;letter-spacing:.08em;line-height:1.4}h2{font-size:22px}h3{font-size:19px}.intro{margin:26px 0 18px}.intro p{margin-top:6px;color:#c6d6c8}small,.mini{font-size:13px;color:var(--muted)}.mini{letter-spacing:.08em;color:var(--gold)}
+.choices{font-size:14px;justify-content:flex-start;margin:16px 0;gap:9px 18px}.choices label{display:flex;gap:6px;align-items:center}.choices select{padding:5px 9px}
+input{accent-color:var(--gold);width:16px;height:16px;cursor:pointer}.spread{display:grid;gap:34px;grid-template-columns:1.35fr 1fr;margin-top:20px;align-items:start}
+.sheet{color:#203831;background:linear-gradient(96deg,#dbc69e,#f5ecd7 12%,#f2e7cc 88%,#e6d6b7);padding:22px 28px;box-shadow:0 12px 32px #0003;outline:1px solid #87694366;outline-offset:-7px}
+.sheet small{color:#73553c}.sheet h2{font-size:23px}.sheet .line{border-bottom:1px solid #95795488;padding-bottom:10px}.figures{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:14px 0 12px}.figures b{font:700 30px Georgia;color:#914327;margin-right:4px}.figures div{font-size:13px;white-space:nowrap}
+.track{display:grid;grid-template-columns:115px 1fr 74px;align-items:center;gap:10px;border-top:1px solid #b198765c;padding:12px 0;font-size:14px;width:100%}
+button.track{background:transparent;border-width:1px 0 0;color:inherit;text-align:left;border-color:#b198765c}button.track:hover,button.track[aria-pressed=true]{color:#843612;background:#ba873721}button.track:focus-visible{outline-color:#963f22}.track strong{font:700 16px var(--serif)}.track span{text-align:right;font-size:13px}.axis{border:0;font-size:12px;color:#79644a;padding:2px 0}.axis div{display:flex;justify-content:space-between}
+.bar{height:16px;display:grid;grid-template-columns:repeat(30,1fr);gap:1px}.bar i{background:#dacdb3}.bar .held{background:#286056}.bar .co{background:#b86232}.bar .rule{box-shadow:inset 0 -4px #ad532d}.bar i:nth-child(24){outline:1px solid #473e32;outline-offset:1px}.key{font-size:12px;color:#6d563e;margin-top:8px}.key b{color:#286056}.key em{color:#a0441e;font-style:normal}.sheet p{font-size:14px;color:#604f3c;margin-top:8px}
+aside{padding:6px 0}.story h2{color:var(--gold);margin:5px 0 12px;font-size:25px}.story p{margin:10px 0}.story .quote{font:18px/1.85 var(--serif);border-left:2px solid #c89661;padding-left:16px;margin:16px 0}.story strong{color:var(--gold)}nav{justify-content:start;margin-bottom:12px;border-bottom:1px solid var(--rule)}nav button{font:700 18px var(--serif);padding:6px 0 10px;background:transparent;border:0;border-bottom:2px solid transparent}
+#opt{border-top:1px solid var(--rule);padding-top:12px;margin-top:24px}#opt label{color:#d1dfd3}.drawer{border-top:1px solid var(--rule);padding:11px 0}summary{cursor:pointer;color:var(--gold)}table{width:100%;font-size:14px;border-collapse:collapse;margin:12px 0}th,td{padding:7px;text-align:left;border-bottom:1px solid var(--rule)}th{color:#bacfc1}.minirow{display:grid;grid-template-columns:100px 1fr;gap:12px;border-top:1px solid #59746b70;margin:10px 0 0;padding:9px 0 0}.minirow b{color:var(--gold)}.minirow p{font-size:14px;line-height:1.6;margin:0}.label{font-size:13px;color:var(--muted)}.settings{display:flex;flex-wrap:wrap;gap:10px 16px;margin:14px 0;font-size:14px}.settings label{display:grid;gap:4px}.settings select{padding:6px}.foot{border-top:1px solid var(--rule);padding-top:14px;margin-top:16px}
+@media(max-width:930px){.spread{grid-template-columns:1fr;gap:14px}main{max-width:700px}.sheet{padding:22px}h1{font-size:34px}.intro{margin-top:20px}}
+@media(max-width:540px){.track{grid-template-columns:94px 1fr 55px;gap:6px}.track strong{font-size:14px}.track span{font-size:12px}.figures{gap:6px}.figures div{display:grid}.figures b{font-size:22px}.sheet{padding:17px}.sheet h2{font-size:19px}.sheet .line{gap:2px}.line small{font-size:12px}table,th,td{font-size:12px}th,td{padding:5px 2px}.story h2{font-size:22px}.intro .line{gap:4px}.intro select{max-width:100%}.track{padding:10px 0}.axis{padding:0}.choices{margin:12px 0}h1{font-size:32px}}
+</style></head>
+<body><main>
+<header><b>灰港纪事</b><span>1897 年秋　·　组织推演　05 / 06</span></header>
+<div class="intro"><div class="line"><h1>第十张桌</h1><label>选一段镇史　<select id="sample"></select></label></div>
+<p id="setup"></p></div>
+<div class="choices"><label>自立上限 <select id="policy"></select></label><label>后桌议程 <select id="rotate"><option value="0">按成立先后</option><option value="1">少办过事的先说</option></select></label></div>
+<div class="spread"><section class="sheet">
+<div class="line"><h2>三十日交接簿</h2><small>原有九处机构另计</small></div>
+<div class="figures" id="counts"></div>
+<div class="track axis"><strong>经手人</strong><div><span>1</span><span>10</span><span>20</span><span>30 日</span></div></div>
+<div id="chart"></div>
+<div class="key"><b>■ 自立期间</b>　<em>■ 单次附议</em>　□ 第二十四日　·　点行查看权力去向</div>
+<p id="result"></p>
+</section><aside><nav><button id="seat">酒馆后桌</button><button id="item">谁替谁决定</button></nav><div class="story" id="story" aria-live="polite"></div></aside></div>
+<div id="opt" class="choices">
+<label><input id="accept" type="checkbox" checked>互助会愿签试办单</label><label><input id="cooperate" type="checkbox" checked>原机构接受一次附议</label><label><input type="checkbox" checked id="relief">沿用替海蒂送衣的分支</label>
+</div>
+<details class="drawer" id="conditions"><summary>改变哪几家收到委托、谁肯再出一周工</summary><div id="settings" class="settings"></div>
+<small>每项委托都要有单独的经手人、代办、接申诉的人和能交下去的资源。委托有效期内一人只能守一处新组织的常班。第二周有人出工，仍须上一周办成过事。</small></details>
+<details class="drawer"><summary>查验交接与提案经过</summary><div id="ledger"></div></details>
+<details class="drawer"><summary>比较四套上限 · 同一批镇史</summary><div id="stats"></div></details>
+<div class="foot"><small>编剧用的独立试演。十次排次序的机会是新增的试写。记录的是这些事情谁来排，不能换算成全镇的权力百分比。调整上限只改变试演，不改游戏存档。</small></div>
+</main><script>
+/*RULES*/
+const el=id=>document.getElementById(id)
+const opt=(name,i)=>`<option value="${i}">${name}</option>`
+el('sample').innerHTML=samples.map((s,i)=>opt(s.title,i)).join('')
+el('policy').innerHTML=policies.map((s,i)=>opt(i===3?s.name:`同时 ${s.live} 家 · 累计 ${s.ever} 家`,i)).join('')
+el('settings').innerHTML=desks.map((d,i)=>`<label>${d.name}<select id="d${i}">${['没收到','只出一周','愿续一周'].map(opt).join('')}</select></label>`).join('')
+el('policy').value=1
+el('sample').value=4
+let focus=-1,last=4
+function start(){
+ const sample=samples[+el('sample').value]
+ el('setup').textContent=sample.note
+ desks.forEach((_,i)=>{el('d'+i).value=!bit(sample.asks,i)?0:bit(sample.renew,i)?2:1})
+ focus=-1
+ draw()
+}
+function draw(){
+ let asks=0,renew=0
+ desks.forEach((_,i)=>{const n=+el('d'+i).value;if(n)asks+=1<<i;if(n===2)renew+=1<<i})
+ const policy=+el('policy').value
+ const params={asks,renew,policy,rotation:el('rotate').value==='1',accept:el('accept').checked,cooperate:el('cooperate').checked,relief:el('relief').checked}
+ const r=month(params)
+ const {hearing:h,groups:g}=r
+ const name=id=>desks.find(x=>x.id===id).name
+ const stamp=s=>s.status==='合办'&&s.appeal?'附议一次':s.status==='合办'?'未自立':s.status==='散约'?'散约':s.status==='自立'?'仍在办':'已结清'
+ el('counts').innerHTML=[[r.founded,'累计自立'],[r.peak,'最多并存'],[r.live,'月底在办'],[r.moved+'/10','居民排次序']].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join('')
+ el('chart').innerHTML=g.map((s,i)=>`<button class="track" data-i="${i}" aria-pressed="${focus===i}"><strong>${name(s.id)}</strong><div class="bar">${r.history.map(x=>`<i class="${x.active.includes(s.id)?'held':s.appeal===x.day?'co':''}" title="第 ${x.day} 日"></i>`).join('')}</div><span>${stamp(s)}</span></button>`).join('')
+ el('result').textContent=asks===0?'账上仍有私人往来。这一个月，没人把下一笔事交给一群人。':g[4].appeal?'海蒂没能自立。她替一户人家争得一次复核，下一张车单还在原班手里。':g[2].born&&g[3].wait.includes('梅格')?'梅格已答应替听报的人接申诉，守夜人要另找人。':'每家每次只约七天。结清后，办过的事和签过的字仍然算数。'
+ el('seat').setAttribute('aria-pressed',focus<0)
+ el('item').setAttribute('aria-pressed',focus>=0)
+ const hero=desks.find(x=>x.id===h.id)
+ const line=(title,t)=>`<div class="minirow"><b>${title}</b><p>${t}</p></div>`
+ if(focus<0){
+  const contenders=h.eligible.map(name)
+  el('story').innerHTML=`<div class="mini">第二十四日　16:05 — 16:35</div>
+   <h2>${hero?h.chair+'先开口':'老规矩照办'}</h2>
+   <p>${contenders.length>1?'能到场的有'+contenders.join('、')+'。酒馆只借出半小时，工人互助会只听一件新提案。':hero?'只有这一组已经办过事，也能派两个人来。':'这天下午，没有一组能带着已经办过的事派两个人到场。'}</p>
+   <p class="quote">${hero?'「'+hero.review+'。我们想请您试到月底。」':'「格蕾丝，桌子照旧留给今天来认账的人吧。」'}</p>
+   ${line('次日签认',h.signed?'值事签了。由互助会接手办理，提议人可以先散伙。':hero?'值事没有签。新办法还不能用。':'没有新提案。')}${line('两日以后',h.followup)}
+   ${hero?'<p class="label">'+h.present.map(id=>names[id]+' '+paths[id].arrival+' 到').join('　')+'</p>':''}`
+ }else{
+  const d=desks[focus],s=g[focus],c=r.decisions.filter(x=>x.id===d.id)
+  el('story').innerHTML=`<div class="mini">${d.place}　·　${stamp(s)}</div><h2>${d.name}</h2><p>${d.people.map(id=>names[id]).join('、')}。${s.born?'第 '+s.born+' 日起接手'+d.asset+'。':s.wait?s.wait+'。':r.log.find(x=>x.id===s.id)?.why??''}</p>
+  ${c.map(x=>line('第 '+x.day+' 日',`<strong>${x.by}</strong> 先排${x.priority}。${x.review?'定案前加听一次异议，原排首位的人多等一轮。':x.waits+'要等。'}`)).join('')}
+  <p>${d.limit}</p><small>拍板仍归${d.sign}。${s.legacy?'第 '+s.legacy+' 日，互助会另签了试办单。':''}</small>`
+ }
+ el('ledger').innerHTML=r.log.map(x=>line('第 '+x.day+' 日',name(x.id)+' · '+x.type+'　'+x.why)).join('')
+ el('stats').innerHTML='<table><thead><tr><th>上限</th><th>本局累计</th><th>本局改序</th><th>两处委托时平均自立</th></tr></thead><tbody>'+stats.map(({demand},i)=>{
+  const s=month({...params,policy:i})
+  return `<tr><td>${i===3?'不限':policies[i].live+' / '+policies[i].ever}</td><td>${s.founded} 家</td><td>${s.moved} 次</td><td>${(demand[2].total/demand[2].n).toFixed(2)} 家</td></tr>`
+ }).join('')+'</tbody></table><small>上限依次为同时与整月。末栏固定采用替海蒂送衣的分支，五组中恰有两组拿到委托，共 40 种等权情境。它衡量规则的响应，不代表玩家遇到的概率。</small>'
+}
+el('chart').onclick=e=>{const b=e.target.closest('[data-i]');if(b){last=focus=+b.dataset.i;draw()}}
+el('seat').onclick=()=>{focus=-1;draw()}
+el('item').onclick=()=>{focus=last;draw()}
+document.onchange=e=>{
+ if(e.target.id==='sample')start()
+ else{
+  if(e.target.closest('#conditions'))el('setup').textContent='你改动了原先的托付。换一段镇史，可以重新选择起点。'
+  draw()
+ }
+}
+start()
+</script></body></html>

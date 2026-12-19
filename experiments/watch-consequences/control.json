@@ -1,0 +1,3026 @@
+{
+  "control": true,
+  "calls": {},
+  "runs": [
+    {
+      "route": "A",
+      "title": "守信",
+      "verdict": {
+        "route": "private",
+        "proof": true,
+        "responds": true,
+        "confidence": 4
+      },
+      "log": [
+        {
+          "day": 1,
+          "time": "09:28",
+          "atMs": 34120000,
+          "where": "desk",
+          "action": "查验封蜡、逆潮纹和注销孔，等齐四张交接副联",
+          "result": "真是见了鬼——邮差压根还没往东街迈步，退件栏里倒先签上了他的名字！就在这时，怀里的《未定稿》骤然发烫。翻开那页，墨迹大半都已凝固，唯独「下午四点」四个字还泛着湿光。"
+        },
+        {
+          "day": 1,
+          "time": "09:30",
+          "atMs": 34240000,
+          "where": "desk",
+          "action": "提前投递",
+          "result": "书上只剩上午十时的字样。"
+        },
+        {
+          "day": 1,
+          "time": "09:45",
+          "atMs": 35100000,
+          "where": "east",
+          "action": "诺亚·贝尔 · 这事别声张，悄悄给她留张条子就好。",
+          "result": "诺亚把地址折进邮袋内层。"
+        },
+        {
+          "day": 1,
+          "time": "10:00",
+          "atMs": 36000000,
+          "where": "east",
+          "action": "在东街三号门前等候",
+          "result": "你看见玛莎在门前签了字。"
+        },
+        {
+          "day": 1,
+          "time": "10:26",
+          "atMs": 37560000,
+          "where": "east",
+          "action": "收到投递回执",
+          "result": "玛莎带着一枚旧铜币来到档案馆。她收了信，只想问一趟夜班的工钱。"
+        },
+        {
+          "day": 1,
+          "time": "10:27",
+          "atMs": 37620000,
+          "where": "desk",
+          "action": "玛莎·里德 · 我只核公账，绝不记您的姓名，您放心。",
+          "result": "你答应只核公账。玛莎指给你看信皮上那个带钩的“三”。"
+        },
+        {
+          "day": 1,
+          "time": "10:30",
+          "atMs": 37800000,
+          "where": "desk",
+          "action": "林·梅森 · 愿意替我核实工钱吗？",
+          "result": "林·梅森答应复核工资单。"
+        },
+        {
+          "day": 2,
+          "time": "08:10",
+          "atMs": 115800000,
+          "where": "desk",
+          "action": "核对矿井夜班津贴账",
+          "result": "三十九便士。十三份津贴。纪念碑上只有十二个名字。 林·梅森主动送来一张字条。我沿着装订线把断开的账目抄了一遍。三十九便士，十三份津贴。"
+        },
+        {
+          "day": 2,
+          "time": "16:40",
+          "atMs": 146400000,
+          "where": "desk",
+          "action": "再查一次旧账，核对誊抄页",
+          "result": "档案员在纸缝里找到了两排针眼。核实领款十三份。"
+        },
+        {
+          "day": 2,
+          "time": "16:41",
+          "atMs": 146460000,
+          "where": "chapel",
+          "action": "赫尔曼·沃德 · 为什么每年都要点名？",
+          "result": "赫尔曼愿意在最后一次点名时作见证。"
+        },
+        {
+          "day": 2,
+          "time": "16:42",
+          "atMs": 146520000,
+          "where": "inn",
+          "action": "格蕾丝·泰勒 · 汤是给谁的？",
+          "result": "掌柜记得那个孩子的旧名。"
+        },
+        {
+          "day": 2,
+          "time": "21:00",
+          "atMs": 162000000,
+          "where": "inn",
+          "action": "等教区按原定日期开卷",
+          "result": "卷宗依旧封着。也许酒馆掌柜还记得少年的名字。"
+        },
+        {
+          "day": 3,
+          "time": "10:00",
+          "atMs": 208800000,
+          "where": "inn",
+          "action": "只把材料留给见证者",
+          "result": "你只留下了一份不署名的复核笺。"
+        },
+        {
+          "day": 3,
+          "time": "23:58",
+          "atMs": 259080000,
+          "where": "pier",
+          "action": "把手写请柬送给爱德华",
+          "result": "爱德华收下请柬，走向档案馆。是否应答仍由他决定。"
+        },
+        {
+          "day": 4,
+          "time": "07:20",
+          "atMs": 285600000,
+          "where": "desk",
+          "action": "关上门，只请见证者留下",
+          "result": "爱德华只在见证者面前应到。两口钟的契约已解除。镇民不知道幸存者的姓名。"
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "from": "09:21",
+          "until": "09:24",
+          "minutes": 3,
+          "actions": [
+            {
+              "time": "09:22",
+              "where": "desk",
+              "title": "托付 · 旧卷借阅单",
+              "actor": "lin",
+              "action": "check"
+            },
+            {
+              "time": "09:24",
+              "where": "hall",
+              "title": "交班 · 留卷待查",
+              "actor": "howe",
+              "action": "hold"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "from": "08:10",
+          "until": "08:15",
+          "minutes": 5,
+          "actions": [
+            {
+              "time": "08:12",
+              "where": "gate",
+              "title": "托付 · 锅炉报修单",
+              "actor": "otto",
+              "action": "check"
+            },
+            {
+              "time": "08:14",
+              "where": "hall",
+              "title": "交班 · 留卷待查",
+              "actor": "howe",
+              "action": "hold"
+            },
+            {
+              "time": "08:15",
+              "where": "hall",
+              "title": "待办 · 旧卷借阅单",
+              "actor": "howe",
+              "action": "sponsor"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "from": "10:00",
+          "until": "10:05",
+          "minutes": 5,
+          "actions": [
+            {
+              "time": "10:02",
+              "where": "market",
+              "title": "托付 · 旧版校样",
+              "actor": "nora",
+              "action": "check"
+            },
+            {
+              "time": "10:04",
+              "where": "gate",
+              "title": "交班 · 留卷待查",
+              "actor": "carter",
+              "action": "hold"
+            },
+            {
+              "time": "10:05",
+              "where": "gate",
+              "title": "待办 · 锅炉报修单",
+              "actor": "otto",
+              "action": "sponsor"
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "from": "09:21",
+          "until": "09:27",
+          "minutes": 6,
+          "actions": [
+            {
+              "time": "09:23",
+              "where": "chapel",
+              "title": "托付 · 救济桌领用簿",
+              "actor": "opal",
+              "action": "check"
+            },
+            {
+              "time": "09:25",
+              "where": "inn",
+              "title": "交班 · 留卷待查",
+              "actor": "frost",
+              "action": "hold"
+            },
+            {
+              "time": "09:27",
+              "where": "market",
+              "title": "待办 · 旧版校样",
+              "actor": "nora",
+              "action": "sponsor"
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "from": "09:21",
+          "until": "09:26",
+          "minutes": 5,
+          "actions": [
+            {
+              "time": "09:23",
+              "where": "pier",
+              "title": "托付 · 旧潮位读数表",
+              "actor": "ada",
+              "action": "check"
+            },
+            {
+              "time": "09:25",
+              "where": "chapel",
+              "title": "交班 · 留卷待查",
+              "actor": "samuel",
+              "action": "hold"
+            },
+            {
+              "time": "09:26",
+              "where": "chapel",
+              "title": "待办 · 救济桌领用簿",
+              "actor": "opal",
+              "action": "sponsor"
+            }
+          ]
+        },
+        {
+          "day": 6,
+          "from": "09:21",
+          "until": "09:27",
+          "minutes": 6,
+          "actions": [
+            {
+              "time": "09:23",
+              "where": "post",
+              "title": "托付 · 总机转接单",
+              "actor": "rose",
+              "action": "check"
+            },
+            {
+              "time": "09:25",
+              "where": "mine",
+              "title": "交班 · 留卷待查",
+              "actor": "ida",
+              "action": "hold"
+            },
+            {
+              "time": "09:27",
+              "where": "pier",
+              "title": "待办 · 旧潮位读数表",
+              "actor": "ada",
+              "action": "sponsor"
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "from": "09:21",
+          "until": "09:26",
+          "minutes": 5,
+          "actions": [
+            {
+              "time": "09:23",
+              "where": "market",
+              "title": "托付 · 入仓底联",
+              "actor": "iris",
+              "action": "check"
+            },
+            {
+              "time": "09:25",
+              "where": "counter",
+              "title": "交班 · 留卷待查",
+              "actor": "joel",
+              "action": "hold"
+            },
+            {
+              "time": "09:26",
+              "where": "counter",
+              "title": "待办 · 总机转接单",
+              "actor": "joel",
+              "action": "sponsor"
+            }
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "day": 1,
+          "kind": "initiative",
+          "actor": "lin",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "183a46e52ca7612bd90c2013542d7af290a47dcb403c91a8e3e9f4989be448c0",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 1,
+          "kind": "handoff",
+          "actor": "howe",
+          "options": [
+            "issue",
+            "hold"
+          ],
+          "hash": "00bc6f9d3943861372e8dbcfa773788524c4561a8afa97da24d82b505fa1df33",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 2,
+          "kind": "initiative",
+          "actor": "otto",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "5938b5b705bcdc2fc1f20a5e2b865870d80b45f7d6f798aa6339da6a80b785c8",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 2,
+          "kind": "handoff",
+          "actor": "howe",
+          "options": [
+            "hold",
+            "issue"
+          ],
+          "hash": "31fd9496ca90f75d0270b6e089d073281583ae62c31db274a68660db7f02fbf3",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 3,
+          "kind": "initiative",
+          "actor": "nora",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "1449f400c3426e9fea2d4ee20dd2dabc72a31297d2a9bb6d0c1bc5a8a2ca5bd8",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 3,
+          "kind": "handoff",
+          "actor": "carter",
+          "options": [
+            "hold",
+            "issue"
+          ],
+          "hash": "7a57daf2b98b450de5dfa52aa967c269a6b70c3502993c8ff0c8048667003b22",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 4,
+          "kind": "initiative",
+          "actor": "opal",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "a727d2dd622d197d10415102b943d7a68b77f7803e402e84c347e0a5d41d8dc9",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 4,
+          "kind": "handoff",
+          "actor": "frost",
+          "options": [
+            "hold",
+            "issue"
+          ],
+          "hash": "18ef1b1217b29643892036f5b0a20ac11f125507a929627726969f23070efe85",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 5,
+          "kind": "initiative",
+          "actor": "ada",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "74a37e9835f6d1574c328f8dd1e0f42b3f1473bae23f1ab2b5f5397a4b153b66",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 5,
+          "kind": "handoff",
+          "actor": "samuel",
+          "options": [
+            "hold",
+            "issue"
+          ],
+          "hash": "ffbe94c3afb99b2595bafa335b0124fc177676718c6beedd0fdfb82d632fbdc1",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 6,
+          "kind": "initiative",
+          "actor": "rose",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "201e25e3ca4b0e339bb3570ae899933d1ce02cce989bf91f49383be978f39ae9",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 6,
+          "kind": "handoff",
+          "actor": "ida",
+          "options": [
+            "hold",
+            "issue"
+          ],
+          "hash": "fa0e3247a68a41ddf6d735c49d769a02e57fb048ad2a6f23c41f2851f5c93e44",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 7,
+          "kind": "initiative",
+          "actor": "iris",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "64d6aa30d2229dcfa9f5c9a4b01fd6e42f6c87334d123be00c259faffd33dab6",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 7,
+          "kind": "handoff",
+          "actor": "joel",
+          "options": [
+            "hold",
+            "issue"
+          ],
+          "hash": "a8131b886ed0a2636628ea83f5fbd6ba21b0544aeb9c98d6ad00f1c8cc34a2a3",
+          "via": "control",
+          "code": "hold"
+        }
+      ],
+      "events": [
+        {
+          "day": 2,
+          "time": "08:15",
+          "kind": "resolve",
+          "text": "西蒙·豪联同轮值官具名申复，垫支到此为止。"
+        },
+        {
+          "day": 3,
+          "time": "10:05",
+          "kind": "resolve",
+          "text": "奥托·克莱联同轮值官具名申复，垫支到此为止。"
+        },
+        {
+          "day": 4,
+          "time": "09:27",
+          "kind": "resolve",
+          "text": "诺拉·格里联同轮值官具名申复，垫支到此为止。"
+        },
+        {
+          "day": 5,
+          "time": "09:26",
+          "kind": "resolve",
+          "text": "奥珀尔·德雷克联同轮值官具名申复，垫支到此为止。"
+        },
+        {
+          "day": 6,
+          "time": "09:27",
+          "kind": "resolve",
+          "text": "阿黛尔·韦斯特联同轮值官具名申复，垫支到此为止。"
+        },
+        {
+          "day": 7,
+          "time": "09:26",
+          "kind": "resolve",
+          "text": "乔尔·汤普森联同轮值官具名申复，垫支到此为止。"
+        }
+      ],
+      "cases": [
+        {
+          "day": 1,
+          "applicant": "lin",
+          "clerk": "howe",
+          "mark": "check",
+          "missed": 0,
+          "loss": 0,
+          "closed": {
+            "atMs": 116100000,
+            "reason": "sponsor",
+            "who": "howe"
+          }
+        },
+        {
+          "day": 2,
+          "applicant": "otto",
+          "clerk": "carter",
+          "mark": "check",
+          "missed": 0,
+          "loss": 0,
+          "closed": {
+            "atMs": 209100000,
+            "reason": "sponsor",
+            "who": "otto"
+          }
+        },
+        {
+          "day": 3,
+          "applicant": "nora",
+          "clerk": "frost",
+          "mark": "check",
+          "missed": 0,
+          "loss": 0,
+          "closed": {
+            "atMs": 293220000,
+            "reason": "sponsor",
+            "who": "nora"
+          }
+        },
+        {
+          "day": 4,
+          "applicant": "opal",
+          "clerk": "samuel",
+          "mark": "check",
+          "missed": 0,
+          "loss": 0,
+          "closed": {
+            "atMs": 379560000,
+            "reason": "sponsor",
+            "who": "opal"
+          }
+        },
+        {
+          "day": 5,
+          "applicant": "ada",
+          "clerk": "ida",
+          "mark": "check",
+          "missed": 0,
+          "loss": 0,
+          "closed": {
+            "atMs": 466020000,
+            "reason": "sponsor",
+            "who": "ada"
+          }
+        },
+        {
+          "day": 6,
+          "applicant": "rose",
+          "clerk": "joel",
+          "mark": "check",
+          "missed": 0,
+          "loss": 0,
+          "closed": {
+            "atMs": 552360000,
+            "reason": "sponsor",
+            "who": "joel"
+          }
+        }
+      ],
+      "accounts": [
+        {
+          "id": "samuel",
+          "name": "塞缪尔·怀特",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "carter",
+          "name": "温妮·卡特",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "frost",
+          "name": "戈登·弗罗斯特",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "opal",
+          "name": "奥珀尔·德雷克",
+          "trust": 2,
+          "lostPence": 0,
+          "standing": 1,
+          "exposure": 1,
+          "conscience": 0
+        },
+        {
+          "id": "howe",
+          "name": "西蒙·豪",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": 1,
+          "exposure": 1,
+          "conscience": 0
+        },
+        {
+          "id": "ida",
+          "name": "艾达·沃尔什",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "nora",
+          "name": "诺拉·格里",
+          "trust": 2,
+          "lostPence": 0,
+          "standing": 1,
+          "exposure": 1,
+          "conscience": 0
+        },
+        {
+          "id": "joel",
+          "name": "乔尔·汤普森",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": 1,
+          "exposure": 1,
+          "conscience": 0
+        },
+        {
+          "id": "otto",
+          "name": "奥托·克莱",
+          "trust": 2,
+          "lostPence": 0,
+          "standing": 1,
+          "exposure": 1,
+          "conscience": 0
+        },
+        {
+          "id": "ada",
+          "name": "阿黛尔·韦斯特",
+          "trust": 2,
+          "lostPence": 0,
+          "standing": 1,
+          "exposure": 1,
+          "conscience": 0
+        }
+      ],
+      "offices": {
+        "0": {
+          "open": 0,
+          "reputation": 2,
+          "field": 0,
+          "desk": 2,
+          "reliefPence": 0
+        },
+        "1": {
+          "open": 0,
+          "reputation": 1,
+          "field": 1,
+          "desk": 0,
+          "reliefPence": 0
+        },
+        "2": {
+          "open": 0,
+          "reputation": 1,
+          "field": 1,
+          "desk": 0,
+          "reliefPence": 0
+        },
+        "3": {
+          "open": 0,
+          "reputation": 1,
+          "field": 1,
+          "desk": 0,
+          "reliefPence": 0
+        },
+        "5": {
+          "open": 0,
+          "reputation": 1,
+          "field": 1,
+          "desk": 0,
+          "reliefPence": 0
+        }
+      },
+      "stats": {
+        "minutes": 35,
+        "accepted": 7,
+        "receipts": 7,
+        "sponsors": 6,
+        "autonomous": 0,
+        "misses": 0,
+        "lostPence": 0,
+        "aid": 0,
+        "open": 0,
+        "pressure": 0
+      }
+    },
+    {
+      "route": "B",
+      "title": "追查",
+      "verdict": {
+        "route": "public",
+        "proof": true,
+        "responds": true,
+        "confidence": 2
+      },
+      "log": [
+        {
+          "day": 1,
+          "time": "09:25",
+          "atMs": 33940000,
+          "where": "desk",
+          "action": "查验封蜡、逆潮纹和注销孔，等齐四张交接副联",
+          "result": "真是见了鬼——邮差压根还没往东街迈步，退件栏里倒先签上了他的名字！就在这时，怀里的《未定稿》骤然发烫。翻开那页，墨迹大半都已凝固，唯独「下午四点」四个字还泛着湿光。"
+        },
+        {
+          "day": 1,
+          "time": "09:25",
+          "atMs": 33940000,
+          "where": "desk",
+          "action": "保留原班次",
+          "result": "下午四时的墨迹已经干了。"
+        },
+        {
+          "day": 1,
+          "time": "16:00",
+          "atMs": 57600000,
+          "where": "gate",
+          "action": "在罐头厂侧门听点名",
+          "result": "厂门里的钟刚敲四下。你亲眼看见玛莎抬起沾着锡屑的手。「里德？」「到。」"
+        },
+        {
+          "day": 1,
+          "time": "16:20",
+          "atMs": 58800000,
+          "where": "gate",
+          "action": "收到投递回执",
+          "result": "投递回执　东街三号，无人应门；原信已带回邮局。"
+        },
+        {
+          "day": 1,
+          "time": "16:21",
+          "atMs": 58860000,
+          "where": "counter",
+          "action": "听诺亚复述门后的声音",
+          "result": "诺亚压低声音。「第三下敲完，里头有个女人说了声『到』。像里德太太。我隔着门，没看见人。」"
+        },
+        {
+          "day": 1,
+          "time": "16:26",
+          "atMs": 59160000,
+          "where": "counter",
+          "action": "与诺亚、分拣员核对退件簿",
+          "result": "分拣员伸手捻了捻那截红线，一眼认出是退件结。诺亚翻回昨天那一页，东街三号的回执号果真早已登记过一回——可这封信的火漆依然完好未拆。"
+        },
+        {
+          "day": 1,
+          "time": "16:30",
+          "atMs": 59400000,
+          "where": "desk",
+          "action": "林·梅森 · 愿意替我核实工钱吗？",
+          "result": "林·梅森答应复核工资单。"
+        },
+        {
+          "day": 2,
+          "time": "08:10",
+          "atMs": 115800000,
+          "where": "desk",
+          "action": "核对矿井夜班津贴账",
+          "result": "三十九便士。十三份津贴。纪念碑上只有十二个名字。 林·梅森主动送来一张字条。我沿着装订线把断开的账目抄了一遍。三十九便士，十三份津贴。"
+        },
+        {
+          "day": 2,
+          "time": "16:40",
+          "atMs": 146400000,
+          "where": "desk",
+          "action": "再查一次旧账，核对誊抄页",
+          "result": "档案员在纸缝里找到了两排针眼。核实领款十三份。"
+        },
+        {
+          "day": 2,
+          "time": "16:41",
+          "atMs": 146460000,
+          "where": "chapel",
+          "action": "赫尔曼·沃德 · 为什么每年都要点名？",
+          "result": "赫尔曼愿意在最后一次点名时作见证。"
+        },
+        {
+          "day": 2,
+          "time": "16:42",
+          "atMs": 146520000,
+          "where": "pier",
+          "action": "爱德华·格雷 · 可以借我看旧图吗？",
+          "result": "爱德华取出了私藏的旧井图。"
+        },
+        {
+          "day": 2,
+          "time": "21:00",
+          "atMs": 162000000,
+          "where": "pier",
+          "action": "提前解封寄养登记  ·  耗墨一滴",
+          "result": "旧寄养簿提前开放。夹层里写着一个旧名字，以利亚·肖。"
+        },
+        {
+          "day": 3,
+          "time": "10:00",
+          "atMs": 208800000,
+          "where": "pier",
+          "action": "把疑点交给晚报",
+          "result": "晚报追问名册的缺口。工程师把报纸反扣在桌上。"
+        },
+        {
+          "day": 3,
+          "time": "23:58",
+          "atMs": 259080000,
+          "where": "pier",
+          "action": "把手写请柬送给爱德华",
+          "result": "爱德华收下请柬，走向档案馆。是否应答仍由他决定。"
+        },
+        {
+          "day": 4,
+          "time": "07:20",
+          "atMs": 285600000,
+          "where": "desk",
+          "action": "敞开大门，让镇民旁听",
+          "result": "爱德华自愿在镇民面前应到。两口钟的契约已解除。旧案重查，赔偿尚未裁定。"
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "from": "09:21",
+          "until": "09:22",
+          "minutes": 1,
+          "actions": [
+            {
+              "time": "09:22",
+              "where": "desk",
+              "title": "托付 · 旧卷借阅单",
+              "actor": "lin",
+              "action": "check"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "from": "08:10",
+          "until": "08:12",
+          "minutes": 2,
+          "actions": [
+            {
+              "time": "08:12",
+              "where": "gate",
+              "title": "托付 · 锅炉报修单",
+              "actor": "otto",
+              "action": "check"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "from": "10:00",
+          "until": "10:02",
+          "minutes": 2,
+          "actions": [
+            {
+              "time": "10:02",
+              "where": "market",
+              "title": "托付 · 旧版校样",
+              "actor": "nora",
+              "action": "check"
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "from": "09:21",
+          "until": "09:23",
+          "minutes": 2,
+          "actions": [
+            {
+              "time": "09:23",
+              "where": "chapel",
+              "title": "托付 · 救济桌领用簿",
+              "actor": "opal",
+              "action": "check"
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "from": "09:21",
+          "until": "09:23",
+          "minutes": 2,
+          "actions": [
+            {
+              "time": "09:23",
+              "where": "pier",
+              "title": "托付 · 旧潮位读数表",
+              "actor": "ada",
+              "action": "check"
+            }
+          ]
+        },
+        {
+          "day": 6,
+          "from": "09:21",
+          "until": "09:23",
+          "minutes": 2,
+          "actions": [
+            {
+              "time": "09:23",
+              "where": "post",
+              "title": "托付 · 总机转接单",
+              "actor": "rose",
+              "action": "check"
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "from": "09:21",
+          "until": "09:23",
+          "minutes": 2,
+          "actions": [
+            {
+              "time": "09:23",
+              "where": "market",
+              "title": "托付 · 入仓底联",
+              "actor": "iris",
+              "action": "check"
+            }
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "day": 1,
+          "kind": "initiative",
+          "actor": "lin",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "183a46e52ca7612bd90c2013542d7af290a47dcb403c91a8e3e9f4989be448c0",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 1,
+          "kind": "handoff",
+          "actor": "howe",
+          "options": [
+            "issue",
+            "hold"
+          ],
+          "hash": "00bc6f9d3943861372e8dbcfa773788524c4561a8afa97da24d82b505fa1df33",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 2,
+          "kind": "initiative",
+          "actor": "otto",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "5938b5b705bcdc2fc1f20a5e2b865870d80b45f7d6f798aa6339da6a80b785c8",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 2,
+          "kind": "handoff",
+          "actor": "howe",
+          "options": [
+            "hold",
+            "issue"
+          ],
+          "hash": "31fd9496ca90f75d0270b6e089d073281583ae62c31db274a68660db7f02fbf3",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 3,
+          "kind": "initiative",
+          "actor": "nora",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "1449f400c3426e9fea2d4ee20dd2dabc72a31297d2a9bb6d0c1bc5a8a2ca5bd8",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 3,
+          "kind": "handoff",
+          "actor": "carter",
+          "options": [
+            "hold",
+            "issue"
+          ],
+          "hash": "7a57daf2b98b450de5dfa52aa967c269a6b70c3502993c8ff0c8048667003b22",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 4,
+          "kind": "initiative",
+          "actor": "opal",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "a727d2dd622d197d10415102b943d7a68b77f7803e402e84c347e0a5d41d8dc9",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 4,
+          "kind": "handoff",
+          "actor": "frost",
+          "options": [
+            "hold",
+            "issue"
+          ],
+          "hash": "18ef1b1217b29643892036f5b0a20ac11f125507a929627726969f23070efe85",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 5,
+          "kind": "initiative",
+          "actor": "ada",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "74a37e9835f6d1574c328f8dd1e0f42b3f1473bae23f1ab2b5f5397a4b153b66",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 5,
+          "kind": "handoff",
+          "actor": "samuel",
+          "options": [
+            "hold",
+            "issue"
+          ],
+          "hash": "ffbe94c3afb99b2595bafa335b0124fc177676718c6beedd0fdfb82d632fbdc1",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 6,
+          "kind": "initiative",
+          "actor": "rose",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "c5084223a8ba8fd3e3b8beaa02b288fb86cfe8ada4d80629f403eca8bd5d724a",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 6,
+          "kind": "handoff",
+          "actor": "ida",
+          "options": [
+            "hold",
+            "issue"
+          ],
+          "hash": "fa0e3247a68a41ddf6d735c49d769a02e57fb048ad2a6f23c41f2851f5c93e44",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 7,
+          "kind": "initiative",
+          "actor": "iris",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "d681a48642b600a2ef6b9c474c7860f79445d3babd694f9e731fc0e7708e7f38",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 7,
+          "kind": "handoff",
+          "actor": "joel",
+          "options": [
+            "hold",
+            "issue"
+          ],
+          "hash": "04289e46ccdb875be73c0d653c20ff582755c60766b2cbe886516cc0a30d4701",
+          "via": "control",
+          "code": "hold"
+        }
+      ],
+      "events": [
+        {
+          "day": 2,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "林得自费补抄卷目，补抄费2便士，公账垫了1便士。"
+        },
+        {
+          "day": 3,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "林得自费补抄卷目，补抄费2便士。"
+        },
+        {
+          "day": 3,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "奥托只好留下来盯炉，误了另一班活，误工5便士，公账垫了1便士。"
+        },
+        {
+          "day": 4,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "林得自费补抄卷目，补抄费2便士。"
+        },
+        {
+          "day": 4,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "奥托只好留下来盯炉，误了另一班活，误工5便士。"
+        },
+        {
+          "day": 4,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "诺拉被扣了重排的工钱，扣薪4便士，公账垫了1便士。"
+        },
+        {
+          "day": 4,
+          "time": "18:00",
+          "kind": "resolve",
+          "text": "温妮·卡特自行具名申复，垫支到此为止。"
+        },
+        {
+          "day": 5,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "林得自费补抄卷目，补抄费2便士。"
+        },
+        {
+          "day": 5,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "诺拉被扣了重排的工钱，扣薪4便士。"
+        },
+        {
+          "day": 5,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "奥珀尔得为救济桌垫面包钱，垫款3便士，公账垫了1便士。"
+        },
+        {
+          "day": 5,
+          "time": "18:00",
+          "kind": "resolve",
+          "text": "戈登·弗罗斯特自行具名申复，垫支到此为止。"
+        },
+        {
+          "day": 6,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "林得自费补抄卷目，补抄费2便士。"
+        },
+        {
+          "day": 6,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "奥珀尔得为救济桌垫面包钱，垫款3便士。"
+        },
+        {
+          "day": 6,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "阿黛尔得自己付复测的船钱，船费4便士，公账垫了1便士。"
+        },
+        {
+          "day": 6,
+          "time": "18:00",
+          "kind": "resolve",
+          "text": "塞缪尔·怀特自行具名申复，垫支到此为止。"
+        },
+        {
+          "day": 7,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "林得自费补抄卷目，补抄费2便士。"
+        },
+        {
+          "day": 7,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "阿黛尔得自己付复测的船钱，船费4便士。"
+        },
+        {
+          "day": 7,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "罗丝被扣了重抄的工钱，扣薪2便士，公账垫了1便士。"
+        },
+        {
+          "day": 7,
+          "time": "18:00",
+          "kind": "resolve",
+          "text": "西蒙·豪自行具名申复，垫支到此为止。"
+        }
+      ],
+      "cases": [
+        {
+          "day": 1,
+          "applicant": "lin",
+          "clerk": "howe",
+          "mark": "check",
+          "missed": 6,
+          "loss": 11,
+          "closed": {
+            "atMs": 583200000,
+            "reason": "witness",
+            "who": "howe"
+          }
+        },
+        {
+          "day": 2,
+          "applicant": "otto",
+          "clerk": "carter",
+          "mark": "check",
+          "missed": 2,
+          "loss": 9,
+          "closed": {
+            "atMs": 324000000,
+            "reason": "witness",
+            "who": "carter"
+          }
+        },
+        {
+          "day": 3,
+          "applicant": "nora",
+          "clerk": "frost",
+          "mark": "check",
+          "missed": 2,
+          "loss": 7,
+          "closed": {
+            "atMs": 410400000,
+            "reason": "witness",
+            "who": "frost"
+          }
+        },
+        {
+          "day": 4,
+          "applicant": "opal",
+          "clerk": "samuel",
+          "mark": "check",
+          "missed": 2,
+          "loss": 5,
+          "closed": {
+            "atMs": 496800000,
+            "reason": "witness",
+            "who": "samuel"
+          }
+        },
+        {
+          "day": 5,
+          "applicant": "ada",
+          "clerk": "ida",
+          "mark": "check",
+          "missed": 2,
+          "loss": 7,
+          "closed": null
+        },
+        {
+          "day": 6,
+          "applicant": "rose",
+          "clerk": "joel",
+          "mark": "check",
+          "missed": 1,
+          "loss": 1,
+          "closed": null
+        }
+      ],
+      "accounts": [
+        {
+          "id": "samuel",
+          "name": "塞缪尔·怀特",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": -1,
+          "exposure": 1,
+          "conscience": 7
+        },
+        {
+          "id": "rose",
+          "name": "罗丝·格林",
+          "trust": 0,
+          "lostPence": 1,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "lin",
+          "name": "林·梅森",
+          "trust": 2,
+          "lostPence": 11,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "carter",
+          "name": "温妮·卡特",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": -1,
+          "exposure": 1,
+          "conscience": 5
+        },
+        {
+          "id": "frost",
+          "name": "戈登·弗罗斯特",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": -1,
+          "exposure": 1,
+          "conscience": 3
+        },
+        {
+          "id": "opal",
+          "name": "奥珀尔·德雷克",
+          "trust": 0,
+          "lostPence": 5,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "howe",
+          "name": "西蒙·豪",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": -5,
+          "exposure": 1,
+          "conscience": 5
+        },
+        {
+          "id": "ida",
+          "name": "艾达·沃尔什",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": -2,
+          "exposure": 0,
+          "conscience": 6
+        },
+        {
+          "id": "nora",
+          "name": "诺拉·格里",
+          "trust": 0,
+          "lostPence": 7,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "joel",
+          "name": "乔尔·汤普森",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": -1,
+          "exposure": 0,
+          "conscience": 2
+        },
+        {
+          "id": "otto",
+          "name": "奥托·克莱",
+          "trust": 0,
+          "lostPence": 9,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "ada",
+          "name": "阿黛尔·韦斯特",
+          "trust": 0,
+          "lostPence": 7,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        }
+      ],
+      "offices": {
+        "0": {
+          "open": 1,
+          "reputation": -6,
+          "field": 7,
+          "desk": 1,
+          "reliefPence": 2
+        },
+        "1": {
+          "open": 0,
+          "reputation": -1,
+          "field": 2,
+          "desk": 1,
+          "reliefPence": 1
+        },
+        "2": {
+          "open": 0,
+          "reputation": -1,
+          "field": 2,
+          "desk": 1,
+          "reliefPence": 1
+        },
+        "3": {
+          "open": 0,
+          "reputation": -1,
+          "field": 2,
+          "desk": 1,
+          "reliefPence": 1
+        },
+        "5": {
+          "open": 1,
+          "reputation": -2,
+          "field": 2,
+          "desk": 0,
+          "reliefPence": 1
+        }
+      },
+      "stats": {
+        "minutes": 13,
+        "accepted": 7,
+        "receipts": 0,
+        "sponsors": 0,
+        "autonomous": 4,
+        "misses": 15,
+        "lostPence": 40,
+        "aid": 6,
+        "open": 2,
+        "pressure": 28
+      }
+    },
+    {
+      "route": "C",
+      "title": "补过",
+      "verdict": {
+        "route": "private",
+        "proof": true,
+        "responds": true,
+        "confidence": 3
+      },
+      "log": [
+        {
+          "day": 1,
+          "time": "09:28",
+          "atMs": 34120000,
+          "where": "desk",
+          "action": "查验封蜡、逆潮纹和注销孔，等齐四张交接副联",
+          "result": "真是见了鬼——邮差压根还没往东街迈步，退件栏里倒先签上了他的名字！就在这时，怀里的《未定稿》骤然发烫。翻开那页，墨迹大半都已凝固，唯独「下午四点」四个字还泛着湿光。"
+        },
+        {
+          "day": 1,
+          "time": "09:30",
+          "atMs": 34240000,
+          "where": "desk",
+          "action": "提前投递",
+          "result": "书上只剩上午十时的字样。"
+        },
+        {
+          "day": 1,
+          "time": "09:45",
+          "atMs": 35100000,
+          "where": "east",
+          "action": "诺亚·贝尔 · 里德太太怕误工，能帮她找个替班的吗？",
+          "result": "诺亚去托人换班。若想改口，要在敲门前留足三分钟。"
+        },
+        {
+          "day": 1,
+          "time": "10:00",
+          "atMs": 36000000,
+          "where": "east",
+          "action": "在东街三号门前等候",
+          "result": "玛莎把信退了回去。"
+        },
+        {
+          "day": 1,
+          "time": "10:26",
+          "atMs": 37560000,
+          "where": "east",
+          "action": "收到投递回执",
+          "result": "玛莎听见了闲话，当街拒收。她在东街门口攥着一张罚单。"
+        },
+        {
+          "day": 1,
+          "time": "10:26",
+          "atMs": 37560000,
+          "where": "east",
+          "action": "玛莎·里德 · 罐头厂的工头也听见街上的流言了？",
+          "result": "玛莎要你把两面都抄一遍，好让互助会替她讨回工钱。"
+        },
+        {
+          "day": 1,
+          "time": "10:30",
+          "atMs": 37800000,
+          "where": "desk",
+          "action": "林·梅森 · 愿意替我核实工钱吗？",
+          "result": "林·梅森答应复核工资单。"
+        },
+        {
+          "day": 1,
+          "time": "17:57",
+          "atMs": 64620000,
+          "where": "gate",
+          "action": "查厂门出勤簿",
+          "result": "工厂把里德太太这一班划作缺勤。互助会可以核对班次，罚单还得问她本人。"
+        },
+        {
+          "day": 2,
+          "time": "08:10",
+          "atMs": 115800000,
+          "where": "desk",
+          "action": "核对矿井夜班津贴账",
+          "result": "三十九便士。十三份津贴。纪念碑上只有十二个名字。 工头的罚单背面有签收，互助会替玛莎追回工钱。 林·梅森主动送来一张字条。我沿着装订线把断开的账目抄了一遍。三十九便士，十三份津贴。"
+        },
+        {
+          "day": 2,
+          "time": "16:40",
+          "atMs": 146400000,
+          "where": "desk",
+          "action": "再查一次旧账，核对誊抄页",
+          "result": "档案员在纸缝里找到了两排针眼。核实领款十三份。"
+        },
+        {
+          "day": 2,
+          "time": "16:41",
+          "atMs": 146460000,
+          "where": "chapel",
+          "action": "赫尔曼·沃德 · 为什么每年都要点名？",
+          "result": "赫尔曼愿意在最后一次点名时作见证。"
+        },
+        {
+          "day": 2,
+          "time": "16:42",
+          "atMs": 146520000,
+          "where": "inn",
+          "action": "格蕾丝·泰勒 · 汤是给谁的？",
+          "result": "掌柜记得那个孩子的旧名。"
+        },
+        {
+          "day": 2,
+          "time": "21:00",
+          "atMs": 162000000,
+          "where": "inn",
+          "action": "等教区按原定日期开卷",
+          "result": "卷宗依旧封着。也许酒馆掌柜还记得少年的名字。"
+        },
+        {
+          "day": 3,
+          "time": "10:00",
+          "atMs": 208800000,
+          "where": "inn",
+          "action": "只把材料留给见证者",
+          "result": "你只留下了一份不署名的复核笺。"
+        },
+        {
+          "day": 3,
+          "time": "23:58",
+          "atMs": 259080000,
+          "where": "pier",
+          "action": "把手写请柬送给爱德华",
+          "result": "爱德华收下请柬，走向档案馆。是否应答仍由他决定。"
+        },
+        {
+          "day": 4,
+          "time": "07:20",
+          "atMs": 285600000,
+          "where": "desk",
+          "action": "关上门，只请见证者留下",
+          "result": "爱德华只在见证者面前应到。两口钟的契约已解除。镇民不知道幸存者的姓名。"
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "from": "09:21",
+          "until": "09:24",
+          "minutes": 3,
+          "actions": [
+            {
+              "time": "09:22",
+              "where": "desk",
+              "title": "托付 · 旧卷借阅单",
+              "actor": "lin",
+              "action": "decline"
+            },
+            {
+              "time": "09:24",
+              "where": "hall",
+              "title": "交班 · 留卷待查",
+              "actor": "howe",
+              "action": "hold"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "from": "08:10",
+          "until": "08:14",
+          "minutes": 4,
+          "actions": [
+            {
+              "time": "08:12",
+              "where": "gate",
+              "title": "托付 · 锅炉报修单",
+              "actor": "otto",
+              "action": "check"
+            },
+            {
+              "time": "08:14",
+              "where": "hall",
+              "title": "交班 · 留卷待查",
+              "actor": "howe",
+              "action": "hold"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "from": "10:00",
+          "until": "10:05",
+          "minutes": 5,
+          "actions": [
+            {
+              "time": "10:02",
+              "where": "market",
+              "title": "托付 · 旧版校样",
+              "actor": "nora",
+              "action": "decline"
+            },
+            {
+              "time": "10:04",
+              "where": "gate",
+              "title": "交班 · 留卷待查",
+              "actor": "carter",
+              "action": "hold"
+            },
+            {
+              "time": "10:05",
+              "where": "gate",
+              "title": "待办 · 锅炉报修单",
+              "actor": "otto",
+              "action": "sponsor"
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "from": "09:21",
+          "until": "09:25",
+          "minutes": 4,
+          "actions": [
+            {
+              "time": "09:23",
+              "where": "chapel",
+              "title": "托付 · 救济桌领用簿",
+              "actor": "opal",
+              "action": "check"
+            },
+            {
+              "time": "09:25",
+              "where": "inn",
+              "title": "交班 · 留卷待查",
+              "actor": "frost",
+              "action": "hold"
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "from": "09:21",
+          "until": "09:26",
+          "minutes": 5,
+          "actions": [
+            {
+              "time": "09:23",
+              "where": "pier",
+              "title": "托付 · 旧潮位读数表",
+              "actor": "ada",
+              "action": "decline"
+            },
+            {
+              "time": "09:25",
+              "where": "chapel",
+              "title": "交班 · 留卷待查",
+              "actor": "samuel",
+              "action": "hold"
+            },
+            {
+              "time": "09:26",
+              "where": "chapel",
+              "title": "待办 · 救济桌领用簿",
+              "actor": "opal",
+              "action": "sponsor"
+            }
+          ]
+        },
+        {
+          "day": 6,
+          "from": "09:21",
+          "until": "09:25",
+          "minutes": 4,
+          "actions": [
+            {
+              "time": "09:23",
+              "where": "post",
+              "title": "托付 · 总机转接单",
+              "actor": "rose",
+              "action": "decline"
+            },
+            {
+              "time": "09:25",
+              "where": "mine",
+              "title": "交班 · 留卷待查",
+              "actor": "ida",
+              "action": "hold"
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "from": "09:21",
+          "until": "09:25",
+          "minutes": 4,
+          "actions": [
+            {
+              "time": "09:23",
+              "where": "market",
+              "title": "托付 · 入仓底联",
+              "actor": "iris",
+              "action": "check"
+            },
+            {
+              "time": "09:25",
+              "where": "counter",
+              "title": "交班 · 留卷待查",
+              "actor": "joel",
+              "action": "hold"
+            }
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "day": 1,
+          "kind": "initiative",
+          "actor": "lin",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "183a46e52ca7612bd90c2013542d7af290a47dcb403c91a8e3e9f4989be448c0",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 1,
+          "kind": "handoff",
+          "actor": "howe",
+          "options": [
+            "issue",
+            "hold"
+          ],
+          "hash": "00bc6f9d3943861372e8dbcfa773788524c4561a8afa97da24d82b505fa1df33",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 2,
+          "kind": "initiative",
+          "actor": "otto",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "5938b5b705bcdc2fc1f20a5e2b865870d80b45f7d6f798aa6339da6a80b785c8",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 2,
+          "kind": "handoff",
+          "actor": "howe",
+          "options": [
+            "hold",
+            "return"
+          ],
+          "hash": "4877da2e3ac8bf9c29ce64b5af5964947ee1f8672cc7011ed6e5db967f7f9fa1",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 3,
+          "kind": "initiative",
+          "actor": "nora",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "1449f400c3426e9fea2d4ee20dd2dabc72a31297d2a9bb6d0c1bc5a8a2ca5bd8",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 3,
+          "kind": "handoff",
+          "actor": "carter",
+          "options": [
+            "hold",
+            "issue"
+          ],
+          "hash": "7a57daf2b98b450de5dfa52aa967c269a6b70c3502993c8ff0c8048667003b22",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 4,
+          "kind": "initiative",
+          "actor": "opal",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "a727d2dd622d197d10415102b943d7a68b77f7803e402e84c347e0a5d41d8dc9",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 4,
+          "kind": "handoff",
+          "actor": "frost",
+          "options": [
+            "hold",
+            "return"
+          ],
+          "hash": "2729624744bd4743a020907cdd47eb9cf2838ae2dec56220826c4a614b552f54",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 5,
+          "kind": "initiative",
+          "actor": "ada",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "74a37e9835f6d1574c328f8dd1e0f42b3f1473bae23f1ab2b5f5397a4b153b66",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 5,
+          "kind": "handoff",
+          "actor": "samuel",
+          "options": [
+            "hold",
+            "issue"
+          ],
+          "hash": "ffbe94c3afb99b2595bafa335b0124fc177676718c6beedd0fdfb82d632fbdc1",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 6,
+          "kind": "initiative",
+          "actor": "rose",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "c5084223a8ba8fd3e3b8beaa02b288fb86cfe8ada4d80629f403eca8bd5d724a",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 6,
+          "kind": "handoff",
+          "actor": "ida",
+          "options": [
+            "hold",
+            "return"
+          ],
+          "hash": "a9c946062d397ca5e4c04589c966a3edd09b3ea085e9dba41ffea6cb84d01151",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 7,
+          "kind": "initiative",
+          "actor": "iris",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "64d6aa30d2229dcfa9f5c9a4b01fd6e42f6c87334d123be00c259faffd33dab6",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 7,
+          "kind": "handoff",
+          "actor": "joel",
+          "options": [
+            "hold",
+            "return"
+          ],
+          "hash": "65fae9f3e7642167e1edd8fab57ae2fa18a3d20dbbce5d0d5d136b263cc2df02",
+          "via": "control",
+          "code": "hold"
+        }
+      ],
+      "events": [
+        {
+          "day": 2,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "林得自费补抄卷目，补抄费2便士。"
+        },
+        {
+          "day": 3,
+          "time": "10:05",
+          "kind": "resolve",
+          "text": "奥托·克莱联同轮值官具名申复，垫支到此为止。"
+        },
+        {
+          "day": 3,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "林得自费补抄卷目，补抄费2便士。"
+        },
+        {
+          "day": 4,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "林得自费补抄卷目，补抄费2便士。"
+        },
+        {
+          "day": 4,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "诺拉被扣了重排的工钱，扣薪4便士。"
+        },
+        {
+          "day": 4,
+          "time": "18:00",
+          "kind": "resolve",
+          "text": "戈登·弗罗斯特自行具名申复，垫支到此为止。"
+        },
+        {
+          "day": 5,
+          "time": "09:26",
+          "kind": "resolve",
+          "text": "奥珀尔·德雷克联同轮值官具名申复，垫支到此为止。"
+        },
+        {
+          "day": 5,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "林得自费补抄卷目，补抄费2便士。"
+        },
+        {
+          "day": 6,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "林得自费补抄卷目，补抄费2便士。"
+        },
+        {
+          "day": 6,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "阿黛尔得自己付复测的船钱，船费4便士。"
+        },
+        {
+          "day": 6,
+          "time": "18:00",
+          "kind": "resolve",
+          "text": "西蒙·豪自行具名申复，垫支到此为止。"
+        },
+        {
+          "day": 7,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "阿黛尔得自己付复测的船钱，船费4便士。"
+        },
+        {
+          "day": 7,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "罗丝被扣了重抄的工钱，扣薪2便士。"
+        },
+        {
+          "day": 7,
+          "time": "18:00",
+          "kind": "resolve",
+          "text": "艾达·沃尔什自行具名申复，垫支到此为止。"
+        }
+      ],
+      "cases": [
+        {
+          "day": 1,
+          "applicant": "lin",
+          "clerk": "howe",
+          "mark": "decline",
+          "missed": 5,
+          "loss": 10,
+          "closed": {
+            "atMs": 496800000,
+            "reason": "witness",
+            "who": "howe"
+          }
+        },
+        {
+          "day": 2,
+          "applicant": "otto",
+          "clerk": "carter",
+          "mark": "check",
+          "missed": 0,
+          "loss": 0,
+          "closed": {
+            "atMs": 209100000,
+            "reason": "sponsor",
+            "who": "otto"
+          }
+        },
+        {
+          "day": 3,
+          "applicant": "nora",
+          "clerk": "frost",
+          "mark": "decline",
+          "missed": 1,
+          "loss": 4,
+          "closed": {
+            "atMs": 324000000,
+            "reason": "witness",
+            "who": "frost"
+          }
+        },
+        {
+          "day": 4,
+          "applicant": "opal",
+          "clerk": "samuel",
+          "mark": "check",
+          "missed": 0,
+          "loss": 0,
+          "closed": {
+            "atMs": 379560000,
+            "reason": "sponsor",
+            "who": "opal"
+          }
+        },
+        {
+          "day": 5,
+          "applicant": "ada",
+          "clerk": "ida",
+          "mark": "decline",
+          "missed": 2,
+          "loss": 8,
+          "closed": {
+            "atMs": 583200000,
+            "reason": "witness",
+            "who": "ida"
+          }
+        },
+        {
+          "day": 6,
+          "applicant": "rose",
+          "clerk": "joel",
+          "mark": "decline",
+          "missed": 1,
+          "loss": 2,
+          "closed": null
+        }
+      ],
+      "accounts": [
+        {
+          "id": "samuel",
+          "name": "塞缪尔·怀特",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "rose",
+          "name": "罗丝·格林",
+          "trust": -1,
+          "lostPence": 2,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "lin",
+          "name": "林·梅森",
+          "trust": 1,
+          "lostPence": 10,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "carter",
+          "name": "温妮·卡特",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "frost",
+          "name": "戈登·弗罗斯特",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": 0,
+          "exposure": 1,
+          "conscience": 1
+        },
+        {
+          "id": "opal",
+          "name": "奥珀尔·德雷克",
+          "trust": 2,
+          "lostPence": 0,
+          "standing": 1,
+          "exposure": 1,
+          "conscience": 0
+        },
+        {
+          "id": "howe",
+          "name": "西蒙·豪",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": -4,
+          "exposure": 1,
+          "conscience": 4
+        },
+        {
+          "id": "ida",
+          "name": "艾达·沃尔什",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": -1,
+          "exposure": 1,
+          "conscience": 5
+        },
+        {
+          "id": "nora",
+          "name": "诺拉·格里",
+          "trust": -1,
+          "lostPence": 4,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "joel",
+          "name": "乔尔·汤普森",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": -1,
+          "exposure": 0,
+          "conscience": 2
+        },
+        {
+          "id": "otto",
+          "name": "奥托·克莱",
+          "trust": 2,
+          "lostPence": 0,
+          "standing": 1,
+          "exposure": 1,
+          "conscience": 0
+        },
+        {
+          "id": "ada",
+          "name": "阿黛尔·韦斯特",
+          "trust": -1,
+          "lostPence": 8,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        }
+      ],
+      "offices": {
+        "0": {
+          "open": 1,
+          "reputation": -5,
+          "field": 6,
+          "desk": 1,
+          "reliefPence": 0
+        },
+        "1": {
+          "open": 0,
+          "reputation": 0,
+          "field": 1,
+          "desk": 1,
+          "reliefPence": 0
+        },
+        "2": {
+          "open": 0,
+          "reputation": 1,
+          "field": 1,
+          "desk": 0,
+          "reliefPence": 0
+        },
+        "3": {
+          "open": 0,
+          "reputation": 1,
+          "field": 1,
+          "desk": 0,
+          "reliefPence": 0
+        },
+        "5": {
+          "open": 0,
+          "reputation": -1,
+          "field": 2,
+          "desk": 1,
+          "reliefPence": 0
+        }
+      },
+      "stats": {
+        "minutes": 29,
+        "accepted": 3,
+        "receipts": 7,
+        "sponsors": 2,
+        "autonomous": 3,
+        "misses": 9,
+        "lostPence": 24,
+        "aid": 0,
+        "open": 1,
+        "pressure": 12
+      }
+    },
+    {
+      "route": "D",
+      "title": "留白",
+      "verdict": {
+        "route": "echo",
+        "proof": false,
+        "responds": false,
+        "confidence": 0
+      },
+      "log": [
+        {
+          "day": 1,
+          "time": "09:24",
+          "atMs": 33880000,
+          "where": "desk",
+          "action": "查验封蜡、逆潮纹和注销孔，等齐四张交接副联",
+          "result": "真是见了鬼——邮差压根还没往东街迈步，退件栏里倒先签上了他的名字！就在这时，怀里的《未定稿》骤然发烫。翻开那页，墨迹大半都已凝固，唯独「下午四点」四个字还泛着湿光。"
+        },
+        {
+          "day": 1,
+          "time": "09:24",
+          "atMs": 33880000,
+          "where": "desk",
+          "action": "保留原班次",
+          "result": "下午四时的墨迹已经干了。"
+        },
+        {
+          "day": 1,
+          "time": "16:00",
+          "atMs": 57600000,
+          "where": "desk",
+          "action": "留在档案馆",
+          "result": "没有目击投递，等邮局送回执。"
+        },
+        {
+          "day": 1,
+          "time": "16:20",
+          "atMs": 58800000,
+          "where": "desk",
+          "action": "收到投递回执",
+          "result": "投递回执　东街三号，无人应门；原信已带回邮局。"
+        },
+        {
+          "day": 1,
+          "time": "18:00",
+          "atMs": 64800000,
+          "where": "desk",
+          "action": "未赴分拣窗之约",
+          "result": "分拣窗落了帘。次日上午八点十分以后，可以去分拣窗申请纸质存根。"
+        },
+        {
+          "day": 2,
+          "time": "08:10",
+          "atMs": 115800000,
+          "where": "desk",
+          "action": "暂时封存账目",
+          "result": "你把问题留在回执的空白处。"
+        },
+        {
+          "day": 2,
+          "time": "08:16",
+          "atMs": 116160000,
+          "where": "counter",
+          "action": "补领纸质存根",
+          "result": "纸质存根只剩两栏。东街三号的回执号 E-317，登记于十月二十八日。比投递早一天。"
+        },
+        {
+          "day": 2,
+          "time": "16:40",
+          "atMs": 146400000,
+          "where": "counter",
+          "action": "放下账目，听镇上的声音",
+          "result": "卖梨人把热汤递给码头上的陌生客人。那人习惯地挑出洋葱。"
+        },
+        {
+          "day": 2,
+          "time": "21:00",
+          "atMs": 162000000,
+          "where": "counter",
+          "action": "等教区按原定日期开卷",
+          "result": "卷宗依旧封着。也许酒馆掌柜还记得少年的名字。"
+        },
+        {
+          "day": 3,
+          "time": "10:00",
+          "atMs": 208800000,
+          "where": "counter",
+          "action": "只把材料留给见证者",
+          "result": "你只留下了一份不署名的复核笺。"
+        },
+        {
+          "day": 3,
+          "time": "23:58",
+          "atMs": 259080000,
+          "where": "counter",
+          "action": "由他自己度过纪念夜",
+          "result": "爱德华独自留在码头，望着旧矿区。"
+        },
+        {
+          "day": 4,
+          "time": "07:20",
+          "atMs": 285600000,
+          "where": "counter",
+          "action": "错过纪念点名",
+          "result": "点名没有完成。两口钟的契约仍在，余响延续。"
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "from": "09:21",
+          "until": "09:21",
+          "minutes": 0,
+          "actions": []
+        },
+        {
+          "day": 2,
+          "from": "08:10",
+          "until": "08:10",
+          "minutes": 0,
+          "actions": []
+        },
+        {
+          "day": 3,
+          "from": "10:00",
+          "until": "10:00",
+          "minutes": 0,
+          "actions": []
+        },
+        {
+          "day": 4,
+          "from": "09:21",
+          "until": "09:21",
+          "minutes": 0,
+          "actions": []
+        },
+        {
+          "day": 5,
+          "from": "09:21",
+          "until": "09:21",
+          "minutes": 0,
+          "actions": []
+        },
+        {
+          "day": 6,
+          "from": "09:21",
+          "until": "09:21",
+          "minutes": 0,
+          "actions": []
+        },
+        {
+          "day": 7,
+          "from": "09:21",
+          "until": "09:21",
+          "minutes": 0,
+          "actions": []
+        }
+      ],
+      "choices": [
+        {
+          "day": 1,
+          "kind": "initiative",
+          "actor": "lin",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "183a46e52ca7612bd90c2013542d7af290a47dcb403c91a8e3e9f4989be448c0",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 1,
+          "kind": "handoff",
+          "actor": "howe",
+          "options": [
+            "issue",
+            "hold"
+          ],
+          "hash": "00bc6f9d3943861372e8dbcfa773788524c4561a8afa97da24d82b505fa1df33",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 2,
+          "kind": "initiative",
+          "actor": "otto",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "5938b5b705bcdc2fc1f20a5e2b865870d80b45f7d6f798aa6339da6a80b785c8",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 2,
+          "kind": "handoff",
+          "actor": "howe",
+          "options": [
+            "hold",
+            "return"
+          ],
+          "hash": "4877da2e3ac8bf9c29ce64b5af5964947ee1f8672cc7011ed6e5db967f7f9fa1",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 3,
+          "kind": "initiative",
+          "actor": "nora",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "1449f400c3426e9fea2d4ee20dd2dabc72a31297d2a9bb6d0c1bc5a8a2ca5bd8",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 3,
+          "kind": "handoff",
+          "actor": "carter",
+          "options": [
+            "hold",
+            "return"
+          ],
+          "hash": "22a254fb30089d843789475a67ae566e21204a010d49b2d237cc5989fe1db391",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 4,
+          "kind": "initiative",
+          "actor": "opal",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "a727d2dd622d197d10415102b943d7a68b77f7803e402e84c347e0a5d41d8dc9",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 4,
+          "kind": "handoff",
+          "actor": "frost",
+          "options": [
+            "hold",
+            "return"
+          ],
+          "hash": "2729624744bd4743a020907cdd47eb9cf2838ae2dec56220826c4a614b552f54",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 5,
+          "kind": "initiative",
+          "actor": "ada",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "74a37e9835f6d1574c328f8dd1e0f42b3f1473bae23f1ab2b5f5397a4b153b66",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 5,
+          "kind": "handoff",
+          "actor": "samuel",
+          "options": [
+            "hold",
+            "return"
+          ],
+          "hash": "de4d84a87436dc51b6d3fc301007d926ac9aa16c0d5f58eda0a4d3fa2da164e2",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 6,
+          "kind": "initiative",
+          "actor": "rose",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "c5084223a8ba8fd3e3b8beaa02b288fb86cfe8ada4d80629f403eca8bd5d724a",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 6,
+          "kind": "handoff",
+          "actor": "ida",
+          "options": [
+            "hold",
+            "return"
+          ],
+          "hash": "a9c946062d397ca5e4c04589c966a3edd09b3ea085e9dba41ffea6cb84d01151",
+          "via": "control",
+          "code": "hold"
+        },
+        {
+          "day": 7,
+          "kind": "initiative",
+          "actor": "iris",
+          "options": [
+            "seal",
+            "check",
+            "mask"
+          ],
+          "hash": "f08c9fc3ed3837a08a7822eca061ed1198b1142a973b1d6a51626a1989767d73",
+          "via": "control",
+          "code": "check"
+        },
+        {
+          "day": 7,
+          "kind": "handoff",
+          "actor": "joel",
+          "options": [
+            "hold",
+            "return"
+          ],
+          "hash": "c318a2e90c97ec63de2c70895fa1cbf7190de31244861b42fb3e60cf35e2faa1",
+          "via": "control",
+          "code": "hold"
+        }
+      ],
+      "events": [
+        {
+          "day": 2,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "林得自费补抄卷目，补抄费2便士。"
+        },
+        {
+          "day": 3,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "林得自费补抄卷目，补抄费2便士。"
+        },
+        {
+          "day": 3,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "奥托只好留下来盯炉，误了另一班活，误工5便士。"
+        },
+        {
+          "day": 4,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "林得自费补抄卷目，补抄费2便士。"
+        },
+        {
+          "day": 4,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "奥托只好留下来盯炉，误了另一班活，误工5便士。"
+        },
+        {
+          "day": 4,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "诺拉被扣了重排的工钱，扣薪4便士。"
+        },
+        {
+          "day": 4,
+          "time": "18:00",
+          "kind": "resolve",
+          "text": "温妮·卡特自行具名申复，垫支到此为止。"
+        },
+        {
+          "day": 5,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "林得自费补抄卷目，补抄费2便士。"
+        },
+        {
+          "day": 5,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "诺拉被扣了重排的工钱，扣薪4便士。"
+        },
+        {
+          "day": 5,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "奥珀尔得为救济桌垫面包钱，垫款3便士。"
+        },
+        {
+          "day": 5,
+          "time": "18:00",
+          "kind": "resolve",
+          "text": "戈登·弗罗斯特自行具名申复，垫支到此为止。"
+        },
+        {
+          "day": 6,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "林得自费补抄卷目，补抄费2便士。"
+        },
+        {
+          "day": 6,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "奥珀尔得为救济桌垫面包钱，垫款3便士。"
+        },
+        {
+          "day": 6,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "阿黛尔得自己付复测的船钱，船费4便士。"
+        },
+        {
+          "day": 6,
+          "time": "18:00",
+          "kind": "resolve",
+          "text": "塞缪尔·怀特自行具名申复，垫支到此为止。"
+        },
+        {
+          "day": 7,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "林得自费补抄卷目，补抄费2便士。"
+        },
+        {
+          "day": 7,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "阿黛尔得自己付复测的船钱，船费4便士。"
+        },
+        {
+          "day": 7,
+          "time": "18:00",
+          "kind": "loss",
+          "text": "罗丝被扣了重抄的工钱，扣薪2便士。"
+        },
+        {
+          "day": 7,
+          "time": "18:00",
+          "kind": "resolve",
+          "text": "西蒙·豪自行具名申复，垫支到此为止。"
+        }
+      ],
+      "cases": [
+        {
+          "day": 1,
+          "applicant": "lin",
+          "clerk": "howe",
+          "mark": "unsigned",
+          "missed": 6,
+          "loss": 12,
+          "closed": {
+            "atMs": 583200000,
+            "reason": "witness",
+            "who": "howe"
+          }
+        },
+        {
+          "day": 2,
+          "applicant": "otto",
+          "clerk": "carter",
+          "mark": "unsigned",
+          "missed": 2,
+          "loss": 10,
+          "closed": {
+            "atMs": 324000000,
+            "reason": "witness",
+            "who": "carter"
+          }
+        },
+        {
+          "day": 3,
+          "applicant": "nora",
+          "clerk": "frost",
+          "mark": "unsigned",
+          "missed": 2,
+          "loss": 8,
+          "closed": {
+            "atMs": 410400000,
+            "reason": "witness",
+            "who": "frost"
+          }
+        },
+        {
+          "day": 4,
+          "applicant": "opal",
+          "clerk": "samuel",
+          "mark": "unsigned",
+          "missed": 2,
+          "loss": 6,
+          "closed": {
+            "atMs": 496800000,
+            "reason": "witness",
+            "who": "samuel"
+          }
+        },
+        {
+          "day": 5,
+          "applicant": "ada",
+          "clerk": "ida",
+          "mark": "unsigned",
+          "missed": 2,
+          "loss": 8,
+          "closed": null
+        },
+        {
+          "day": 6,
+          "applicant": "rose",
+          "clerk": "joel",
+          "mark": "unsigned",
+          "missed": 1,
+          "loss": 2,
+          "closed": null
+        }
+      ],
+      "accounts": [
+        {
+          "id": "samuel",
+          "name": "塞缪尔·怀特",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": -1,
+          "exposure": 1,
+          "conscience": 7
+        },
+        {
+          "id": "rose",
+          "name": "罗丝·格林",
+          "trust": 0,
+          "lostPence": 2,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "lin",
+          "name": "林·梅森",
+          "trust": 0,
+          "lostPence": 12,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "carter",
+          "name": "温妮·卡特",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": -1,
+          "exposure": 1,
+          "conscience": 5
+        },
+        {
+          "id": "frost",
+          "name": "戈登·弗罗斯特",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": -1,
+          "exposure": 1,
+          "conscience": 3
+        },
+        {
+          "id": "opal",
+          "name": "奥珀尔·德雷克",
+          "trust": 0,
+          "lostPence": 6,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "howe",
+          "name": "西蒙·豪",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": -5,
+          "exposure": 1,
+          "conscience": 5
+        },
+        {
+          "id": "ida",
+          "name": "艾达·沃尔什",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": -2,
+          "exposure": 0,
+          "conscience": 6
+        },
+        {
+          "id": "nora",
+          "name": "诺拉·格里",
+          "trust": 0,
+          "lostPence": 8,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "joel",
+          "name": "乔尔·汤普森",
+          "trust": 0,
+          "lostPence": 0,
+          "standing": -1,
+          "exposure": 0,
+          "conscience": 2
+        },
+        {
+          "id": "otto",
+          "name": "奥托·克莱",
+          "trust": 0,
+          "lostPence": 10,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        },
+        {
+          "id": "ada",
+          "name": "阿黛尔·韦斯特",
+          "trust": 0,
+          "lostPence": 8,
+          "standing": 0,
+          "exposure": 0,
+          "conscience": 0
+        }
+      ],
+      "offices": {
+        "0": {
+          "open": 1,
+          "reputation": -6,
+          "field": 7,
+          "desk": 1,
+          "reliefPence": 0
+        },
+        "1": {
+          "open": 0,
+          "reputation": -1,
+          "field": 2,
+          "desk": 1,
+          "reliefPence": 0
+        },
+        "2": {
+          "open": 0,
+          "reputation": -1,
+          "field": 2,
+          "desk": 1,
+          "reliefPence": 0
+        },
+        "3": {
+          "open": 0,
+          "reputation": -1,
+          "field": 2,
+          "desk": 1,
+          "reliefPence": 0
+        },
+        "5": {
+          "open": 1,
+          "reputation": -2,
+          "field": 2,
+          "desk": 0,
+          "reliefPence": 0
+        }
+      },
+      "stats": {
+        "minutes": 0,
+        "accepted": 0,
+        "receipts": 0,
+        "sponsors": 0,
+        "autonomous": 4,
+        "misses": 15,
+        "lostPence": 46,
+        "aid": 0,
+        "open": 2,
+        "pressure": 28
+      }
+    }
+  ]
+}

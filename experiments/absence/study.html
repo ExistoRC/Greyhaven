@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>别把我家写上去 · 灰港回程联保</title>
+<style>
+:root{--paper:#f4eddb;--ink:#262e29;--dim:#6b6454;--red:#8d3728;--line:#c6b99a;--green:#1f403a;--serif:"Songti SC","STSong","SimSun",serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at top,#355048,#152f2b 68%,#112322);min-height:100vh;font:15px/1.65 "Microsoft YaHei","PingFang SC",sans-serif}
+main{width:min(1110px,94%);margin:auto;padding:22px 0 30px}
+nav,header,.bar,.stub,.sheet,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+nav,footer{color:#d8cfb7;font-size:13px;letter-spacing:.12em}
+nav{padding:0 4px 14px}
+button,select{font:inherit;cursor:pointer;color:inherit}
+button{background:none;border:none}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ce9546;outline-offset:2px}
+nav button{display:flex;align-items:center;gap:7px;color:#f4ebcf;letter-spacing:.06em}
+article{background:linear-gradient(100deg,#f8f2e4,transparent 35%,#eae0c8),var(--paper);padding:27px 38px 23px;box-shadow:0 15px 60px #091d1999,0 4px 0 #cdbf9d}
+header{border-bottom:3px double var(--ink);padding-bottom:20px}
+h1,h2,p{margin:0}
+h1{font:700 clamp(30px,4.1vw,46px)/1.3 var(--serif);letter-spacing:.08em}
+header p{margin-top:6px;color:var(--dim);font-family:var(--serif);font-size:17px;font-weight:bold}
+.mark{display:flex;align-items:center;gap:18px;flex:none;color:var(--red);text-align:right;font-size:13px;letter-spacing:.16em}
+.mark b{font:24px/1.3 Georgia,serif;letter-spacing:.05em}
+svg{display:block}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin:22px 0}
+.clock{font:700 13px/1.5 Georgia,"Microsoft YaHei",sans-serif;color:var(--red);letter-spacing:.12em}
+h2{font:700 23px/1.5 var(--serif);margin:5px 0 7px}
+#sceneLead{font-size:14px;color:#504d43;min-height:48px}
+.actions{display:grid;gap:8px;margin-top:13px}
+.actions button{display:grid;grid-template-columns:26px 1fr 18px;align-items:center;gap:10px;background:#fffbef55;border:1px solid var(--line);padding:10px 14px;text-align:left;transition:background .14s}
+.actions i{font:italic 18px Georgia;color:var(--red)}
+.actions b{font-size:16px}.actions span{display:block;font-size:13px;color:#615e51;line-height:1.6}
+.actions button::after{content:"○";font-size:17px}
+.actions button:enabled:hover{border-color:var(--green);box-shadow:0 2px 5px #4d39201f}
+.actions button[aria-pressed="true"]{color:#fff8e6;background:var(--green);border-color:#112e28}
+.actions button[aria-pressed="true"] :is(span,i){color:#eadfbe}
+.actions button[aria-pressed="true"]::after{content:"●";color:#ddbf83}
+.actions button:disabled{opacity:.5;cursor:default}
+#aidNote{margin-top:10px;font-size:13px;color:var(--red)}
+.record{align-self:stretch;display:flex;flex-direction:column;padding:17px 24px 16px;border:1px solid var(--line);box-shadow:0 2px 4px #45341914;background:#faf5e7;position:relative}
+.record::before{content:"";position:absolute;left:4px;top:0;bottom:0;border-left:1px solid #c1a88e}
+.bar{padding-bottom:9px;border-bottom:1px solid var(--line);font-size:13px;color:var(--dim)}
+.bar b{font-size:15px;font-family:var(--serif);color:var(--ink);letter-spacing:.12em}
+#details{flex:1}
+.row{display:grid;grid-template-columns:47px 1fr;gap:9px;padding:12px 0;border-bottom:1px dotted var(--line)}
+.row:last-child{border:0}
+.row time{font:16px Georgia,serif;color:var(--red);padding-top:4px}
+.row strong{font:700 17px/1.5 var(--serif)}
+.row p{font-size:13px;color:#625e52;margin-top:2px}
+.stub{padding:10px 0 0;border-top:1px dashed var(--dim);font-size:13px;color:var(--dim)}
+.stub b{color:var(--red);font:700 17px var(--serif)}
+fieldset{min-width:0;border:none;border-top:1px solid #93866c;padding:10px 0 0;margin:0}
+legend{padding:0 13px 0 0;color:var(--green);font-size:13px;font-weight:700;letter-spacing:.09em}
+.selectors{display:grid;grid-template-columns:1fr 1.25fr 1.25fr 1fr;gap:12px}
+label{font-size:13px;color:var(--dim);min-width:0}
+select{display:block;margin-top:3px;width:100%;max-width:100%;font-size:14px;color:var(--ink);background:#fffbf18f;border:1px solid #bfb295;padding:7px 5px;border-radius:0}
+.sheet{margin-top:12px;flex-wrap:wrap;gap:6px}
+input{accent-color:var(--green);vertical-align:-2px;width:16px;height:16px;margin:0 5px 0 0}
+.sheet label{color:var(--ink)}
+.sheet p{font-size:12px;color:var(--dim)}
+footer{font-size:12px;margin:16px 3px;letter-spacing:.05em}
+@media(max-width:870px){.layout{grid-template-columns:1fr;gap:14px}.selectors{grid-template-columns:1fr 1fr}article{padding:20px}.mark span{display:none}#sceneLead{min-height:0}main{max-width:650px}.mark svg{width:64px}.record{padding:17px 18px}nav,footer{letter-spacing:0}}
+@media(max-width:520px){h1{font-size:27px}.mark{display:none}article{padding:16px}main{padding-top:12px}header p{font-size:15px}.actions button{padding:8px 9px;gap:6px;grid-template-columns:22px 1fr 14px}.selectors{grid-template-columns:1fr}footer{display:block}nav{font-size:12px;gap:0}.layout{margin:15px 0}h2{font-size:20px}}
+</style>
+<body>
+<main>
+<nav><span>灰港　/　回程联保　·　卷六之二</span><button id="reset" type="button">↺　复原本案</button></nav>
+<article>
+<header>
+<div><h1>别把我家写上去</h1><p id="quote">「我要是明天没来，你们还肯给我娘留口汤吗？」</p></div>
+<div class="mark"><span>灰港 · 冬潮<br><b>26—27</b><br>十一月　1897</span>
+<svg width="82" height="82" viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="currentColor">
+<g transform="rotate(-12 48 48)"><circle cx="48" cy="48" r="45" stroke-width="2"/><circle cx="48" cy="48" r="41"/><circle cx="48" cy="48" r="36" stroke-dasharray="1 3" stroke-width="3"/>
+<path d="M22 56 Q28 52 35 56 T48 56 T61 56 T74 56 M24 62 Q30 58 36 62 T48 62 T60 62 T72 62 M29 68 Q33 65 38 68 T48 68 T58 68 T67 68 M39 54 L44 36 H52 L57 54 M41 36 H55 M43 34 V27 H53 V34 M40 27 L48 21 L56 27 Z M48 17 V22 M47 30 H49 M47 46 V42 H49 V46" stroke-width="2"/>
+<path d="M20 26 L39 31 L20 36 M76 26 L57 31 L76 36 M26 44 L37 41 M70 44 L59 41"/></g></svg>
+</div></header>
+<div class="layout">
+<section>
+<div class="clock">第 29 日　/　18:10 — 18:30</div>
+<h2 id="question">值事散班前，只够跑一处。</h2>
+<p id="sceneLead"></p>
+<div class="actions">
+<button data-aid="escort"><i>01</i><div><b>约人陪她走</b><span>明天还票匣，去回都有人陪她绕路。</span></div></button>
+<button data-aid="paper"><i>02</i><div><b>替她保管抄件</b><span>由她决定谁能转交，明天是否须再问她。</span></div></button>
+<button data-aid="job"><i>03</i><div><b>先替她找半班工</b><span>原工若被停，明早还有地方挣半天钱。</span></div></button>
+<button data-aid="none"><i>04</i><div><b>让值事按时散班</b><span>照常提供求援和借宿，不追加这趟差事。</span></div></button>
+</div>
+<p id="aidNote"></p>
+</section>
+<section class="record" aria-live="polite" aria-atomic="true">
+<div class="bar"><b>次日交班簿</b><span>第 30 日　·　幕后对照</span></div>
+<div id="details"></div>
+<div class="stub"><span>维尔只收到车务回条</span><b id="reply"></b></div>
+</section>
+</div>
+<fieldset><legend>编剧试验　/　换一个前提再看</legend>
+<div class="selectors">
+<label>第 29 日 17:20 的差事<select id="trip"><option value="driver">找车夫撤单</option><option value="fund">去领私募凭据</option><option value="seal">先分封副联</option></select></label>
+<label>她愿意交出多少<select id="will"><option value="reserve">准代递，身故也照交</option><option value="confirm">准代递，须当面复认</option><option value="private">只肯亲交</option><option value="count">只肯匿名报数</option><option value="withdraw">16:50 撤回交件</option><option value="decline">不愿告发</option></select></label>
+<label>次日对照条件<select id="scene"><option value="before">17:15 去程有致命危险</option><option value="after">17:25 回程有致命危险</option><option value="saved">17:25 回程遇险，获救</option><option value="silent">失声，仍能书写</option><option value="dependent">永久失去自主行动能力</option><option value="missing">未到，下落不明</option><option value="quiet">一路无事</option></select></label>
+<label>借班与保管<select id="staff"><option value="ready">值事如约到岗</option><option value="blocked">前夜未借到班</option><option value="absent">封件保管人失约</option></select></label>
+</div>
+<div class="sheet"><label><input type="checkbox" id="identified" checked>另有人认出了她，工头和涉事者已得知</label><p>遇险条件用于比较同一案的先后次序。她说不，仍可获得保护。</p></div>
+</fieldset>
+</article>
+<footer><span>灰港纪事　·　独立离线推演</span><span>此处并列展示幕后事实，游戏中只看送到手里的消息。</span></footer>
+</main>
+<script>
+/*RULES*/
+const el=id=>document.getElementById(id)
+const buttons=[...document.querySelectorAll('[data-aid]')]
+let aid='escort'
+function draw(){
+ const staff=el('staff').value
+ const args={trip:el('trip').value,scene:el('scene').value,will:el('will').value,
+  aid,ready:staff!=='blocked',custodian:staff!=='absent',identified:el('identified').checked}
+ const r=hearing(book,args)
+ for(const b of buttons){
+  b.disabled=!r.incident
+  b.setAttribute('aria-pressed',String(r.incident&&b.dataset.aid===aid))
+ }
+ for(const id of ['scene','will','staff','identified'])el(id).disabled=!r.incident
+ const rows=[]
+ function row(t,title,body){
+  rows.push(`<div class="row"><time>${t}</time><div><strong>${title}</strong><p>${body}</p></div></div>`)
+ }
+ el('reply').textContent=r.reply
+ el('quote').textContent=r.incident?'「我要是明天没来，你们还肯给我娘留口汤吗？」':'「两张纸分开放。对账的，拿上头那张。」'
+ el('question').textContent=r.incident?'值事散班前，只够跑一处。':'这一次，没人来借那二十分钟。'
+ if(!r.incident){
+  el('sceneLead').textContent='副联在 17:21:32 分封。抄手没有拿到换手点，这宗越权告发也没有发生。'
+  el('aidNote').textContent='改选「找车夫撤单」或「去领私募凭据」，再看她来借班。'
+  row('07:00','没有这宗停工','不能把另一条路上的报复算到她身上。')
+  row('17:20','蒂莉接下当日的委托','昨日的车照常去接人。保住换手点，没能同时撤单。')
+  row('17:21','北岸商会垫付押金','委托人允许另签这趟车的次序。')
+  row('17:35','北岸商会先接工人','附款只约束这一车。')
+ }else{
+  const prefix=args.trip==='driver'?'车已撤单。':'私募凭据到手。'
+  el('sceneLead').textContent=prefix+'点票女工看见抄手把换手点递了出去。有人问了两次，明天谁来还票匣。'
+  el('aidNote').textContent=!args.ready&&aid!=='none'?'没借到这班人，申请没能办成。':
+   r.covered?'有人陪到次日 17:35。工头仍能动她的工牌。':
+   r.underSeal?(r.revoked?'她在次日 16:50 撤回了许可，封件不能递出。':'抄件已封。保管人不能替她回答新的问题。'):
+   aid==='paper'?'她没同意把纸交给别人保管。':
+   aid==='job'?'替工只留到明早。她还得自己去还票匣。':'她自己决定交不交。救助照常受理。'
+  row('07:00',!r.lostShift?'原班仍在':r.paid?'失了原班，补了半天工':'工头划掉了她的名字',
+    !r.lostShift?'工头没认出她，工牌还挂在老地方。':r.paid?'她在别处做到正午，领到半班钱。':'原班没有收入。今晚仍可另问饭和床位。')
+  const incident=r.danger&&args.scene==='before'?'她没能活着到达':r.end==='dead'?'她在回程遇害':r.end==='recovering'?'她在回程获救':r.end==='writing'?'她拿起了铅笔':r.end==='unable'?'她还活着，无法自主行动':r.end==='unknown'?'她没有赴约':r.covered?'有人陪她回来了':'她平安回来了'
+  const detail=({dead:'救援没有赶上。她再也不能补充证言。',recovering:'救援及时，先照护，暂缓复问。',writing:'失去声音，她仍能自己写下决定。',unable:'安排后续照护。家属没有替她作答的权力。',unknown:'先按约定寻人，不能据此宣布死亡。'})[r.end]||
+   (r.covered?'两程都绕了路，陪行到 17:35。':!args.identified?'对方没有认出她，未发生针对她的接触。':'还匣路上没有出事。')
+  const first=!['fit','recovering'].includes(r.atDesk)
+  if(first)row('17:15',incident,detail)
+  const received=({note:'她写明来意，亲手交件',inPerson:'她亲手交给了蒂莉',custodian:'保管人交到了蒂莉手上',none:'蒂莉没有收到实物'})[r.delivery]
+  const reason=r.proof?'只核这一趟，凭这张纸不能定罪或公开家属信息。':r.revoked?'撤回已送到。不得照旧转交。':
+   r.count?'只收到匿名数，可另查账。':args.will==='decline'?'她拒绝告发。救助不因此撤销。':
+   r.held?(!args.custodian?'保管人没有到。抄件仍在原保管处。':'她要求当面复认，不能代她同意。'):'没有办妥代递，纸不能自己走到桌前。'
+  row('17:20',received,reason)
+  if(!first)row('17:25',incident,detail)
+  row('17:35',r.proof?'蒂莉决定暂缓接班':r.next.control+'排这趟车的次序',
+    r.proof?'押金已经到了，没有人签收。本单无人取得排次序权。':args.trip==='fund'?'使用居民私募的押金，沿用联保的次序。':'商会垫款，她获准签下这一车先接工人。')
+ }
+ el('details').innerHTML=rows.join('')
+}
+for(const b of buttons)b.addEventListener('click',()=>{aid=b.dataset.aid;draw()})
+for(const field of document.querySelectorAll('select,input'))field.addEventListener('change',draw)
+el('reset').addEventListener('click',()=>{
+ for(const select of document.querySelectorAll('select'))select.selectedIndex=0
+ el('identified').checked=true
+ aid='escort'
+ draw()
+})
+draw()
+</script>
+</body>
+</html>
+

@@ -1,0 +1,212 @@
+{
+  "zh-Hans": {
+    "c_help": "先生，找人顶班可就得开口去问街坊了，这事您真拿准主意了？",
+    "c_quiet": "您的意思是，谁也不惊动，悄悄往门缝里留张便条就好——没听岔吧，先生？",
+    "c_promise": "话先说在前头：您只管去查那笔公账，绝不把我的名字捅出去——您敢当面答应吗？",
+    "c_repair": "那封信我压根没收。这桩惹人嚼舌根的事，您真肯守住口风、不往官署卷宗里记？",
+    "c_pending": "还没定下来",
+    "c_confirm": "确认这么说",
+    "c_cancel": "先只聊聊",
+    "c_tip": "点选现成话头会立刻出口；自己打字托付要事，还需再点一次确认。"
+  },
+  "zh-Hant": {
+    "c_help": "找人代班就得開口問人。您拿準了？",
+    "c_quiet": "不驚動街坊，只留張條。您是這個意思？",
+    "c_promise": "只查帳，不記我姓名。您能答應嗎？",
+    "c_repair": "信我沒收。我的事，您肯不往卷裡寫嗎？",
+    "c_pending": "還沒定下來",
+    "c_confirm": "確認說出這句話",
+    "c_cancel": "只聊聊",
+    "c_tip": "點選臺詞會直接說出。手輸委託還需確認。"
+  },
+  "en": {
+    "c_help": "I'd have to ask around to find someone. Are you sure?",
+    "c_quiet": "Just a note, without telling the neighbours. Is that right?",
+    "c_promise": "Just the accounts, without my name. Can you promise me that?",
+    "c_repair": "I refused the letter. Will you keep my affairs out of the file?",
+    "c_pending": "Nothing agreed yet",
+    "c_confirm": "Confirm these words",
+    "c_cancel": "Just talk",
+    "c_tip": "A chosen line is spoken at once. Typed requests need confirmation."
+  },
+  "de": {
+    "c_help": "Für eine Vertretung müsste ich mich umhören. Sind Sie sicher?",
+    "c_quiet": "Nur einen Zettel, ohne ein Wort zu den Nachbarn. Stimmt das?",
+    "c_promise": "Nur die Bücher, ohne meinen Namen. Versprechen Sie das?",
+    "c_repair": "Den Brief habe ich abgelehnt. Lassen Sie meine Sache aus den Akten?",
+    "c_pending": "Noch nichts vereinbart",
+    "c_confirm": "So sagen",
+    "c_cancel": "Nur reden",
+    "c_tip": "Gewählte Sätze gelten sofort. Getippte Aufträge brauchen Ihre Bestätigung."
+  },
+  "es": {
+    "c_help": "Tendría que preguntar por ahí para buscar un relevo. ¿Lo tiene claro?",
+    "c_quiet": "Solo un aviso, sin decir nada a los vecinos. ¿Es eso?",
+    "c_promise": "Solo las cuentas, sin mi nombre. ¿Me lo promete?",
+    "c_repair": "Rechacé la carta. ¿Dejará mis asuntos fuera del expediente?",
+    "c_pending": "Aún no hay acuerdo",
+    "c_confirm": "Confirmar estas palabras",
+    "c_cancel": "Solo hablar",
+    "c_tip": "La frase elegida se dice al instante. Los encargos escritos requieren confirmación."
+  },
+  "fr": {
+    "c_help": "Pour trouver une remplaçante, il faudra poser des questions. Vous y tenez ?",
+    "c_quiet": "Un mot, sans rien dire aux voisins. C’est bien ça ?",
+    "c_promise": "Les comptes, sans mon nom. Vous me le promettez ?",
+    "c_repair": "J’ai refusé la lettre. Vous laisserez mes affaires hors du dossier ?",
+    "c_pending": "Rien de convenu",
+    "c_confirm": "Confirmer ces paroles",
+    "c_cancel": "Parler seulement",
+    "c_tip": "Une réplique choisie est dite aussitôt. Confirmez les demandes saisies au clavier."
+  },
+  "it": {
+    "c_help": "Per trovare una sostituta dovrei chiedere in giro. Ne è certo?",
+    "c_quiet": "Solo un avviso, senza dir nulla ai vicini. Ho capito bene?",
+    "c_promise": "Solo i conti, senza il mio nome. Me lo promette?",
+    "c_repair": "Ho rifiutato la lettera. Terrà le mie faccende fuori dagli atti?",
+    "c_pending": "Nulla di deciso",
+    "c_confirm": "Conferma queste parole",
+    "c_cancel": "Solo parlare",
+    "c_tip": "Una battuta scelta viene pronunciata subito. Le richieste digitate vanno confermate."
+  },
+  "pt": {
+    "c_help": "Para arranjar uma substituta, teria que perguntar por aí. Tem certeza?",
+    "c_quiet": "Só um aviso, sem contar aos vizinhos. É isso?",
+    "c_promise": "Só as contas, sem o meu nome. Pode me prometer isso?",
+    "c_repair": "Recusei a carta. Vai deixar os meus assuntos fora dos autos?",
+    "c_pending": "Nada combinado",
+    "c_confirm": "Confirmar estas palavras",
+    "c_cancel": "Apenas conversar",
+    "c_tip": "A fala escolhida é dita na hora. Pedidos digitados precisam de confirmação."
+  },
+  "ru": {
+    "c_help": "Чтобы найти подмену, придётся поспрашивать людей. Вы уверены?",
+    "c_quiet": "Только записка, ни слова соседям. Верно?",
+    "c_promise": "Только счета, без моего имени. Обещаете?",
+    "c_repair": "Я отказалась от письма. Вы не станете заносить мои дела в досье?",
+    "c_pending": "Ещё ничего не решено",
+    "c_confirm": "Подтвердить эти слова",
+    "c_cancel": "Просто поговорить",
+    "c_tip": "Выбранная реплика звучит сразу. Поручение, введённое вручную, нужно подтвердить."
+  },
+  "ja": {
+    "c_help": "代わりを探すなら、人に聞いて回ることになりますよ。いいんですか？",
+    "c_quiet": "ご近所には黙って、書き置きだけ。そういうことですね？",
+    "c_promise": "帳簿だけで、私の名前は書かない。そう約束できますか？",
+    "c_repair": "手紙は受け取りませんでした。私のことは記録せずにいてくれますか？",
+    "c_pending": "まだ約束していません",
+    "c_confirm": "この言葉を伝える",
+    "c_cancel": "話すだけにする",
+    "c_tip": "選んだ台詞はすぐに伝わります。自分で入力した依頼には確認が必要です。"
+  },
+  "ko": {
+    "c_help": "대타를 구하려면 여기저기 물어봐야 해요. 그래도 될까요?",
+    "c_quiet": "이웃 모르게 쪽지만 남기라는 말씀이죠?",
+    "c_promise": "장부만 보고 제 이름은 안 적겠다고 약속하실 수 있나요?",
+    "c_repair": "편지는 돌려보냈어요. 제 사정은 기록에 남기지 않으실 거죠?",
+    "c_pending": "아직 정해진 일은 없습니다",
+    "c_confirm": "이대로 말하기",
+    "c_cancel": "대화만 하기",
+    "c_tip": "고른 대사는 바로 전달됩니다. 직접 입력한 부탁은 확인이 필요합니다."
+  },
+  "ar": {
+    "c_help": "لأجد بديلة سأضطر إلى سؤال الناس. أأنت متأكد؟",
+    "c_quiet": "ورقة فقط، من دون إخبار الجيران. أهذا قصدك؟",
+    "c_promise": "الحسابات فقط، من دون اسمي. أتعدني بذلك؟",
+    "c_repair": "رفضت الرسالة. هل ستُبقي شؤوني خارج الملف؟",
+    "c_pending": "لم نتفق بعد",
+    "c_confirm": "تأكيد هذه الكلمات",
+    "c_cancel": "مجرد حديث",
+    "c_tip": "تُقال العبارة المختارة فورًا. الطلبات المكتوبة تحتاج إلى تأكيد."
+  },
+  "vi": {
+    "c_help": "Muốn tìm người thay ca thì phải đi hỏi quanh. Ông chắc chứ?",
+    "c_quiet": "Chỉ để lại lời nhắn, không kể với hàng xóm. Đúng không ạ?",
+    "c_promise": "Chỉ xem sổ, không ghi tên tôi. Ông hứa chứ?",
+    "c_repair": "Tôi đã từ chối nhận thư. Ông có thể không ghi chuyện của tôi vào hồ sơ không?",
+    "c_pending": "Chưa thỏa thuận gì",
+    "c_confirm": "Xác nhận lời này",
+    "c_cancel": "Chỉ trò chuyện",
+    "c_tip": "Câu đã chọn sẽ được nói ngay. Lời nhờ tự gõ cần được xác nhận."
+  },
+  "th": {
+    "c_help": "ถ้าจะหาคนเปลี่ยนกะก็ต้องเที่ยวถามคนอื่น แน่ใจหรือครับ",
+    "c_quiet": "แค่ทิ้งข้อความไว้ ไม่บอกเพื่อนบ้าน ใช่ไหมครับ",
+    "c_promise": "ดูแค่บัญชี ไม่จดชื่อฉัน สัญญาได้ไหมคะ",
+    "c_repair": "ฉันปฏิเสธจดหมายไปแล้ว คุณจะไม่บันทึกเรื่องของฉันลงแฟ้มได้ไหมคะ",
+    "c_pending": "ยังไม่ได้ตกลงกัน",
+    "c_confirm": "ยืนยันคำพูดนี้",
+    "c_cancel": "แค่คุยกัน",
+    "c_tip": "ประโยคที่เลือกจะพูดทันที คำขอที่พิมพ์เองต้องยืนยันก่อน"
+  },
+  "id": {
+    "c_help": "Untuk mencari pengganti, saya harus bertanya ke sana kemari. Anda yakin?",
+    "c_quiet": "Cukup tinggalkan pesan, tanpa memberi tahu tetangga. Begitu?",
+    "c_promise": "Hanya pembukuan, tanpa nama saya. Anda bisa berjanji?",
+    "c_repair": "Surat itu saya tolak. Bisakah urusan saya tidak dicatat di berkas?",
+    "c_pending": "Belum ada kesepakatan",
+    "c_confirm": "Ucapkan kalimat ini",
+    "c_cancel": "Hanya mengobrol",
+    "c_tip": "Kalimat pilihan langsung diucapkan. Permintaan yang diketik perlu dikonfirmasi."
+  },
+  "uk": {
+    "c_help": "Щоб знайти підміну, доведеться розпитати людей. Ви певні?",
+    "c_quiet": "Тільки записка, сусідам ні слова. Правильно?",
+    "c_promise": "Тільки рахунки, без мого імені. Обіцяєте?",
+    "c_repair": "Я відмовилася від листа. Ви не вписуватимете мої справи до досьє?",
+    "c_pending": "Ще нічого не вирішено",
+    "c_confirm": "Підтвердити ці слова",
+    "c_cancel": "Просто поговорити",
+    "c_tip": "Вибрана репліка звучить одразу. Введене вручну доручення слід підтвердити."
+  },
+  "pl": {
+    "c_help": "Żeby znaleźć zastępstwo, muszę popytać ludzi. Na pewno?",
+    "c_quiet": "Tylko kartka i ani słowa sąsiadom. Zgadza się?",
+    "c_promise": "Tylko rachunki, bez mojego nazwiska. Może mi to pan obiecać?",
+    "c_repair": "Odmówiłam przyjęcia listu. Nie wpisze pan moich spraw do akt?",
+    "c_pending": "Jeszcze nic nie ustalono",
+    "c_confirm": "Potwierdź te słowa",
+    "c_cancel": "Tylko rozmowa",
+    "c_tip": "Wybrana kwestia pada od razu. Wpisaną prośbę trzeba potwierdzić."
+  },
+  "cs": {
+    "c_help": "Abych sehnal záskok, musím se poptat lidí. Opravdu to chcete?",
+    "c_quiet": "Jen vzkaz a sousedům ani slovo. Je to tak?",
+    "c_promise": "Jen účty, bez mého jména. Slíbíte mi to?",
+    "c_repair": "Dopis jsem odmítla. Necháte mé záležitosti mimo spis?",
+    "c_pending": "Zatím bez dohody",
+    "c_confirm": "Potvrdit tato slova",
+    "c_cancel": "Jen si promluvit",
+    "c_tip": "Zvolená věta zazní hned. Napsanou žádost je třeba potvrdit."
+  },
+  "nl": {
+    "c_help": "Om een invaller te vinden moet ik rondvragen. Weet u het zeker?",
+    "c_quiet": "Alleen een briefje, zonder de buren in te lichten. Klopt dat?",
+    "c_promise": "Alleen de boeken, zonder mijn naam. Belooft u dat?",
+    "c_repair": "Ik heb de brief geweigerd. Houdt u mijn zaken buiten het dossier?",
+    "c_pending": "Nog niets afgesproken",
+    "c_confirm": "Deze woorden bevestigen",
+    "c_cancel": "Alleen praten",
+    "c_tip": "Een gekozen zin klinkt meteen. Een getypt verzoek moet je eerst bevestigen."
+  },
+  "sv": {
+    "c_help": "För att hitta en ersättare måste jag fråga runt. Är ni säker?",
+    "c_quiet": "Bara en lapp, utan att säga något till grannarna. Är det så ni menar?",
+    "c_promise": "Bara räkenskaperna, utan mitt namn. Kan ni lova det?",
+    "c_repair": "Jag vägrade ta emot brevet. Kan ni låta bli att skriva om mig i akten?",
+    "c_pending": "Inget är bestämt",
+    "c_confirm": "Bekräfta orden",
+    "c_cancel": "Bara prata",
+    "c_tip": "Valda repliker sägs direkt. Skrivna uppdrag behöver bekräftas."
+  },
+  "tr": {
+    "c_help": "Yerine birini bulmak için etrafa sormam gerekir. Emin misiniz?",
+    "c_quiet": "Komşulara söylemeden sadece bir not. Doğru mu anladım?",
+    "c_promise": "Sadece hesaplar, adım yazılmayacak. Söz verir misiniz?",
+    "c_repair": "Mektubu geri çevirdim. Özel işlerimi dosyaya yazmasanız olur mu?",
+    "c_pending": "Henüz karar verilmedi",
+    "c_confirm": "Bu sözleri onayla",
+    "c_cancel": "Sadece konuş",
+    "c_tip": "Seçilen söz hemen söylenir. Yazdığınız istekleri onaylamanız gerekir."
+  }
+}

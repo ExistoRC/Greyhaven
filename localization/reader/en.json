@@ -1,0 +1,43 @@
+{
+  "town": "Thirteen years ago, the sea flooded the mine. The town raised a stone for twelve people.",
+  "areas": {
+    "desk": "The old ledgers are kept here. The bell-keeper often consults the rolls.",
+    "post": "The postman sets out from the gas lamp. Reporters pick up news at the pear stall.",
+    "east": "The factory wagon stops by the Reeds’ house just once a day, at eleven in the morning.",
+    "pier": "Ask the engineer about the plans. The tavern keeper remembers what the miners ate."
+  },
+  "cast": {
+    "noah": "Everyone on this street knows each other—who'd ever mean her harm?",
+    "martha": "I can add grocery pence in my sleep—it's those clerkly abbreviations I can't read.",
+    "elaine": "Two proofs for anyone else—for my father, I'd demand a third.",
+    "austin": "Whose seal sits at the bottom matters far more than whose hand wrote the line.",
+    "lucia": "A patient's fevered murmur has no place in newsprint.",
+    "edward": "Wait for ebb tide. Once the water drops, the road shows itself.",
+    "hermann": "When the bell tolls, someone must still answer to the name.",
+    "agnes": "I know that brass knocker by heart… yet when could I ever have walked down that street?",
+    "samuel": "Some names may only be spoken inside an empty church.",
+    "arthur": "Before filing a report, separate what you saw from what you heard.",
+    "finch": "Under my roof, thirty seconds late counts as absent.",
+    "nelly": "Keep this strictly to yourself—I've only told my sister.",
+    "grace": "Twelve bowls of stew, one of soup. I weighed every plate in my own hands.",
+    "rose": "The whole town's whispers squeeze through these two copper wires.",
+    "lin": "Careful—don't brush your thumb over those stitch holes!",
+    "carter": "Bring me a stamped slip, and I'll honour every penny.",
+    "frost": "What's justice worth if it doesn't sell papers?",
+    "stan": "A whole basket of pit tallies—everyone left, yet one tag stayed at the bottom.",
+    "opal": "Names live on paper, yet life is borne in the flesh.",
+    "wren": "I count lamps, not people.",
+    "howe": "One missing counter-stamp and the sheet is void.",
+    "dale": "Strangers stay three nights, yet their words cling to the walls for ten years.",
+    "ida": "By this chart, the tide climbs faster than any man can run.",
+    "iris": "Always flip a penalty slip over and read the back.",
+    "miles": "No steam whistle loud enough to drown what comes from beneath the bay.",
+    "nora": "Even after the type is pulled, the paper's back remembers the bite.",
+    "joel": "This time I counted every word in the wire three times over.",
+    "otto": "Foreman says a quiet boiler means smooth sailing. I say silence is worse.",
+    "ruth": "They let me log only one wedding ring. Where did the other go?",
+    "june": "Which winters brought the high floods, I remember clearer than anyone.",
+    "percy": "Tomorrow's news fetches twice the price today.",
+    "ada": "That night's tide gauge sat a full foot off the official log."
+  }
+}

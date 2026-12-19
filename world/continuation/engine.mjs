@@ -1,0 +1,161 @@
+import {calendar, endings, opening} from './calendar.mjs'
+import {post, arrivals, guests} from './mail.mjs'
+import {business} from './business.mjs'
+import {rounds, round, morning, tasks} from './rounds.mjs'
+
+const dawn = '07:20'
+const date = day => '11月'+(day-3)+'日'
+const note = (s, text, time=s.time) => s.journal.unshift(date(s.day)+' '+time+'　'+text)
+const source = (s, copy) => copy.opening?.[s.seed.route] || opening[s.seed.route]
+const status = {
+  public:'公开应到，契约已解', private:'闭门应到，契约已解', echo:'应答未成，余响未止'
+}
+const delivery = {
+  accepted:'信已签收，收条只管那一封信。', refused:'信被拒收，不能拿去认作家属的答复。',
+  absent:'投递时无人应门。', unknown:'投递簿没有留下可靠的结果。'
+}
+function disruption(s) {
+  if (s.ward) return ''
+  if (s.salt === 1) return '字迹被替换'
+  if (s.salt > 1 || (s.seed.route === 'echo' && s.day % 3 === 0)) return '水声遮蔽'
+  return ''
+}
+const warning = '再循水声追下去，维尔会死。可以去教区求援，也可以停手。'
+const timeCost = a => (a.until ? '至'+a.until : a.early ? '午前出发 · 占一日' : '至晚间') +
+  (a.ticket?' · 1饭票':'') + (a.ink?' · 1墨':'')
+const action = a => ({id:a.id,label:a.label,hint:a.hint,cost:a.cost || timeCost(a)})
+
+function morningMail(s) {
+  const receive = text => note(s,text)
+  arrivals(s,receive)
+  morning(s,receive)
+}
+
+export function start(seed, copy={}) {
+  if (!Object.hasOwn(status,seed?.route) || !Number.isInteger(seed.ink) || seed.ink<0 || seed.ink>3)
+    throw Error('请先核对第三日的点名和余墨。')
+  const s = {seed:structuredClone(seed),day:4,time:dawn,ending:'',history:[],journal:[],
+    ink:seed.ink,salt:0,tickets:1,help:0,checks:0,seen:0,ward:false,
+    papers:{},post:{},arrivals:[],done:{},accepted:false,examined:false,meeting:false,site:false,saved:false}
+  const lost = Object.entries({lin:'林',nora:'诺拉',otto:'奥托'}).filter(([id])=>seed.lost?.[id]>0)
+  if (lost.length) note(s,'旧账未销。'+lost.map(([id,name])=>name+'少了'+seed.lost[id]+'便士').join('，')+'。')
+  note(s,(delivery[seed.delivery] || delivery.unknown)+(seed.secret?'维尔知道那个旧名，也答应过保密。':'旧名一栏空着。')+
+    (seed.aid?'教区认得上一笔接济单，可按原约安排陪护。':'教区可以安排陪护，先得备一顿饭。'))
+  morningMail(s)
+  note(s,source(s,copy))
+  return s
+}
+
+function menu(s) {
+  const options = business(s)
+  const last = s.day === 30
+  const add = (id,label,hint,props={})=> options.push({id,label,hint,...props})
+  if (s.time === dawn) {
+    add('observe','贴近纸背，辨认压痕',disruption(s)?disruption(s)+'。只能试读，不宜当作证据。':'只得线索，不能拿去当证物。还赶得上正午封袋。',{until:'10:20'})
+    if (!last) {
+      add('serve','去救济桌做半天工','得一张饭票，错过午前一切约见和邮袋。',{until:'13:20',gain:1})
+      if (s.ink && s.salt < 2)
+        add('ink','落笔，把救济车提早一班',s.salt?'会招来第二道呼吸。'+(s.ward?'护工可以拉住你。':'继续追听可致死。')+'维尔将拒绝再写。得一张饭票。':'会惊动纸下的东西，干扰下次观测。赶在正午前领一张饭票。',{until:'10:20',ink:true,gain:1})
+    }
+  }
+  if (!last && !s.ward) {
+    const pay = !(s.seed.aid || s.help || s.done.bench)
+    if (!pay || s.tickets) add('shelter','送求助条，等教区派陪护','明早收到答复才有人保护。耽误今天的差事。',{ticket:pay,result:'求助条已经送到教区。奥珀尔还要亲自找到愿意来的人。'})
+  }
+  if (s.salt >= 2) {
+    if (s.ward && !last) add('drain','让陪护扶住肩，退离水声','平安脱身，陪护回教区。已经花去的墨不会回来。',{result:'护工等维尔点头才把他拉回来。盐壳落了一地，护工告辞回去换班。'})
+    if (!s.ward) add('death','独自循水声潜下去','维尔会死，此卷立刻终止。可以停手或去教区。',{cost:'不可挽回'})
+  }
+  if (s.salt >= 2 || last) add('burn','由维尔把书送进炉膛','维尔拒绝再做媒介，此卷立刻终止。',{cost:'焚书 · 终卷'})
+  add('wait',last?'照常办完交接':'照常值班，等下一封信',calendar[s.day].lapse,{result:calendar[s.day].lapse})
+  return options
+}
+
+function adjudicate(s) {
+  if (!s.site) return 'cult'
+  if (s.meeting) return 'morrow'
+  if (s.done.muster) return 'official'
+  if (s.done.witness) return 'society'
+  return 'ordinary'
+}
+
+function seal(s) {
+  post(s, text=>note(s,text,'12:00'))
+}
+function shortShift(s, a) {
+  if (a.until > '12:00') seal(s)
+  s.time = a.until
+  if (a.id === 'observe') {
+    if (disruption(s) === '水声遮蔽') {
+      note(s,'水声盖住了笔尖。维尔把灯挪近，整页纸白得刺眼，什么也读不出来。')
+    } else if (disruption(s)) {
+      const echo = s.seed.marks?.includes('number')?'「退件四一三」反复挤进每一个空格。':'每行字都换成了自己的名字。'
+      note(s,'纸背沾盐。'+echo+'维尔把这次看到的全划掉了。')
+    } else {
+      s.seen = s.day
+      note(s,'纸背所见，尚待实查。'+calendar[s.day].trace)
+    }
+  } else if (a.ink) {
+    s.ink--
+    s.salt++
+    note(s,'救济车提前到了，维尔搬完米袋领了一张饭票。'+(s.salt===2?'纸下的呼吸贴住了耳朵。维尔扣住笔。「不能再写。」'+(s.ward?'等陪护扶住肩再退开。':warning):'书口生出一层盐。有人在底下模仿他翻页。'))
+  } else note(s,'干完半天活，领到一张饭票。午邮已经走了。')
+}
+
+export function step(state,actionId,copy={}) {
+  if (state.ending) throw Error('这一卷已经合上了。')
+  const a = [...menu(state), ...tasks(state)].find(x=>x.id === actionId)
+  if (!a) throw Error('这件事眼下办不到，请重新看看时刻和来信。')
+  const s = structuredClone(state)
+  s.history.push({day:s.day,time:s.time,id:a.id,label:a.label})
+  s.done[a.id] = s.day
+  s.tickets += (a.gain || 0) - Number(!!a.ticket)
+  s.help += a.help || 0
+  s.checks += a.check || 0
+  if (a.until) {
+    shortShift(s,a)
+    return s
+  }
+  if (a.id === 'death' || a.id === 'burn') {
+    s.ending = a.id === 'death' ? 'death' : 'refusal'
+    return s
+  }
+  if (a.id === 'drain') {
+    s.ward = false
+    s.salt = 0
+  }
+  for (const paper of a.papers || []) s.papers[paper] ??= s.day
+  if (a.early) note(s,a.result,'11:50')
+  if (s.time < '12:00') seal(s)
+  s.time = '18:40'
+  if (!a.early) note(s,a.result)
+  if (s.day === 30) {
+    s.ending = adjudicate(s)
+  } else {
+    s.day++
+    s.time = dawn
+    morningMail(s)
+  }
+  return s
+}
+
+export function present(s,copy={}) {
+  const {day, time, ending} = s
+  const base = calendar[day]
+  const page = copy.days?.[day] || base
+  const [title, story] = endings[ending] || []
+  const risk = s.salt === 2 ? (s.ward?'陪护在场，请停笔。':'维尔已经扣住笔。'+warning) : ''
+  const scene = ending ? (copy.endings?.[ending] || story) :
+    [day===4 && time===dawn && source(s,copy),page.scene || base.scene,risk].filter(Boolean).join('\n')
+  const stats = [
+    {label:'轮值',value:(round(s)+1)+'/9 · '+rounds[round(s)][0]},
+    {label:'点名',value:status[s.seed.route]},
+    {label:'余墨',value:s.ink+'滴'},
+    {label:'饭票',value:s.tickets+'张'},
+    {label:'纸背',value:s.ward?'陪护在场':disruption(s)||'可辨'},
+    {label:'已抵港',value:s.arrivals.map(id=>guests[id][0]).join('、') || '尚无人抵港'}
+  ]
+  return {day,date:date(day),time,title:title || page.title || base.title,scene,question:ending?'':page.question || base.question,
+    actions:ending?[]:menu(s).map(action),stats,journal:[...s.journal],ending,route:s.seed.route,
+    offers:ending?[]:tasks(s).map(a=>({id:a.id,title:a.title,text:a.text,action:action(a)}))}
+}

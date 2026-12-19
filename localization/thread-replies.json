@@ -1,0 +1,149 @@
+{
+  "zh-Hans": {
+    "opinion": "这事我也不过在码头边听过几句闲话，哪儿说得准？您要是真想弄清那截红线拴着什么，还是去问问守钟人吧。",
+    "use": "外头都传，那帮人拿红线拴着名字，专哄不明就里的人在点名时替旁人应一声“到”——可这话我也只是听来的，压根没亲眼撞见过。",
+    "lin": "先生，您把那张纸签翻到背面来瞧！咱们档案馆正经装订过的线，纸背上准会留一排细针眼；要是谁后来临时拴上去的，纸面可光溜着呢，半个针眼也不会有！",
+    "hermann": "今儿一掀开祭台上那口倒扣的小铜钟，就瞧见底下压着一截红线，吓得我这老心口直突突。可要问是谁偷偷塞进去的？我没瞧见那双手，真说不上来。",
+    "keeper_use": "街面上都嚼舌根，说他们拿红线拴住名字，好叫旁人替着应一声“到”。我一个守钟的老头子，哪懂那些邪门规矩——我就亲眼见过钟底下压着的那一截线，别的半点没瞧见。"
+  },
+  "zh-Hant": {
+    "opinion": "我只聽過碼頭的閒話。要問那條線繫著什麼，您去問問守鐘人。",
+    "use": "聽說他們把名字繫在紅線上，哄人點名時替旁人答「到」。我沒親眼見過。",
+    "lin": "把紙籤翻過來。裝訂過的線會留下針眼，臨時繫上去的卻不會。",
+    "hermann": "那口小鐘倒扣在祭臺上，底下壓著根紅線。誰放的，我沒看見。",
+    "keeper_use": "傳言他們用線拴住名字，讓旁人替他答到。我只見過鐘底的線。"
+  },
+  "en": {
+    "opinion": "All I know is dockside gossip. Ask the bell-keeper what’s tied to that thread.",
+    "use": "They say they tie names to red thread and trick folk into calling “Here!” for someone else at roll call. I’ve never seen it myself.",
+    "lin": "Turn the tag over. A binder’s needle leaves holes. A bit of thread tied on in haste won’t.",
+    "hermann": "That little bell sits upside down on the altar, a red thread underneath. I never saw who put it there.",
+    "keeper_use": "Word is they tie a name to a thread and get someone else to answer for it. All I saw was the thread under the bell."
+  },
+  "ja": {
+    "opinion": "波止場の噂しか知りませんよ。あの糸に何が結んであるかは、鐘守に聞いてみてください。",
+    "use": "赤い糸に名前を結びつけて、点呼のときに人をだまして代わりに「はい」と答えさせるとか。実際に見たことはありません。",
+    "lin": "紙札を裏返してみてください。綴じ糸なら針穴が残ります。後から結んだだけなら残りません。",
+    "hermann": "祭壇にあの小さな鐘が伏せてあってな、下に赤い糸が挟まっておる。誰が置いたかは見ておらん。",
+    "keeper_use": "糸に名を結んで、別の者に返事をさせるという噂じゃ。わしが見たのは鐘の下の糸だけだ。"
+  },
+  "ko": {
+    "opinion": "부두에서 들은 소문뿐이에요. 그 실에 뭐가 묶였는지는 종지기에게 물어보세요.",
+    "use": "붉은 실에 이름을 묶고 사람을 꾀어 호명할 때 남 대신 “예!” 하고 대답하게 한대요. 직접 본 적은 없어요.",
+    "lin": "종이표를 뒤집어 보세요. 꿰맨 실이라면 바늘구멍이 남아요. 나중에 묶기만 했다면 안 남죠.",
+    "hermann": "그 작은 종은 제단 위에 엎어져 있고 밑에 붉은 실이 깔려 있소. 누가 놓았는지는 못 봤소.",
+    "keeper_use": "이름을 실에 묶어 다른 사람이 대신 대답하게 한다더군. 내가 본 건 종 밑의 실뿐이오."
+  },
+  "fr": {
+    "opinion": "Je ne connais que les ragots du quai. Demandez au sonneur ce qui est noué à ce fil.",
+    "use": "On dit qu’ils nouent des noms à un fil rouge et font dire « Présent ! » aux gens pour un autre à l’appel. Je ne l’ai jamais vu de mes yeux.",
+    "lin": "Retournez l’étiquette. Une couture de reliure laisse des trous d’aiguille. Un fil noué à la hâte, non.",
+    "hermann": "La clochette est renversée sur l’autel, un fil rouge dessous. Je n’ai pas vu qui l’a posée là.",
+    "keeper_use": "On dit qu’ils attachent un nom au fil pour qu’un autre réponde à sa place. Moi, je n’ai vu que le fil sous la cloche."
+  },
+  "es": {
+    "opinion": "Solo sé lo que se rumorea en el muelle. Pregúntele al campanero qué lleva atado ese hilo.",
+    "use": "Dicen que atan nombres a un hilo rojo y engañan a la gente para que diga «¡Presente!» por otro al pasar lista. Yo nunca lo he visto.",
+    "lin": "Dé la vuelta a la etiqueta. El cosido de un libro deja agujeritos. Un hilo atado a toda prisa no.",
+    "hermann": "La campanita está boca abajo en el altar, con un hilo rojo debajo. No vi quién la puso allí.",
+    "keeper_use": "Dicen que atan un nombre al hilo para que otro responda en su lugar. Yo solo vi el hilo bajo la campana."
+  },
+  "pt": {
+    "opinion": "Só ouvi os boatos do cais. Pergunte ao sineiro o que está amarrado naquele fio.",
+    "use": "Dizem que amarram nomes num fio vermelho e enganam quem passa para que responda “Presente!” por outra pessoa na chamada. Nunca vi isso de perto.",
+    "lin": "Vire a etiqueta. A costura da encadernação deixa furos de agulha. Um fio amarrado às pressas não deixa.",
+    "hermann": "O sininho está de boca para baixo no altar, com um fio vermelho por baixo. Não vi quem o pôs lá.",
+    "keeper_use": "Dizem que prendem um nome ao fio para outra pessoa responder por ele. Eu só vi o fio sob o sino."
+  },
+  "it": {
+    "opinion": "So solo quel che si dice al molo. Chieda al campanaro cosa c’è legato a quel filo.",
+    "use": "Dicono che leghino i nomi a un filo rosso e con l’inganno facciano dire «Presente!» all’appello al posto di un altro. Non l’ho mai visto di persona.",
+    "lin": "Giri il cartellino. La cucitura di una rilegatura lascia i fori dell’ago. Un filo annodato in fretta no.",
+    "hermann": "La campanella è capovolta sull’altare, con un filo rosso sotto. Non ho visto chi l’ha messa lì.",
+    "keeper_use": "Si dice che leghino un nome al filo perché risponda qualcun altro. Io ho visto solo il filo sotto la campana."
+  },
+  "de": {
+    "opinion": "Ich kenne nur den Klatsch vom Kai. Fragen Sie den Glockenwächter, was an dem Faden hängt.",
+    "use": "Man sagt, sie binden Namen an einen roten Faden und bringen Leute mit einer List dazu, beim Aufruf für andere „Hier!“ zu rufen. Selbst gesehen habe ich es nie.",
+    "lin": "Drehen Sie den Zettel um. Beim Binden bleiben Nadellöcher. Ein rasch angeknüpfter Faden hinterlässt keine.",
+    "hermann": "Die kleine Glocke steht kopfüber auf dem Altar, darunter ein roter Faden. Wer sie da hingestellt hat, habe ich nicht gesehen.",
+    "keeper_use": "Es heißt, sie binden einen Namen an einen Faden, damit ein anderer für ihn antwortet. Ich sah nur den Faden unter der Glocke."
+  },
+  "ru": {
+    "opinion": "Мне знакомы только портовые сплетни. Спросите у звонаря, что привязано к той нити.",
+    "use": "Говорят, к красной нити привязывают имена и обманом заставляют на перекличке ответить «Здесь!» за другого. Мне такого видеть не доводилось.",
+    "lin": "Переверните ярлычок. От переплёта остаются проколы. Если нитку просто привязали наспех, их не будет.",
+    "hermann": "На алтаре перевёрнутый колокольчик, под ним красная нить. Кто его туда поставил, я не видел.",
+    "keeper_use": "Говорят, к нити привязывают имя, чтобы вместо человека ответил другой. Я видел только нить под колокольчиком."
+  },
+  "ar": {
+    "opinion": "كل ما سمعته كلام يتردّد على الرصيف. اسأل حارس الجرس عمّا ربطوه بذلك الخيط.",
+    "use": "يقولون إنهم يربطون الأسماء بخيط أحمر ويخدعون الناس ليقولوا «حاضر» نيابة عن غيرهم عند النداء. لم أرَ ذلك بعيني.",
+    "lin": "اقلب البطاقة الورقية. خياطة المجلّد تترك ثقوب الإبرة، أمّا الخيط المعقود على عجل فلا يتركها.",
+    "hermann": "الجرس الصغير مقلوب على المذبح وتحته خيط أحمر. لم أرَ من وضعه هناك.",
+    "keeper_use": "يُقال إنهم يربطون الاسم بخيط ليجيب شخص آخر عن صاحبه. لم أرَ سوى الخيط تحت الجرس."
+  },
+  "vi": {
+    "opinion": "Tôi chỉ nghe người ta đồn ngoài bến. Muốn biết sợi chỉ ấy buộc gì thì cứ hỏi người giữ chuông.",
+    "use": "Nghe nói họ buộc tên vào chỉ đỏ rồi lừa người ta thưa «Có mặt!» thay người khác lúc điểm danh. Tôi chưa tận mắt thấy bao giờ.",
+    "lin": "Lật tấm thẻ giấy lại xem. Chỉ khâu gáy sách sẽ để lại lỗ kim. Chỉ buộc tạm thì không.",
+    "hermann": "Chiếc chuông nhỏ úp trên bàn thờ, đè lên một sợi chỉ đỏ. Ai đặt ở đấy thì tôi không thấy.",
+    "keeper_use": "Người ta đồn họ buộc tên vào sợi chỉ để người khác thưa thay. Tôi chỉ thấy sợi chỉ dưới chuông thôi."
+  },
+  "th": {
+    "opinion": "ฉันแค่ได้ยินเขาลือกันที่ท่าเรือ อยากรู้ว่าด้ายนั่นผูกอะไรก็ลองถามผู้เฝ้าระฆังดูสิ",
+    "use": "เขาว่าเอาด้ายแดงผูกชื่อ แล้วหลอกให้คนขานว่า «อยู่» แทนคนอื่นตอนขานชื่อ ฉันไม่เคยเห็นกับตา",
+    "lin": "ลองพลิกป้ายกระดาษดู ถ้าเป็นด้ายเย็บเล่มจะมีรูเข็ม ถ้าแค่ผูกไว้ชั่วคราวก็ไม่มี",
+    "hermann": "กระดิ่งใบนั้นคว่ำอยู่บนแท่นบูชา ทับด้ายแดงเส้นหนึ่ง ฉันไม่เห็นว่าใครเอามาวาง",
+    "keeper_use": "เขาลือกันว่าเอาด้ายผูกชื่อไว้ให้คนอื่นขานแทน ฉันเห็นแค่ด้ายใต้กระดิ่ง"
+  },
+  "id": {
+    "opinion": "Saya cuma dengar kabar di dermaga. Coba tanya penjaga lonceng apa yang terikat pada benang itu.",
+    "use": "Katanya mereka mengikat nama pada benang merah lalu menipu orang agar menyahut “Hadir!” untuk orang lain saat nama dipanggil. Saya belum pernah melihatnya sendiri.",
+    "lin": "Coba balik label kertasnya. Benang jilid meninggalkan lubang jarum. Benang yang sekadar diikat tidak.",
+    "hermann": "Lonceng kecil itu terbalik di altar, menindih seutas benang merah. Saya tak melihat siapa yang menaruhnya.",
+    "keeper_use": "Katanya mereka mengikat nama pada benang supaya orang lain yang menyahut. Saya hanya melihat benang di bawah lonceng."
+  },
+  "uk": {
+    "opinion": "Мені відомі лише чутки з пристані. Спитайте дзвонаря, що прив’язане до тієї нитки.",
+    "use": "Кажуть, до червоної нитки прив’язують імена й обманом змушують на перекличці озватися «Тут!» за іншого. Мені такого бачити не доводилося.",
+    "lin": "Переверніть паперову бирку. Від шиття палітурки лишаються проколи. Якщо нитку просто прив’язали нашвидкуруч, їх не буде.",
+    "hermann": "На вівтарі стоїть догори дном малий дзвіночок, під ним червона нитка. Хто його туди поставив, я не бачив.",
+    "keeper_use": "Кажуть, до нитки прив’язують ім’я, щоб за людину відповів хтось інший. Я бачив тільки нитку під дзвіночком."
+  },
+  "pl": {
+    "opinion": "Znam tylko plotki z nabrzeża. Najlepiej spytać dzwonnika, co jest przywiązane do tej nitki.",
+    "use": "Ponoć przywiązują imiona do czerwonej nitki i podstępem skłaniają ludzi, by na apelu wołali za kogoś „Obecny!”. Znam to tylko ze słyszenia.",
+    "lin": "Proszę odwrócić karteczkę. Po szyciu oprawy zostają dziurki po igle. Po nitce zawiązanej naprędce nie.",
+    "hermann": "Na ołtarzu stoi do góry dnem mały dzwonek, a pod nim czerwona nitka. Nie widziałem, kto go tam postawił.",
+    "keeper_use": "Powiadają, że wiążą imię na nitce, by kto inny się odezwał w zastępstwie. Ja widziałem tylko nitkę pod dzwonkiem."
+  },
+  "cs": {
+    "opinion": "Znám jen řeči z přístavu. Zeptejte se zvoníka, co je na té niti přivázané.",
+    "use": "Prý k červené niti vážou jména a obalamutí lidi, aby při vyvolávání za jiné řekli „Zde!“. Znám to jen z doslechu.",
+    "lin": "Otočte ten štítek. Po šití vazby zůstanou dírky po jehle. Po niti jen narychlo přivázané ne.",
+    "hermann": "Na oltáři stojí dnem vzhůru malý zvonek a pod ním je červená nit. Neviděl jsem, kdo ho tam dal.",
+    "keeper_use": "Povídá se, že na nit vážou jméno, aby se za dotyčného ozval někdo jiný. Já viděl jen nit pod zvonkem."
+  },
+  "nl": {
+    "opinion": "Ik ken alleen de praatjes van de kade. Vraag de klokkenluider wat er aan die draad vastzit.",
+    "use": "Ze zouden namen aan een rode draad binden en mensen bij het appel met een list „Present!” laten zeggen voor een ander. Zelf heb ik het nooit gezien.",
+    "lin": "Draai het kaartje om. Bij het inbinden blijven er gaatjes van de naald achter. Bij een haastig vastgeknoopt draadje niet.",
+    "hermann": "Het belletje staat ondersteboven op het altaar, met een rode draad eronder. Ik heb niet gezien wie het daar zette.",
+    "keeper_use": "Ze zeggen dat ze een naam aan de draad knopen zodat een ander antwoordt. Ik zag alleen de draad onder de bel."
+  },
+  "sv": {
+    "opinion": "Jag har bara hört skvallret på kajen. Fråga klockringaren vad som är knutet vid tråden.",
+    "use": "Det sägs att de knyter namn vid en röd tråd och lurar folk att svara ”Här!” för någon annan vid uppropet. Jag har aldrig sett det själv.",
+    "lin": "Vänd på lappen. Bokbindarens nål lämnar hål. En tråd som bara knutits fast i all hast gör det inte.",
+    "hermann": "Den lilla klockan står upp och ner på altaret med en röd tråd under. Jag såg inte vem som ställde den där.",
+    "keeper_use": "Det sägs att de knyter ett namn vid tråden så att någon annan svarar. Jag såg bara tråden under klockan."
+  },
+  "tr": {
+    "opinion": "Benimki iskelede duyduğum laflardan ibaret. O ipe ne bağlı, çan bekçisine sorun.",
+    "use": "Adları kırmızı ipe bağlayıp yoklamada insanları kandırarak başkasının yerine «Burada!» dedirtiyorlarmış. Kendi gözümle görmedim.",
+    "lin": "Kâğıt etiketi çevirin. Cilt dikişi iğne deliği bırakır. Sonradan öylece bağlanan ip bırakmaz.",
+    "hermann": "O küçük çan sunakta ters duruyor. Altında kırmızı bir ip var. Kimin koyduğunu görmedim.",
+    "keeper_use": "İsmi ipe bağlayıp başkasına onun yerine cevap verdiriyorlarmış. Ben yalnızca çanın altındaki ipi gördüm."
+  }
+}

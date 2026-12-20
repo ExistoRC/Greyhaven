@@ -69,7 +69,7 @@ export function attachTown(app,{db,latest,insert,port,gate,test,speak,query,rule
    }
    const live=owner.live
    const value=Math.min(elapsed,owner.base+Math.floor(stamp-owner.first)+250)
-   const delta=Math.max(0,value-owner.elapsed)
+   let delta=Math.max(0,value-owner.elapsed)
    let row=latest.get(slot)
    if(!row){
     const initial=rules?.openBook?await rules.openBook(slot):rules?rules.create(slot):townWorld()
@@ -90,6 +90,9 @@ export function attachTown(app,{db,latest,insert,port,gate,test,speak,query,rule
     else w.clock.nowMs=ms
    }
    const migrated=rules?.upgradeSurvey?.(w)??false
+   // Private planning pauses real time. Only quoted room actions advance
+   // the town so an idle window cannot decide an unanswered chapter.
+   if(w.lamp?.room)delta=0
    // The client reports cumulative real time. Only this session may scale
    // a fresh interval, and only up to its next server-owned stopping point.
    const rate=revision===rev&&owner.id===window&&!release&&!w.watch?.returns?.inside?(parsed.data.rate??1):1
@@ -107,7 +110,7 @@ export function attachTown(app,{db,latest,insert,port,gate,test,speak,query,rule
    if(live&&w.agency)syncAgency(w)
    // Motion samples stay in this window. Only crossing, discovery or detention
    // writes a new world revision, atomically with the updated clock.
-   const patrol=rules?.yardStep&&w.margin?.edition===4?
+   const patrol=rules?.yardStep&&w.margin?.edition===4&&!w.lamp?.room?
     rules.yardStep(w,owner.patrol,revision===rev?parsed.data.motion:null):null
    const touched=due.length>0||!!closed||!!reopened||!!patrol?.changed||delivered!==w.agency?.entries.filter(r=>r.deliveredAtMs).length
    // A stale click must not postpone a real deadline. Persist the elapsed
@@ -121,6 +124,8 @@ export function attachTown(app,{db,latest,insert,port,gate,test,speak,query,rule
      Object.defineProperty(working,'suggestion',{value:owner.draft.value,configurable:true})
     }
     try{
+     if(w.lamp?.room&&!['lodging','bookmark','rewind','restart','ai'].includes(cmd.type))
+      throw Error('先离开住处，再去街上办事。')
      if(w.watch?.returns?.inside&&!['restart','step','rewind'].includes(cmd.type))
       throw Error('先退到街上，再翻书或拨表。')
      const normal=(world,m)=>(rules?.command??townCommand)(world,m,speak)
@@ -138,7 +143,7 @@ export function attachTown(app,{db,latest,insert,port,gate,test,speak,query,rule
        result={game:restored,after:()=>live.reset()}
       }else{
        library.check(slot,cmd)
-       await normal(working,{type:'step',x:cmd.x,z:cmd.z})
+       if(!working.lamp?.room)await normal(working,{type:'step',x:cmd.x,z:cmd.z})
        result={game:working}
       }
      }else result=live?await live.operate(working,cmd,normal):{game:await normal(working,cmd)}
@@ -164,7 +169,7 @@ export function attachTown(app,{db,latest,insert,port,gate,test,speak,query,rule
    let backup
    if(volume&&library&&changed&&cmd?.type==='bookmark'&&!issue&&!conflict)backup=volume.checkpoint()
    const draft=pulse&&!changed&&!expired?owner.draft:game.suggestion?{revision:rev,value:game.suggestion}:null
-   const cursor=cmd&&!issue&&!conflict&&['restart','travel','rewind'].includes(cmd.type)?null:patrol?.cursor
+   const cursor=cmd&&!issue&&!conflict&&['restart','travel','rewind','lodging'].includes(cmd.type)?null:patrol?.cursor
    if(release){
     live?.reset()
     state.delete(slot)
@@ -183,7 +188,8 @@ export function attachTown(app,{db,latest,insert,port,gate,test,speak,query,rule
     if(patrol?.invalid&&!cmd&&owner.patrol)common.correctFooting=patrol.back
    }
    if(live)common.ai=live.status()
-   if(pulse&&!changed&&!expired&&!stopped&&revision===rev||release){
+   if(pulse&&!changed&&!expired&&!stopped&&revision===rev&&!rules?.wardMotion?.(game,before)||release){
+    if(rules?.lampVitals&&!release)common.fatigue=rules.lampVitals(game)
     if(rules?.boundary&&!release)common.boundary=rules.boundary(game)
     if(rules?.marginPulse&&!release&&game.margin)common.margin=rules.marginPulse(game)
     return res.json({...common,pulse:true})

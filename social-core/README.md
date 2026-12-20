@@ -23,6 +23,8 @@ try {
 - `database.mjs` creates an in-memory SQLite database with a resident table and a contact table ordered by priority per source.
 - `relationships.mjs` contains the game's contact generation and two-hop intermediary search. Use `linkResidents(rows, p => p.seed)` to regenerate this dataset's graph.
 - `affect.mjs` implements six emotion axes and scores eligible actions. `daily.mjs` implements daily schedules and resource calculations for its own household input format. It is independent of the contact database.
+- `ward-calendar.json` holds 1,684 anonymous three-day schedules, grouped into 393 households in three districts. Each row contains a district index, household index, sector and three days. Each day contains wake and sleep minutes, half-open work intervals and meal pairs (minute and serving type). Meal types 0–8 represent home, shift, packed, extra, combined, soup, ship, missed and school. Type 7 contributes no serving.
+- `ward-time.mjs` aggregates the calendar in ten-minute intervals, routes on a supplied eight-direction grid and interpolates a public journey by elapsed time. It accepts physical map data from the host game. These schedules support population counts independently of the contact database.
 - `memory.mjs` is the standalone release adapter for indexing and reading witnessed records.
 - `core.test.mjs` verifies directed links, SQLite queries and the separation of action eligibility from emotional preference.
 

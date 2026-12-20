@@ -8,6 +8,8 @@ var language:=preload("res://watch09/bilingual.gd").new()
 var access:=preload("res://watch09/access.gd").new()
 var field:=Field.new()
 var yard=preload("res://watch09/yard.gd").new()
+var lodgings=preload("res://watch09/lamplight.gd").new()
+var wards=preload("res://watch09/wards.gd").new()
 var cape=preload("res://watch09/cape.gd").new()
 var works=preload("res://watch09/works.gd").new()
 var tide=preload("res://watch09/tide.gd").new()
@@ -57,6 +59,7 @@ var route_goal:=Vector2.INF
 var route_start:=Vector2.INF
 var directions:=AStarGrid2D.new()
 var map_built:=false
+var bypass_yard:=false
 var tower_minute:=-1
 var stop_audio:=false
 var council=preload("res://watch09/council.gd").new()
@@ -234,6 +237,7 @@ func quit_game()->void:
 	get_tree().quit()
 
 func release_mouse()->void:
+	yard.armed_until=0
 	if looking:
 		looking=false
 		if not test:Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
@@ -270,6 +274,8 @@ func check_sight(dt:float)->void:
 		send({"type":"observe","stage":int(data.tail.stage)})
 
 func frozen()->bool:
+	if page in wards.PAGES or (busy and sent.get("type","")=="ward"):return true
+	if lodgings.inside(self) or page in lodgings.BUSINESS or (busy and sent.get("type","")=="lodging"):return true
 	if page in ["council","continuation","samples","access"]:return true
 	return not active or not focused or page in ["clock","pause","restart","saves","archive","ai","offline","boot","menu","film","credits"] or (page=="margin" and data.get("route")) or closing or (busy and (sent.get("free",false) or sent.get("type") in ["ending","subq","rewind","bookmark"]))
 
@@ -292,9 +298,11 @@ func _process(dt:float)->void:
 			var night:=hour>=18 or hour<6
 			if field.town.night!=night:field.town.set_night(night)
 			tower_minute=int(clock_ms/60000)
+		if not field.walkers.legs.is_empty():field.walkers.advance(field,visual_ms)
 		yard.tick(self)
 		works.tick(self)
 		if page=="":
+			field.winded=data.get("lamp",{}).get("body",0)>=80
 			if looking:field.walk(dt,pace)
 			else:field.tick(dt,pace)
 			footsteps(dt)
@@ -335,7 +343,7 @@ func send(cmd:Dictionary)->void:
 			shift_failed("未能取得本次授权，未发送档案。")
 		return
 	req.timeout=255. if shift_live else 110.
-	if key in ["step","search","observe","letter","yard","tide","works","cape","bookmark"]:
+	if key in ["step","search","observe","letter","yard","tide","works","cape","bookmark","ward"]:
 		cmd.x=field.feet.x
 		cmd.z=field.feet.y
 	busy=true
@@ -348,7 +356,7 @@ func send(cmd:Dictionary)->void:
 		shift_grant=""
 	if key=="subq":obj.grant=archive.take_grant()
 	if pace>1:obj.rate=pace
-	if yard.nearby(self):obj.motion=yard.motion(self)
+	if not lodgings.inside(self) and yard.nearby(self):obj.motion=yard.motion(self)
 	if not data.is_empty():obj.revision=int(data.revision)
 	if key in ["release","pulse"]:obj[key]=true
 	elif key:obj.cmd=cmd
@@ -447,6 +455,9 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 		field.stand(Vector2(res.correctFooting[0],res.correctFooting[1]))
 	if res.get("pulse",false):
 		data.nowMs=res.nowMs
+		if res.has("fatigue") and data.has("lamp"):
+			data.lamp.body=res.fatigue.body
+			data.lamp.mind=res.fatigue.mind
 		if res.has("yard"):data.yard=res.yard
 		if res.has("margin") and res.margin!=data.get("margin",{}):
 			data.margin=res.margin
@@ -497,7 +508,7 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 		tide.update(self)
 		works.update(self)
 		cape.update(self)
-	if key and key!="restart" and yard.response(self,old):return
+	if key and key!="restart" and not lodgings.inside(self) and yard.response(self,old):return
 	if not key:
 		if "--month" in OS.get_cmdline_user_args() and study==4 and not shift_id and not site_trial and not tide_trial:
 			open("samples")
@@ -506,11 +517,25 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 		if data.get("recoveredVolume",false):ui.notice("本机原卷无法读取，已打开独立恢复卷。原文件已保留。",9.)
 		elif data.get("recovered",false):ui.notice("最近一页损坏，已恢复较早的可读记录。",9.)
 		return
+	if key=="ward":
+		if status>=400 or data.conflict or data.get("stopped",""):
+			wards.ready=false
+			open("report" if data.turn!=old.get("turn",0) else "")
+			ui.notice(data.get("error","交接有变，请再看一下时间。"),5.)
+		else:wards.received(self,sent)
+		return
 	if (status>=400 or data.conflict) and not data.get("stopped","") and not complete:
+		if key=="lodging":
+			open("room" if lodgings.inside(self) else "")
+			ui.notice(data.get("error","交接有变，请再看一下时间。"),6.)
+			return
 		if key=="observe" and data.tail.stage!=sent.stage:return
 		if page in ["talk","agency","ai"]:ui.show_page(page)
 		elif page=="listening" or data.conflict and page!="margin":open("")
 		ui.notice(data.get("error","钟响了。先核对最新的见闻。"),6.)
+		return
+	if key=="lodging":
+		lodgings.response(self,sent)
 		return
 	if key=="cape":
 		if data.get("stopped","") or data.conflict:
@@ -536,7 +561,9 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 		elif tide_trial or site_trial:begin()
 		else:play_film(0)
 		return
-	if key=="travel" and not data.conflict:field.warp(data.where)
+	if key=="travel" and not data.conflict:
+		wards.pin=""
+		field.warp(data.where)
 	if key=="letter":cue("answer" if sent.part=="tide" else "paper")
 	if key=="observe":cue("tap")
 	if key=="infer":cue("answer")
@@ -593,6 +620,8 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 	if pending and not changed:send(pending)
 
 func reset_playback()->void:
+	wards.reset()
+	lodgings.reset()
 	score.stop_all()
 	archive.clear()
 	ui.seen_echoes.clear()
@@ -671,8 +700,13 @@ func begin()->void:
 	began=true
 
 func open(which:String)->void:
+	if which=="" and lodgings.inside(self):which="room"
+	if which=="room" and data.get("lamp",{}).get("prompt"):which="dream"
+	if which=="lodgings" and yard.inside(self):
+		ui.notice("先离开分拣侧院。")
+		return
 	if page=="access" and which!="access":access.leave()
-	if which in ["map","travel","agency","book","deduce","margin","clock","overlook","talk","notes","cases","tide","works","listening","copy","cape"] and yard.inside(self):
+	if (which in wards.PAGES or which in ["map","travel","agency","book","deduce","margin","clock","overlook","talk","notes","cases","tide","works","listening","copy","cape"]) and yard.inside(self):
 		ui.notice("先回到街上。侧院里可以按 Esc 暂停。")
 		return
 	release_mouse()
@@ -694,14 +728,20 @@ func open(which:String)->void:
 	if page=="tide" and which!="tide":tide.portrait(self,false)
 	if which=="tide" and page!="tide":tide.portrait(self,true)
 	page=which
+	lodgings.page_change(self,which)
 	if which in ["book","notes","letter","map","agency","margin"]:cue("paper",-12.)
 	if which=="notes":notes_page=0
 	if which!="talk":talking=""
 	if field.built:field.speaking("otto" if which=="works" else ("ada" if which=="tide" else talking))
+	if which=="lodgings" and wards.enabled(self):
+		wards.ready=field.feet.distance_to(Vector2(data.body.x,data.body.z))<=.08 and absf(visual_ms-data.nowMs)<400.
+		if not wards.ready:send({"type":"ward","op":"sync"})
 	ui.show_page(which)
 	if not which:capture_mouse()
 
 func back()->void:
+	if wards.back(self):return
+	if lodgings.back(self):return
 	if page=="access":
 		if access.waiting in ["clear","save","use"]:return
 		open(access.prior)
@@ -747,6 +787,7 @@ func contact()->void:
 	if id.is_empty():
 		ui.notice("靠近并看向一个人，再开口。")
 		return
+	if wards.approach(self,id):return
 	if id=="noah" and data.tail.stage in [1.,2.,3.]:
 		ui.notice("他还在办事。看向他会自动记下细节，也可按 C 拨表等候。")
 		return
@@ -758,6 +799,7 @@ func in_reach()->bool:
 
 func observe()->void:
 	if cape.observe(self) or works.observe(self) or tide.observe(self) or yard.observe(self):return
+	if wards.observe(self):return
 	if in_reach():open("letter")
 	elif data.cases:open("cases")
 	elif data.marks.size()==3 and data.tail.stage<4 and field.tail_status().distance<4.5:
@@ -767,17 +809,29 @@ func observe()->void:
 	else:ui.notice("这处已经记过了。按 J 翻看见闻。")
 
 func point_at()->Vector2:
+	if wards.pin and wards.enabled(self):return wards.goal(self)
 	if cape.pinned and cape.active(self):return cape.goal(self)
 	if works.pinned and works.active(self):return works.target(self)
 	if tide.pinned and tide.active(self):return tide.target(self)
 	if yard.pinned and data.get("yard",{}).get("active",false):return yard.goal(self)
+	if data.get("lamp",{}).get("plan") and data.turn>=2 and data.turn<7:
+		var pin:Dictionary=data.lamp.plan
+		if pin.place==data.where:return field.positions.get(pin.get("actor",pin.id),Plan.STOPS[pin.place])
+		return Plan.STOPS[pin.place]
 	if not data.turn:
 		if data.marks.size()<3:return SEAL
 		if data.tail.stage<4:
 			var status:=field.tail_status()
 			return Vector2(status.x,status.z)
 		if not data.order:return Vector2.INF
+	if data.turn==1 and data.deadline.kind!="receipt" and data.where=="east" and field.people.get("noah",{}).get("story",false):
+		return field.positions.noah
 	if data.turn<=1:return Plan.STOPS.east if data.deadline.kind!="receipt" else Vector2.INF
+	if has_appointment():
+		if data.visit.local:return field.positions.get(data.visit.actorId,Plan.STOPS[data.visit.place])
+		return Plan.STOPS[data.visit.place]
+	if data.get("lamp",{}).get("filed",false):
+		return Plan.STOPS.desk if data.turn==6 else wards.points.stairs
 	var lead:Dictionary=data.get("guide",{})
 	if lead.get("id",""):
 		if lead.place==data.where:return field.positions.get(lead.id,Plan.STOPS[lead.place])
@@ -788,31 +842,49 @@ func point_at()->Vector2:
 	if data.turn in [2.,7.]:return Plan.STOPS.desk
 	return Vector2.INF
 
+func has_appointment()->bool:
+	if not data.has("lamp") or data.turn!=2 or not data.visit:return false
+	var visit:Dictionary=data.visit
+	return visit.status in ["pending","deferred"] and visual_ms<visit.get("expiresAtMs",0) and visit.place in Plan.STOPS
+
 # Guide the player to the next visible turn or doorway, without giving
 # control of their movements to the quest. Reuse the survey collision grid.
 func bearing()->Vector2:
 	var goal:=point_at()
-	if not goal.is_finite() or not field.town.occludes(field.feet,goal):return goal
-	if waypoint.is_finite() and goal.distance_to(route_goal)<1.2 and field.feet.distance_to(route_start)<1.25 and field.feet.distance_to(waypoint)>1.:return waypoint
+	var avoid:bool=yard.restricted and not yard.lane(field.feet) and not yard.armed()
+	if not goal.is_finite() or not field.town.occludes(field.feet,goal) and not (avoid and yard.crosses(field.feet,goal)):return goal
+	if avoid==bypass_yard and waypoint.is_finite() and goal.distance_to(route_goal)<1.2 and field.feet.distance_to(route_start)<1.25 and field.feet.distance_to(waypoint)>1. and not (avoid and yard.crosses(field.feet,waypoint)):return waypoint
 	if not map_built:
 		map_built=true
-		directions.region=Rect2i(-81,-100,168,174)
+		directions.region=Rect2i(-81,-100,181,174)
 		directions.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 		directions.update()
-		for x in range(-81,87):
+		for x in range(-81,100):
 			for z in range(-100,74):
 				if not field.town.can_walk(Vector2(x,z)):directions.set_point_solid(Vector2i(x,z))
-	var path:=directions.get_point_path(Vector2i(field.feet.round()),Vector2i(goal.round()),true)
+	if avoid!=bypass_yard:
+		bypass_yard=avoid
+		for x in range(floori(yard.bounds.position.x),ceili(yard.bounds.end.x)+1):
+			for z in range(floori(yard.bounds.position.y),ceili(yard.bounds.end.y)+1):
+				var p:=Vector2(x,z)
+				directions.set_point_solid(Vector2i(x,z),not field.town.can_walk(p) or (avoid and yard.bounds.grow(.05).has_point(p)))
+	var start:=Vector2i(field.feet.round())
+	if avoid and yard.bounds.grow(.05).has_point(Vector2(start)):
+		start=Vector2i((field.feet+field.feet.direction_to(yard.bounds.get_center())*-.85).round())
+	var path:=directions.get_point_path(start,Vector2i(goal.round()),true)
 	route_goal=goal
 	route_start=field.feet
-	waypoint=goal
+	waypoint=Vector2.INF if avoid and yard.crosses(field.feet,goal) else goal
 	for n in range(path.size()-1,0,-1):
-		if not field.town.occludes(field.feet,path[n]):
+		if not field.town.occludes(field.feet,path[n]) and not (avoid and yard.crosses(field.feet,path[n])):
 			waypoint=path[n]
 			break
 	return waypoint
 
 func book()->void:
+	if data.get("lamp",{}).get("filed",false):
+		open("filed")
+		return
 	open("deduce" if data.turn==0 and data.tail.stage==4 and not data.inferred else "book")
 
 func switch_language()->void:
@@ -854,6 +926,14 @@ func _unhandled_input(event:InputEvent)->void:
 	if event.keycode==KEY_ESCAPE:
 		back()
 		return
+	if event.keycode==KEY_I and page in ["","map","notes","streets","threshold","waterbook"] and wards.enabled(self):
+		if page=="streets":back()
+		else:wards.directory(self)
+		return
+	if page in wards.PAGES and event.keycode in [KEY_F,KEY_E,KEY_ENTER]:
+		if page=="neighbour":back()
+		return
+	if not ui.get_viewport().gui_get_focus_owner() is LineEdit and lodgings.key(self,event.keycode):return
 	if event.keycode==KEY_L and page in ["","margin","map"] and cape.active(self):
 		cape.toggle(self)
 		return
@@ -865,6 +945,12 @@ func _unhandled_input(event:InputEvent)->void:
 		return
 	if data.has("yard") and page=="" and event.keycode==KEY_CTRL:
 		field.set_crouched(not field.crouched)
+		return
+	if data.has("yard") and page=="" and event.keycode==KEY_X:
+		yard.accept_risk(self)
+		return
+	if data.has("yard") and page=="" and event.keycode==KEY_Y:
+		yard.sign_up(self)
 		return
 	if event.keycode==KEY_V and page in ["","margin"] and data.get("yard",{}).get("active",false):
 		yard.toggle(self)
@@ -901,7 +987,8 @@ func _unhandled_input(event:InputEvent)->void:
 		KEY_B, KEY_SPACE:book()
 		KEY_P:open("pause")
 		KEY_Q:
-			if cape.aim(self) or works.aim(self) or tide.aim(self):return
+			if wards.aim(self):return
+			if not wards.pin and (cape.aim(self) or works.aim(self) or tide.aim(self)):return
 			var p:=bearing()
 			if p.is_finite() and p.distance_to(field.feet)>.05:
 				var dir:=p-field.feet

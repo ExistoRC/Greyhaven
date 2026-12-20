@@ -62,6 +62,14 @@ export function derive(slot,w){
  if(delivery!=='unknown'&&w.knock?.outcome&&w.knock.outcome!==delivery)invalid()
  const seed={route,ink,delivery,signed:[...w.signed],lost,aid:w.council?.sent?.paid===1,
   secret:w.hasName,marks:[...marks],trust:Object.fromEntries([...residents].map(id=>[id,people.get(id).trust]))}
+ // Carry the technique and its price, never the personal journal or a
+ // room's ward. Leave the hash for existing, pre-lodging volumes untouched.
+ if(w.lamp){
+  if(!distinct(w.lamp.read)||!validPence(w.lamp.load)||w.lamp.load>4||w.lamp.room||w.lamp.prompt)invalid()
+  const wave=w.lamp.read.includes('wave')
+  if(wave&&(!w.lamp.read.includes('wax')||!['wax','tide'].every(id=>marks.includes(id))))invalid()
+  if(wave||w.lamp.load)seed.study={wave,load:w.lamp.load}
+ }
 
  // A rewind can produce a different verdict within the same branch. Do not
  // tie the continuation to a bookmark token, a heartbeat or reworded prose.

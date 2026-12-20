@@ -1,0 +1,926 @@
+{
+ "area.east": [
+  "东街与后巷",
+  "East Street"
+ ],
+ "area.market": [
+  "梨市与邮坡",
+  "Pear Market"
+ ],
+ "area.north": [
+  "北堤旧居",
+  "Old Quay"
+ ],
+ "areaNote.east": [
+  "三号的铜环朝西。沿房子北边绕过去，晒床单的院子里有座水柱。",
+  "The brass knocker faces west. Go around the north wall of No. 3 and look for sheets drying above the pump."
+ ],
+ "areaNote.market": [
+  "鱼盐铺外梯通客房。钟表铺楼上的两家房客共用楼梯，各有一把钥匙。",
+  "The outside stairs at Fish & Salt lead to the inn. Two households above the watchmaker share a stair, each with its own key."
+ ],
+ "areaNote.north": [
+  "沿酒馆西墙往海边走，越过仓栈。炖锅冒烟的地方是汤棚，再往东是船匠的长桌。",
+  "Go seaward along the west wall of the tavern and past the stores. The steaming pot marks the soup stall. The shipwrights are east of it."
+ ],
+ "front": [
+  "东街三号 · 正门",
+  "No. 3 · Front door"
+ ],
+ "back": [
+  "三号背巷 · 送煤门",
+  "No. 3 · Coal door"
+ ],
+ "pump": [
+  "洗衣院 · 公共水柱",
+  "Wash court · Pump"
+ ],
+ "hearth": [
+  "后巷四号 · 门廊",
+  "Back Lane · No. 4"
+ ],
+ "seam": [
+  "两架缝纫机的工间",
+  "The sewing room"
+ ],
+ "wright": [
+  "更衣房背街七号",
+  "No. 7 · Wash Court"
+ ],
+ "tailor": [
+  "艾格尼丝的前铺",
+  "Agnes’s shop"
+ ],
+ "watch": [
+  "钟表铺 · 共用楼梯",
+  "Watchmaker · Stairs"
+ ],
+ "stairs": [
+  "鱼盐铺 · 旅店外梯",
+  "Fish & Salt · Steps"
+ ],
+ "guest": [
+  "旅店二楼 · 西客房",
+  "Dale’s · West room"
+ ],
+ "print": [
+  "印刷铺 · 出件窗",
+  "Print shop · Hatch"
+ ],
+ "bake": [
+  "面包房邻院",
+  "Baker’s yard"
+ ],
+ "salt": [
+  "鱼盐铺 · 铺面",
+  "Fish & Salt · Shop"
+ ],
+ "slip": [
+  "船匠的长桌",
+  "Shipwrights’ bench"
+ ],
+ "soup": [
+  "堤后汤棚",
+  "Quayside soup stall"
+ ],
+ "loft": [
+  "煤渣巷十六号",
+  "16 Cinder Lane"
+ ],
+ "row": [
+  "钟门西街二十四号",
+  "24 Bell Row"
+ ],
+ "net": [
+  "补网街寄宿屋",
+  "Net Loft lodgings"
+ ],
+ "boat": [
+  "艇库后廊",
+  "Boatyard porch"
+ ],
+ "intro.front": [
+  "我把手搁在铜环上。邮局登记的收件人是玛莎·里德。她十一点赶厂车。绕到后门，或许能弄清隔墙能听见什么。",
+  "My fingers fit the brass ring. The register names Martha Reed. Her factory cart leaves at eleven. I could walk around the house and see what can be heard through the wall."
+ ],
+ "intro.back": [
+  "墙上开了一扇卸煤的小门。人在这里，听得见铜环，却看不见递信人的手。水柱就在往东几步的床单底下。",
+  "The hatch is for coal. From here I can hear the brass ring, but the postman’s hands are out of sight. The pump is a few steps east, beneath the washing."
+ ],
+ "intro.pump": [
+  "水柱旁钉着明早的木牌。各家轮流提水，换次序得本人点头。四号的外婆把一只空桶靠在墙根。",
+  "Wooden tags beside the pump give tomorrow’s order. You need the holder’s word to change it. The grandmother from No. 4 has left an empty pail by the wall."
+ ],
+ "intro.hearth": [
+  "这家有个三岁的孩子。父亲在货场过磅，母亲在罐头厂上班，白天多是外婆照看。敲门先等一等。",
+  "There is a three-year-old here. His father weighs cargo and his mother works at the cannery. His grandmother minds him by day. Give her time to come to the door."
+ ],
+ "intro.seam": [
+  "门边是交衣的小窗。听见机针响，只能知道有人做活。要换水牌，得问那位管家里用水的人。",
+  "Clothes change hands through the hatch. The clatter of a needle tells me someone is working. Only the one who draws the water can trade a turn."
+ ],
+ "intro.wright": [
+  "楼梯上有一双沾了松脂的靴子。船匠丹尼尔·赫斯特住楼上。白天去堤后的长桌找他，傍晚再来敲门。",
+  "Pitch on the stair treads. Daniel Hurst, a shipwright, lives upstairs. Try his bench behind the quay by day or knock here after work."
+ ],
+ "intro.tailor": [
+  "窗上挂着补好的里衬。艾格尼丝在前间接活，帘子里头是家人的住处。",
+  "A mended lining hangs at the window. Agnes takes work in the front room. Her family lives behind the curtain."
+ ],
+ "intro.watch": [
+  "两枚拉铃。二楼是贝尔家，三楼有几户合租。楼梯下的蓝匣收取街坊换班条，晚九点封匣。",
+  "Two bells. The Bells live on the second floor. Tenants share the third. A blue box under the stairs takes rota slips until nine at night."
+ ],
+ "intro.stairs": [
+  "鱼盐铺的木梯一直上到二楼。西边那间是我的，东边住着黛尔一家。楼梯没有穿店的近路。",
+  "The wooden stairs lead up to my room above Fish & Salt. Mine is on the west. Dale’s household lives on the east."
+ ],
+ "intro.guest": [
+  "钥匙上的 W 正对着西客房。进去可以歇脚。若要展开私密的研究，记得先插上门闩。",
+  "The W on my key matches the west room. I can rest inside. Before laying out private work I should slide the bolt."
+ ],
+ "intro.print": [
+  "印刷铺只从小窗交货。退还一盘铅字，先收好盖印的退盘单。要追查扣薪，再去分拣窗问乔尔。",
+  "Type comes back through this hatch. Keep the stamped slip when you return a tray. Ask Joel at the sorting window about withheld pay."
+ ],
+ "intro.bake": [
+  "夜班护工在楼上补觉。酒馆掌柜格蕾丝也住这里。要问一碗汤的来历，北堤酒馆比这扇房门合适。",
+  "A night nurse sleeps upstairs. Grace lives here too. If I want to ask her about a bowl of soup, the tavern on the quay is a better place."
+ ],
+ "intro.salt": [
+  "咸鱼从前铺过秤。住宿得绕到东墙，看见绿色的客栈牌子，再走木梯。",
+  "They weigh fish at the front. For the inn, go around to the east wall. Take the wooden stairs under the green sign."
+ ],
+ "intro.slip": [
+  "长桌上搁着卷尺，边上是一排等修的肋材。赫斯特做早班，下午四点四十分收工具。",
+  "A rule lies next to the boat ribs waiting for repair. Hurst works the early shift. He puts his tools away at 16:40."
+ ],
+ "intro.soup": [
+  "汤棚收饭票。掌勺人认得来取汤的手，却未必知道最后是谁喝的。问菜谱可以去南边的酒馆。",
+  "The stall takes meal tickets. The cook knows who collects each bowl, seldom who drinks it. Ask at the tavern south of here about the recipe."
+ ],
+ "intro.loft": [
+  "海员的铺位仍留着。楼下的人肯收一张便条，谁也不敢替还没靠岸的人答到。",
+  "A sailor’s bunk is being kept. Someone downstairs will take a note. Nobody will answer roll for a hand still at sea."
+ ],
+ "intro.row": [
+  "门廊挂着两条木匠围裙。梅格和弗雷德错开十分钟上工，轮流把门锁好。",
+  "Two aprons hang in the porch. Meg and Fred start ten minutes apart. The last one out locks up."
+ ],
+ "intro.net": [
+  "寄宿屋的长住客共灶。门口的登记板只写了用饭时刻，客人的名字由掌柜保管。",
+  "The lodgers share a stove. Meal times are pinned up outside. The keeper has the names."
+ ],
+ "intro.boat": [
+  "廊檐下挂着分鱼用的细绳。夜里卸货的动静传得到这儿，隔着仓库却看不见北堤那头。",
+  "Grading twine hangs under the eaves. You can hear cargo at night, but the stores hide the far end of the quay."
+ ],
+ "act.read": [
+  "看看木牌和门廊",
+  "Look around"
+ ],
+ "act.knock": [
+  "敲门，等人来应",
+  "Knock and wait"
+ ],
+ "act.bell2": [
+  "拉二楼的铃，找贝尔家",
+  "Ring for the Bells on the second floor"
+ ],
+ "act.bell3": [
+  "拉三楼的铃，找诺拉",
+  "Ring for Nora on the third floor"
+ ],
+ "act.stove": [
+  "问一碗汤的去向",
+  "Ask who collected the soup"
+ ],
+ "act.work": [
+  "跟船匠打个招呼",
+  "Speak to the shipwright"
+ ],
+ "act.take": [
+  "听听外婆的难处",
+  "Listen to the grandmother"
+ ],
+ "act.ask": [
+  "问她肯不肯提早取水",
+  "Ask whether she can start earlier"
+ ],
+ "act.wright": [
+  "请赫斯特换到六点四十",
+  "Ask Hurst to take 06:40"
+ ],
+ "act.file": [
+  "把两份同意条投进蓝匣",
+  "File both signed slips"
+ ],
+ "act.proxy": [
+  "只交现有的纸，让值房代排",
+  "File now with signatures missing"
+ ],
+ "act.result": [
+  "核对水牌，看看后来怎样",
+  "Check what happened at the pump"
+ ],
+ "act.reply": [
+  "问一声，今天在忙什么",
+  "Ask about the day"
+ ],
+ "act.guest": [
+  "用钥匙进西客房",
+  "Unlock the west room"
+ ],
+ "act.soup": [
+  "先替夜班留一碗汤",
+  "Hold a bowl for the night shift"
+ ],
+ "act.quick": [
+  "给收工的船匠预留",
+  "Reserve it for the shipwright after work"
+ ],
+ "act.ration": [
+  "看看那只蓝碗",
+  "Look for the blue bowl"
+ ],
+ "act.up": [
+  "沿木梯上楼",
+  "Go up the wooden stairs"
+ ],
+ "act.workshop": [
+  "从小窗问针脚的事",
+  "Ask about the stitching"
+ ],
+ "act.head": [
+  "走到水柱旁",
+  "Walk to the pump"
+ ],
+ "act.foot": [
+  "标出步行路线",
+  "Show walking route"
+ ],
+ "act.fast": [
+  "按时赶路",
+  "Travel"
+ ],
+ "act.done": [
+  "回到街上",
+  "Back to the street"
+ ],
+ "act.back": [
+  "翻看街区图",
+  "Street directory"
+ ],
+ "act.log": [
+  "换水牌的事",
+  "Water rota"
+ ],
+ "act.clear": [
+  "取消这条路线",
+  "Clear route"
+ ],
+ "act.choose": [
+  "街坊与门牌",
+  "Streets & doors"
+ ],
+ "case.sleep": [
+  "门内没有脚步声。天亮后再来，别把整座院子的人都叫醒了。",
+  "No footsteps. I should try again in daylight and let the yard sleep."
+ ],
+ "case.away": [
+  "敲了两下，没人应门。也许在上工，也许只是没听见。",
+  "Two knocks. No answer. They may be at work, or they may not have heard."
+ ],
+ "case.frontBefore": [
+  "门上钉着一张小纸条。“邮差先生，请敲铜环。厂里来车，我就得走。”纸条没有签名。",
+  "A scrap on the door reads, “Postman, please use the ring. I leave when the factory cart comes.” No signature."
+ ],
+ "case.frontAway": [
+  "门下塞着一张厂车时刻表。车子十一点走，傍晚才回。隔壁有人点了灯，我没看清是谁。",
+  "A cart timetable under the door. It leaves at eleven and returns in the evening. A light comes on next door. I cannot see who lit it."
+ ],
+ "case.frontReturn": [
+  "“我在家，先生。信上的事咱们约个地方再说，街对面开着窗呢。”门只开了一条缝。",
+  "“I’m in, sir. Let’s speak about the letter somewhere else. That window across the road is open.” The door opens barely an inch."
+ ],
+ "case.back": [
+  "我轻叩送煤门。西头的铜环也跟着颤了一下。若只听到三下，连敲的是哪扇门都很难分清。",
+  "I tap the coal hatch. The ring round the front rattles. From three knocks alone, it would be hard to tell which door was struck."
+ ],
+ "case.listen": [
+  "“您是档案馆的维尔先生吧？明早六点二十该我提水。那会儿孩子娘还没醒，三岁的小家伙可不能一个人待着。”",
+  "“Mr Vale from the archive? I’m due at the pump at 06:20 tomorrow. The little one’s mother will still be asleep. I can’t leave a three-year-old on his own.”"
+ ],
+ "case.listen2": [
+  "“缝纫间若肯早来，船匠赫斯特再往前挪一格，我就能六点五十去。麻烦您替我问一声。我女儿答应那会儿接手了。”",
+  "“If the sewing room goes first and Hurst the shipwright moves up a turn, I can go at 06:50. My daughter’s agreed to take over then. Will you ask them?”"
+ ],
+ "case.taken": [
+  "外婆想把明早的取水时间从六点二十换到六点五十，好让孩子有人照看。我答应替她问两户人家。",
+  "I agreed to ask two households about moving Grandmother’s turn from 06:20 to 06:50, so the child has someone to stay with."
+ ],
+ "case.talkseam": [
+  "“六点二十？成。我家也有小的，里奥答应看着他。我在这里画个圈，旧牌子得等您交了新条才能摘。”",
+  "“Six twenty? All right. Leo will watch our little one. Here’s my mark. Leave the old tag up until the new slips are filed.”"
+ ],
+ "case.talkwright": [
+  "“六点四十我能到。七点多要去上工，早一格倒合适。记我本名，丹尼尔·赫斯特。河岸修柜子的那位也叫丹尼尔。”",
+  "“Six forty suits me. I start after seven. Put my whole name down, Daniel Hurst. There’s another Daniel who mends cupboards by the river.”"
+ ],
+ "case.seamed": [
+  "缝纫间的管水人答应六点二十提水。里奥愿意留家照看孩子。",
+  "The sewing room agreed to 06:20. Leo will stay with the child."
+ ],
+ "case.marked": [
+  "赫斯特亲手在六点四十那一格签了名。",
+  "Hurst signed the 06:40 space himself."
+ ],
+ "case.file": [
+  "蓝匣响了一声。三张水牌依次排好，缝纫间六点二十，赫斯特六点四十，外婆六点五十。明早可以去水柱看看。",
+  "The slot clicks. Three turns are posted for tomorrow. Sewing room at 06:20, Hurst at 06:40 and Grandmother at 06:50. I can check at the pump."
+ ],
+ "case.missing": [
+  "值房把纸从底下推了回来。“少一户的准话，我不能替人挪时间。今夜按旧牌走。”外婆得等午后再取水。",
+  "The slip comes back. “I can’t move someone’s turn without their word. Tonight we keep the old order.” Grandmother must wait until afternoon."
+ ],
+ "case.warn": [
+  "缺少本人同意，值房会退件，今晚的换班也会作罢。今天只受理一次。",
+  "Without both marks the clerk will return the slip. This will use today’s only filing and leave the old rota in place."
+ ],
+ "case.only": [
+  "今日的换班条已收过一次。蓝匣边上还贴着晚九点封匣的告示。",
+  "Today’s filing has been used. A notice beside the blue box says it closes at nine."
+ ],
+ "case.closed": [
+  "昨晚的木牌已经收走。有人把一只矮凳留在水柱旁，凳上还沾着面粉。",
+  "Last night’s tags have been taken down. A low stool stands by the pump, still dusted with flour."
+ ],
+ "case.succeeded": [
+  "“您瞧，水已经烧上了。女儿守着小家伙，我才出门。今天早饭没耽搁。”外婆在木牌背面画了一个小小的勾。",
+  "“Look, the kettle’s on. My daughter took over before I left. Breakfast on time today.” Grandmother ticks the back of the tag."
+ ],
+ "case.failed": [
+  "“早班没换成。得等过磅的孩子他爹回来，我再去一趟。”外婆把昨晚留下的水倒进锅里。今天的衣服只好晚些洗。",
+  "“No swap. I’ll wait for his father to get back from the scales before I go.” She pours the last of yesterday’s water into the pot. Washing can wait."
+ ],
+ "case.later": [
+  "水柱的记录里，外婆下午才把桶提满。她得先等家人回来，早上的洗衣活挪到了傍晚。",
+  "The pump sheet shows she filled her pail in the afternoon. She had to wait for family to get back. The wash moved to evening."
+ ],
+ "case.underway": [
+  "排班条还在木夹里。等外婆把水提回家，再来问她。",
+  "The slip is still on the peg. Give her time to get the pail home."
+ ],
+ "case.wait": [
+  "这个时候只见到一扇合着的门。留意门牌上的当班时间。换水牌得有人亲口答应。",
+  "A closed door. Check the posted hours. A water turn needs the holder’s own word."
+ ],
+ "case.entry": [
+  "四号的外婆在等人接手照看孩子。去洗衣院水柱看看明早的木牌。",
+  "A grandmother needs someone to mind the child. Check tomorrow’s tags at the pump."
+ ],
+ "case.seam": [
+  "先问东街缝纫间，管水的人能否六点二十来。",
+  "Ask the sewing room to take 06:20."
+ ],
+ "case.work": [
+  "找船匠赫斯特确认六点四十。他在北堤长桌做到 16:40。",
+  "Ask Hurst about 06:40 at the quay bench before 16:40."
+ ],
+ "case.home": [
+  "赫斯特收工了。17:00 后去更衣房背街七号找他。",
+  "Hurst has finished. Try No. 7 in Wash Court after 17:00."
+ ],
+ "case.post": [
+  "两家都答应了。21:00 前把换班条交到梨市钟表铺下的蓝匣。",
+  "Both agreed. File at the blue box below the watchmaker before 21:00."
+ ],
+ "case.check": [
+  "换班已登记。明早六点五十，外婆可以等女儿醒了再提水。",
+  "Rota filed. Tomorrow at 06:50 Grandmother can leave after her daughter wakes."
+ ],
+ "case.missed": [
+  "换班没办成。等家人下工再提水，洗衣得往后挪。",
+  "No swap. Water and laundry must wait for the family to get back."
+ ],
+ "case.verify": [
+  "水牌该换过了。去水柱或四号门廊核实结果。",
+  "The rota has turned. Check the pump or call at No. 4."
+ ],
+ "case.success": [
+  "三户换了顺序。孩子有人照看，外婆准时烧上了水。",
+  "Three households changed turns. The little one had company and the kettle went on in time."
+ ],
+ "case.past": [
+  "已经封匣。我没能在今晚凑齐并交出两家的同意条。",
+  "The box has shut. I failed to file both slips in time."
+ ],
+ "case.wellEarly": [
+  "队伍已经散了。等四一三号信的回执到手，再来听外婆说说今天的事。",
+  "The queue has gone. Come back once the receipt for No. 413 arrives and ask Grandmother about her morning."
+ ],
+ "case.ship": [
+  "“您看见长桌边上那只沾了树脂的杯子没有？我的。今儿四点四十分收工，往东过市集，回七号。”",
+  "“That cup with pitch on it? Mine. I finish at 16:40, then east through the market and home to No. 7.”"
+ ],
+ "case.shipaway": [
+  "刨子已经收好。长桌上压着一张写给赫斯特的修船单。过了五点，可以去东街更衣房背街七号敲门。",
+  "The plane is put away. A repair order for Hurst lies on the bench. After five, try No. 7 in Wash Court."
+ ],
+ "case.sewing": [
+  "“这边是改衣服的小窗，送信您得敲正门。楼里的剪刀都借来借去，光凭线头可认不出人。”",
+  "“This hatch is for mending. Letters go to the front. Scissors get passed around. A loose end won’t tell you who used them.”"
+ ],
+ "case.agnes": [
+  "“我这件里衬就差最后一道。衣服拿过来，我一边缝一边看，成不成？今晚人家来取，我还得去杂货铺还钱。”",
+  "“There’s one seam left. Bring the coat here. I’ll look while I sew. They’re collecting tonight and I owe the grocer.”"
+ ],
+ "case.noah": [
+  "隔着门传来一个女人的声音。“邮袋归邮局管。我儿子回家吃饭，也不能把别人家的信给我看。”",
+  "A woman speaks through the door. “The post keeps the bag. My son comes home for supper, but he can’t show me anyone’s letters.”"
+ ],
+ "case.nora": [
+  "楼上有人探出半张脸。“诺拉跟我们分租。您找她问那盘铅字？先上梨市找她，纸得交到她手里。”",
+  "A face at the upstairs window. “Nora rents with us. About the tray of type? Try the market first. Give her the slip yourself.”"
+ ],
+ "case.hush": [
+  "门边的牌子写着“夜班才回，请轻些”。我放下了手。",
+  "“Just off nights. Please be quiet.” I lower my hand."
+ ],
+ "case.net": [
+  "“有铺位也得先找我登记。那床叠好的被子？船还没回来，人家的铺不能算空。”",
+  "“See me before taking a bed. That folded blanket? His ship’s still out. The bunk is his.”"
+ ],
+ "case.knock": [
+  "屋里有人挪了把椅子。“您找哪一户？共用一个院子，可没人替邻居收私信。”",
+  "A chair scrapes inside. “Which household? We share a yard. Nobody takes a neighbour’s private post.”"
+ ],
+ "case.broth": [
+  "“一人一张票，谁捎回去我管不着。您要问那碗不放洋葱的，去酒馆找格蕾丝，她亲自盛的。”",
+  "“One ticket each. Where the soup goes afterwards is their affair. The bowl without onions? Ask Grace at the tavern. She served it.”"
+ ],
+ "case.ration": [
+  "最后一只蓝碗，给下午收工的船匠，还是给上夜班的护工？两边都能吃上饭，没领到汤的人得绕路买面包。",
+  "One blue bowl remains. Reserve it for the shipwright after work or for the night orderly. Whoever misses out will need to walk to the bread shop."
+ ],
+ "case.keep": [
+  "汤棚挂起了夜班的蓝牌。盖尔傍晚来取，梅格得去鱼盐铺买面包。",
+  "A blue tag goes up for the night nurse. Gail will collect it tonight. Meg must go to Fish & Salt for bread."
+ ],
+ "case.now": [
+  "“蓝碗给船匠梅格留着。她四点四十下工，领了汤就能回家。护工盖尔晚上得绕到鱼盐铺去买面包了。”",
+  "“It’s Meg’s bowl today. She finishes at the yard at 16:40. Gail will have to pick up bread at the salt shop before her night shift.”"
+ ],
+ "case.bowlg": [
+  "夜班的蓝碗洗净倒扣着。盖尔来过了。",
+  "The night bowl is upside down and clean. Gail has collected it."
+ ],
+ "case.bowlm": [
+  "蓝碗已经还来，碗边还粘着一点木屑。",
+  "The bowl has come back. A shaving clings to the rim."
+ ],
+ "case.bowlwait": [
+  "锅边留着夜班的蓝牌。盖尔还没来领。",
+  "A night-shift tag by the stove. Gail has yet to collect her bowl."
+ ],
+ "common.street": [
+  "轮值官的街区图",
+  "Ward directory"
+ ],
+ "common.stride": [
+  "实地走访",
+  "Street visit"
+ ],
+ "common.people": [
+  "户",
+  "households"
+ ],
+ "common.ward": [
+  "人",
+  "residents"
+ ],
+ "common.shift": [
+  "当班",
+  "On duty"
+ ],
+ "common.food": [
+  "用餐",
+  "At table"
+ ],
+ "common.route": [
+  "沿街走到门口",
+  "Follow on foot"
+ ],
+ "common.selected": [
+  "已标在街图上。按 Q 转向，走到门口按 F。",
+  "Marked on your map. Press Q to turn and F at the door."
+ ],
+ "common.foot": [
+  "沿路走近，按 F 查看",
+  "Walk up and press F"
+ ],
+ "common.fast": [
+  "赶路",
+  "Travel"
+ ],
+ "common.arrive": [
+  "抵达",
+  "Arrive"
+ ],
+ "common.home": [
+  "已在门口",
+  "At the door"
+ ],
+ "common.choose": [
+  "点选门牌查看路径和抵达时刻。",
+  "Choose a door for the route and arrival time."
+ ],
+ "common.lead": [
+  "换班进度",
+  "Water rota"
+ ],
+ "common.old": [
+  "已记入手记",
+  "In journal"
+ ],
+ "common.done": [
+  "已核实",
+  "Checked"
+ ],
+ "common.pending": [
+  "还在等回话",
+  "Waiting"
+ ],
+ "common.closed": [
+  "已过期",
+  "Expired"
+ ],
+ "common.minutes": [
+  "分钟",
+  "min"
+ ],
+ "common.declare": [
+  "交班在即，先处理眼前的事。",
+  "There is a handover first. Take care of it before leaving."
+ ],
+ "common.view": [
+  "查看",
+  "Inspect"
+ ],
+ "common.post": [
+  "已登记，回到街上。",
+  "Recorded. Back on the street."
+ ],
+ "common.turn": [
+  "街坊回话",
+  "A neighbour’s reply"
+ ],
+ "common.reply": [
+  "问候",
+  "Talk"
+ ],
+ "common.journal": [
+  "换班 · 查看进度",
+  "Rota · Details"
+ ],
+ "common.other": [
+  "随手一问",
+  "A word in passing"
+ ],
+ "common.oclock": [
+  "告示上的班表估计，含在家当值的照护人。",
+  "Roster estimate. Includes carers on duty at home."
+ ],
+ "common.stood": [
+  "查看此处",
+  "Inspect here"
+ ],
+ "common.track": [
+  "去下一处",
+  "Next lead"
+ ],
+ "common.night": [
+  "夜深了。别敲私宅的门。",
+  "It is late. Leave private doors in peace."
+ ],
+ "common.waiting": [
+  "等到",
+  "Wait until"
+ ],
+ "common.minute": [
+  "耗时 1 分钟",
+  "Takes 1 min"
+ ],
+ "common.limited": [
+  "今日只收一次，晚九点封匣。",
+  "One filing today. Box closes at 21:00."
+ ],
+ "common.check": [
+  "手记  /  明早的水牌",
+  "Journal  /  Tomorrow’s turn"
+ ],
+ "common.day": [
+  "明早",
+  "Tomorrow"
+ ],
+ "common.signed": [
+  "两户给的同意条",
+  "Written agreements"
+ ],
+ "common.current": [
+  "所在街区",
+  "Current ward"
+ ],
+ "common.starter": [
+  "有空可去东街后巷看水牌。按 I 查街坊。",
+  "Optional · I for the water rota in East Street."
+ ],
+ "common.arrival": [
+  "走到门前了。按 F 查看。",
+  "At the door. Press F to inspect."
+ ],
+ "common.pinned": [
+  "按 Q 找路，到门前按 F",
+  "Q to turn, F at the door"
+ ],
+ "common.door": [
+  "一扇门",
+  "A doorway"
+ ],
+ "common.opt": [
+  "街坊来托 · 可选",
+  "Optional errand"
+ ],
+ "common.verify": [
+  "核对去向",
+  "Check progress"
+ ],
+ "common.mark": [
+  "查看门牌",
+  "At the door"
+ ],
+ "common.wait": [
+  "想等人？怀表可以加快时间。",
+  "Waiting for someone? Speed up the watch."
+ ],
+ "common.supper": [
+  "汤棚的蓝碗",
+  "The blue bowl"
+ ],
+ "common.receipt": [
+  "此处已记入手记。",
+  "Recorded in the journal."
+ ],
+ "common.pump": [
+  "明早的三张水牌",
+  "Three turns at the pump"
+ ],
+ "common.plain": [
+  "私人住处。访客请在门外等候。",
+  "Private residence. Please wait outside."
+ ],
+ "say.walk": [
+  "“我得赶着去接班，边走边说吧。找人先看门边的交班条，省得白跑。”",
+  "“I’m on my way to work. Check the shift card by the door first. It’ll save you a trip.”"
+ ],
+ "say.return": [
+  "“收工了。您要送公家的东西，就交回值房。我回家还得张罗晚饭。”",
+  "“Off duty now. Leave official papers at the desk. I’ve supper to see to.”"
+ ],
+ "say.eat": [
+  "“等我把这口咽下去。刚歇下，饭包还是热的，过一会儿我再接班。”",
+  "“Let me swallow. I’ve just sat down and my parcel’s still warm. I’m back on duty in a bit.”"
+ ],
+ "say.pears": [
+  "“我替酒馆捎两只梨。路上多站一会儿，掌柜就得自己张罗午饭了。”",
+  "“Two pears for the tavern. If I dawdle the keeper will have to get lunch ready alone.”"
+ ],
+ "say.cover": [
+  "“有人托我看着摊。您说的那封信我没碰过，您得问邮差。”",
+  "“I’m watching the stall for someone. I never touched the letter. Ask the postman.”"
+ ],
+ "say.water": [
+  "“轮到我的木牌了。请让个地方，后头还有人排着呢。”",
+  "“My tag is up. A little room, please. There’s a queue behind me.”"
+ ],
+ "say.latewater": [
+  "“下午才有人接手看孩子。我现在才腾出手来。”",
+  "“Someone took over with the child this afternoon. I’ve only just got free.”"
+ ],
+ "say.linen": [
+  "“那块床单是给隔壁晾的。哪家窗下挂的衣服，可未必就是谁家的。”",
+  "“I’m hanging that sheet for a neighbour. Don’t assume clothes belong to the house under them.”"
+ ],
+ "say.supper": [
+  "“把这一顿捎上，今晚就不用在炉前守着了。”",
+  "“If I take supper home I won’t have to stand over a stove tonight.”"
+ ],
+ "say.paper": [
+  "“下了工替楼上捎一份印样。我只拿封好的，没看过里面。”",
+  "“Collecting a proof for someone upstairs after work. I take it sealed. Never seen inside.”"
+ ],
+ "say.post": [
+  "“看封条，先生。这一趟得照邮局写的时辰走。”",
+  "“Look at the seal, sir. I have to keep to the time on the docket.”"
+ ],
+ "say.bus": [
+  "“十一点的厂车。我得赶上它，要不就少一班钱。”",
+  "“Factory cart at eleven. If I miss it I lose a shift.”"
+ ],
+ "say.soup": [
+  "“汤要趁热送到码头。等我把碗拿回来再说。”",
+  "“The soup has to reach the pier hot. We’ll talk when I bring the bowl back.”"
+ ],
+ "say.wood": [
+  "“听着像敲门？我们用木槌收榫，隔两条街听也像。先问清那人站在哪儿。”",
+  "“Like a knock? We tap the joints home with a mallet. Sounds the same two streets away. Ask where your witness stood.”"
+ ],
+ "say.cook": [
+  "“谁来端碗我认得。那碗汤最后进了谁的肚子，您得去问端碗的人。”",
+  "“I recognise the hands that took a bowl. Who ate the soup? Ask the one who carried it.”"
+ ],
+ "say.river": [
+  "“鱼得先过秤才让带走。哪个人走了哪条巷子，我没留意。”",
+  "“We weigh the fish before anyone takes it away. I don’t keep track of which lane they go down.”"
+ ],
+ "say.wash": [
+  "“别挪水牌。要是换时候，得先把排前排后的都问过。”",
+  "“Leave those tags be. Ask the people on either side before you swap a turn.”"
+ ],
+ "say.church": [
+  "“赫尔曼午后接班。您要交信，先把口封好。我能转交，可不能替他作答。”",
+  "“Hermann takes over after noon. Seal any letter first. I can pass it on, but I can’t answer for him.”"
+ ],
+ "say.shift": [
+  "“我这双手还腾不开。您把来意写下来，等我下了工，好坐下细看。”",
+  "“My hands are full. Write down what you need and I can give it a proper look after work.”"
+ ],
+ "say.nurse": [
+  "“夜班才下。白天楼上拉着帘子，是我在补觉。”",
+  "“Just off nights. When the curtains are drawn upstairs in daylight, that’s me catching up on sleep.”"
+ ],
+ "say.cloth": [
+  "“只看针脚，能猜出是手缝还是机缝。要认人还早。”",
+  "“The stitches can tell me hand or machine. They can’t tell me the name.”"
+ ],
+ "case.handoff": [
+  "楼里有人在忙家务。要换水牌得问原来领牌的那一个人。",
+  "Someone is busy with chores. Only the person who collected the water tag can agree to a change."
+ ],
+ "case.fast": [
+  "已到门前，屋内情形得敲门才知道。",
+  "At the door. Knock to find out more."
+ ],
+ "case.registered": [
+  "东街的水牌已换好。手记里留着三户人的答复。",
+  "The rota is filed. I have the three households’ replies in my journal."
+ ],
+ "case.safe": [
+  "她接手看孩子，外婆去水柱。今天没有人需要让九岁的孩子留下看家。",
+  "She stayed with the little one. Grandmother went to the pump. The nine-year-old did not have to stay behind."
+ ],
+ "case.hold": [
+  "蓝牌还在，盖尔要到傍晚才来。",
+  "The tag is still here. Gail comes in the evening."
+ ],
+ "case.bowlclosed": [
+  "锅已经收了，明天早班再来吧。",
+  "The pot has been put away. Try the morning shift."
+ ],
+ "case.leave": [
+  "“楼里有人在补觉。您找贝尔家请拉下面那枚铃。楼上合租户用上面那枚。”",
+  "“Someone’s sleeping. The lower bell is for the Bells. Tenants upstairs use the upper one.”"
+ ],
+ "case.family": [
+  "“三号那栋屋子，邮差拿的是正门的回执。后面那扇只卸煤，隔墙看不到签字。”",
+  "“At No. 3 the postman gets a receipt at the front. The back hatch is for coal. You can’t see a signature through that wall.”"
+ ],
+ "case.next": [
+  "要问明天的水牌，可以找四号的外婆。",
+  "For tomorrow’s water rota, ask Grandmother at No. 4."
+ ],
+ "common.atDoor": [
+  "已到达  ·  F 查看    /    I 街区图",
+  "Here   ·   F Inspect    /    I Directory"
+ ],
+ "common.note": [
+  "夹在水牌后的便条，落款是后巷四号的外婆",
+  "A note tucked behind the rota, signed by the grandmother at No. 4"
+ ],
+ "act.takeNote": [
+  "接下便条，替四号问问邻居",
+  "Take the note and ask around for No. 4"
+ ],
+ "act.confirmProxy": [
+  "确认缺签交件，放弃明早换班",
+  "Confirm incomplete filing and forfeit the swap"
+ ],
+ "case.peek": [
+  "水柱旁钉着三张小木牌，上面写的是三户人家明早提水的时辰。四号的外婆把一张对折的便条压在第一块下面。明早家里有人等她照看，她想请值房问问另外两户，能不能换一次顺序。",
+  "Three wooden tags at the pump show tomorrow’s turns. The grandmother from No. 4 has tucked a note under the first one. Someone at home will need her in the morning. She wants the duty clerk to ask the other two households to swap for one day."
+ ],
+ "case.household": [
+  "刚才敲过门的那户人家和隔壁是两家。要换水牌，得去问领这块牌的人。",
+  "The people next door cannot answer for this household. Ask the person whose name is on the water tag."
+ ],
+ "act.message": [
+  "留张便条，问谁能替海员答到",
+  "Leave a note about a sailor’s roll call"
+ ],
+ "act.collect": [
+  "查一查寄宿屋有没有回话",
+  "Check for a reply from the lodgings"
+ ],
+ "case.outgoing": [
+  "“给我的？午市前我得去卖鲜鱼，路过网房，替您把话带给桑德斯太太。十二点半以后，到她门口取回条。”",
+  "“For me? I sell fish at market. The Net Loft is on my way. I’ll put your question to Mrs Sanders. Check her window after half past twelve.”"
+ ],
+ "case.tomorrow": [
+  "门边有个夹信的木框。我把问题折好，照板上写的，明天 12:25 有人去网房送便条。12:30 后去网房寄宿屋的窗口取回条。",
+  "I tuck my question under the clip. The next delivery to the Net Loft is at 12:25 tomorrow. Check the lodging window after 12:30."
+ ],
+ "case.envelope": [
+  "我问的是，“船还没靠岸，寄宿屋能替人答到吗？”这张便条没有写任何住客的姓名。",
+  "I asked if the lodging keeper may answer a roll call for someone still at sea. I left the names of the lodgers out."
+ ],
+ "case.notyet": [
+  "便条还在十六号，正午过后才有人捎来。问的是一条规矩，不必打听住客的名字。",
+  "The note is still at No. 16. Someone will bring it after noon. All I asked for was the rule, no names."
+ ],
+ "case.ontheway": [
+  "已经有人捎过来了。桑德斯太太还没写完，请等到十二点半再来。",
+  "The note is here. Mrs Sanders is still writing. Come back at 12:30."
+ ],
+ "case.collected": [
+  "窗口压着我的便条。桑德斯太太在背面写道，“船还在海上，我能替水手保留床位，不能替他答到。听见两声敲门，最多说明有人催我开门。”",
+  "My note is under the window weight. Mrs Sanders has written on the back, “I can keep a bed for a sailor at sea. I can’t answer roll for him. Two knocks only tell me somebody wants the door opened.”"
+ ],
+ "case.caution": [
+  "维尔手记　床位记录和本人出面是两件事。东街三号的回执，也得核对究竟是谁签的。",
+  "Vale’s note   A reserved bed does not prove a sailor was home. At No. 3 East Street, too, I need to know who signed the receipt."
+ ],
+ "case.print": [
+  "小窗上贴着一页印样。“交回铅字，请当面取退盘单。”右下角印着分拣窗的地址。没有盖印的单子，诺拉拿什么向账房申辩？",
+  "A proof at the hatch reads “Return a tray and collect your slip in person.” The sorting window address is printed below. Without a stamped slip, how can Nora dispute the deduction?"
+ ],
+ "case.salt": [
+  "店门上挂着两幅画，一条鱼，一把钥匙。钥匙的箭头绕过东墙，指向外面的木梯。楼上的客人夜里回来，不必敲醒店家。",
+  "The shop sign shows a fish and a key. An arrow by the key points round the east wall to an outside staircase. Guests can come home at night without waking the shopkeeper."
+ ],
+ "case.boat": [
+  "“木料一卸就知道有船来了。您说的那声回答？两座仓库挡在中间，从这儿连谁站在码头上都看不清。”",
+  "“I know a ship’s in when they start unloading timber. An answer, you say? There are two warehouses in the way. I couldn’t tell you who was on the quay.”"
+ ],
+ "case.row": [
+  "门开了。“我们俩都在船厂，梅格早去十分钟。我看见她的围裙还挂着，也不能说她没出门。她有两条。”",
+  "The door opens. “We both work at the yard. Meg leaves ten minutes before I do. That apron on the hook? She’s got two.”"
+ ],
+ "case.loft": [
+  "“肯捎一张问事的条子。别写人家的姓名。要问寄宿规矩，就去网房找桑德斯太太。”",
+  "“I’ll carry a note. Keep the lodgers’ names off it. For house rules, ask Mrs Sanders at the Net Loft.”"
+ ],
+ "case.rowempty": [
+  "围裙搭在门边，屋里没人应声。木牌上写着，堤后船厂，四点四十和四点五十先后收工。",
+  "Aprons hang in the porch. No one answers. A board gives the two finishing times at the yard, 16:40 and 16:50."
+ ],
+ "say.carry": [
+  "“喏，十六号的信夹空了。等桑德斯太太写好，十二点半您来窗口看。”",
+  "“The clip at No. 16 is empty. Check the window at 12:30, once Mrs Sanders has written her reply.”"
+ ],
+ "say.first": [
+  "“今儿我头一个打水。里奥肯在家看孩子，我才敢把六点二十接过来。您听，缝纫机都还没开。”",
+  "“First at the pump today. I could take 06:20 because Leo stayed with the little one. Listen, the sewing machines haven’t started.”"
+ ],
+ "say.middle": [
+  "“赫斯特。六点四十，没错。我还有空把这桶水送回七号，再赶长桌那班活。”",
+  "“Hurst, 06:40. That’s right. Plenty of time to take this home to No. 7 and get to the bench.”"
+ ],
+ "say.last": [
+  "“六点五十。女儿刚醒过来，接手哄孩子了。您替我多走几步，倒让我赶上给一家人做早饭了。”",
+  "“06:50. My daughter’s awake and minding the little one. Thanks to your trouble I’ve time to make breakfast for everyone.”"
+ ],
+ "say.soupMeg": [
+  "“我从船厂过来。锅边有只给我留的蓝碗，今天倒不用跑鱼盐铺了。”",
+  "“Just off at the yard. They kept the blue bowl for me. Saves me the walk to the salt shop.”"
+ ],
+ "say.soupGail": [
+  "“我叫盖尔。去值夜前先吃口热的，今晚就能少跑两条街。”",
+  "“I’m Gail. Hot soup before my night shift saves me a two-street detour.”"
+ ],
+ "say.bread": [
+  "“蓝碗给别人了。我上鱼盐铺买个面包，一样能填饱肚子，就是得绕点路。”",
+  "“The blue bowl went to someone else. A loaf from the salt shop will fill me up just as well. It’s a bit of a detour.”"
+ ],
+ "case.rowmeg": [
+  "“门口那件是我的。要找弗雷德，他在堤后的木料堆边干活，比我晚十分钟收工。您别把我俩都算作不在家呀。”",
+  "“That’s my apron. Fred works by the timber behind the quay. He finishes ten minutes after me. Don’t put both of us down as absent.”"
+ ],
+ "case.noteTarget": [
+  "十六号的便条  ·  去网房窗口问答复",
+  "Note from No. 16   ·   Ask at the Net Loft"
+ ],
+ "case.noteReturn": [
+  "十六号已留条。下一步去网房寄宿屋的窗口，十二点半领取回条。",
+  "A note was left at No. 16. The reply will be at the Net Loft window at half past twelve."
+ ]
+}

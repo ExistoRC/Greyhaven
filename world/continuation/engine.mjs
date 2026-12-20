@@ -37,6 +37,10 @@ export function start(seed, copy={}) {
   const s = {seed:structuredClone(seed),day:4,time:dawn,ending:'',history:[],journal:[],
     ink:seed.ink,salt:0,tickets:1,help:0,checks:0,seen:0,ward:false,
     papers:{},post:{},arrivals:[],done:{},accepted:false,examined:false,meeting:false,site:false,saved:false}
+  if (seed.study) {
+    s.stay={wave:!!seed.study.wave,load:seed.study.load??0,nights:0}
+    if(s.stay.wave)note(s,'旅行箱里留着逆潮拓图。若有人调换纸背的字，回客房闩门比对。被水声盖住的字仍然看不到。')
+  }
   const lost = Object.entries({lin:'林',nora:'诺拉',otto:'奥托'}).filter(([id])=>seed.lost?.[id]>0)
   if (lost.length) note(s,'旧账未销。'+lost.map(([id,name])=>name+'少了'+seed.lost[id]+'便士').join('，')+'。')
   note(s,(delivery[seed.delivery] || delivery.unknown)+(seed.secret?'维尔知道那个旧名，也答应过保密。':'旧名一栏空着。')+
@@ -51,6 +55,9 @@ function menu(s) {
   const last = s.day === 30
   const add = (id,label,hint,props={})=> options.push({id,label,hint,...props})
   if (s.time === dawn) {
+    if (s.stay?.wave && s.stay.load<4 && disruption(s)==='字迹被替换' && !last &&
+        (!s.done.compareTide || s.done.compareTide < 4+round(s)*3))
+      add('compareTide','回客房闩门，用逆潮拓图辨字','本轮只可核对一次。负荷增加一层，仅得线索，正午前仍可赴约。',{until:'10:20'})
     add('observe','贴近纸背，辨认压痕',disruption(s)?disruption(s)+'。只能试读，不宜当作证据。':'只得线索，不能拿去当证物。还赶得上正午封袋。',{until:'10:20'})
     if (!last) {
       add('serve','去救济桌做半天工','得一张饭票，错过午前一切约见和邮袋。',{until:'13:20',gain:1})
@@ -58,6 +65,8 @@ function menu(s) {
         add('ink','落笔，把救济车提早一班',s.salt?'会招来第二道呼吸。'+(s.ward?'护工可以拉住你。':'继续追听可致死。')+'维尔将拒绝再写。得一张饭票。':'会惊动纸下的东西，干扰下次观测。赶在正午前领一张饭票。',{until:'10:20',ink:true,gain:1})
     }
   }
+  if(!last && s.stay?.load>0)
+    add('sealRubbing','回黛尔旅店，封存拓图后就寝','放弃今天余下的约见。负荷减轻一层，已经招来的水声仍在。',{result:'维尔闩好客房，把拓图压进铅匣。负荷减轻一层。'+calendar[s.day].lapse})
   if (!last && !s.ward) {
     const pay = !(s.seed.aid || s.help || s.done.bench)
     if (!pay || s.tickets) add('shelter','送求助条，等教区派陪护','明早收到答复才有人保护。耽误今天的差事。',{ticket:pay,result:'求助条已经送到教区。奥珀尔还要亲自找到愿意来的人。'})
@@ -95,6 +104,10 @@ function shortShift(s, a) {
       s.seen = s.day
       note(s,'纸背所见，尚待实查。'+calendar[s.day].trace)
     }
+  } else if(a.id==='compareTide'){
+    s.stay.load++
+    s.seen=s.day
+    note(s,'把旧拓压在纸下，挤进来的字浮上了墨面。这条线索还要亲自核实。'+calendar[s.day].trace)
   } else if (a.ink) {
     s.ink--
     s.salt++
@@ -132,6 +145,11 @@ export function step(state,actionId,copy={}) {
   if (s.day === 30) {
     s.ending = adjudicate(s)
   } else {
+    if(s.stay){
+      if(a.id==='sealRubbing')s.stay.load--
+      s.stay.nights++
+      s.stay.early=a.id==='sealRubbing'
+    }
     s.day++
     s.time = dawn
     morningMail(s)
@@ -155,6 +173,10 @@ export function present(s,copy={}) {
     {label:'纸背',value:s.ward?'陪护在场':disruption(s)||'可辨'},
     {label:'已抵港',value:s.arrivals.map(id=>guests[id][0]).join('、') || '尚无人抵港'}
   ]
+  if(s.stay){
+    stats.push({label:'黛尔旅店',value:s.stay.nights?(s.stay.early?'20:30–07:20':'22:00–07:20'):'今晚歇在二楼客房'})
+    if(s.stay.wave||s.stay.load)stats.push({label:'神性负荷',value:s.stay.load+'/4'+(s.stay.wave?' · 逆潮拓图':'')})
+  }
   return {day,date:date(day),time,title:title || page.title || base.title,scene,question:ending?'':page.question || base.question,
     actions:ending?[]:menu(s).map(action),stats,journal:[...s.journal],ending,route:s.seed.route,
     offers:ending?[]:tasks(s).map(a=>({id:a.id,title:a.title,text:a.text,action:action(a)}))}

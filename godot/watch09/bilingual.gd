@@ -32,6 +32,16 @@ func _ready()->void:
 		english=false
 		push_error("English display pack unavailable")
 		return
+	var night=JSON.parse_string(FileAccess.get_file_as_string("res://../localization/lamplight-en.json"))
+	if night is Dictionary:table.merge(night,false)
+	var ward=JSON.parse_string(FileAccess.get_file_as_string("res://../localization/wards-en.json"))
+	if ward is Dictionary:table.merge(ward,true)
+	# The street UI selects its own language. Event receipts and replies in
+	# the general journal reuse the exact same bilingual source strings.
+	var doors=JSON.parse_string(FileAccess.get_file_as_string("res://../world/wards/text.json"))
+	if doors is Dictionary:
+		for pair in doors.values():
+			if pair is Array and pair.size()==2 and not table.has(pair[0]):table[pair[0]]=pair[1]
 	words=table
 	english_resource.locale="en"
 	var spec:=RegEx.create_from_string("%(?:[0-9.]*)([sdf])|\\{\\w+\\}")
@@ -39,6 +49,11 @@ func _ready()->void:
 		var key:String=entry
 		var val:String=words[key]
 		english_resource.add_message(key,val)
+		# Two consecutive string fields in the route have no delimiter. The
+		# translation needs the entire direction, not the first character.
+		if key.begins_with("%s%s  ·  %d 米"):
+			key=key.replace("%s%s","%s")
+			val=val.replace("%s%s","%s")
 		var argspec:=spec.search_all(key)
 		if not argspec.is_empty():
 			var fmt:="^"

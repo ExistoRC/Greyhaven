@@ -42,7 +42,7 @@ func check_paths():
 	verify(town.get_child_count()>250,"incomplete scene")
 	var survey_start:=Time.get_ticks_usec()
 	var free:={}
-	for x in range(-81,87):
+	for x in range(-81,100):
 		for z in range(-100,74):
 			if town.can_walk(Vector2(x,z)):free[Vector2i(x,z)]=true
 	print("TOWN 09 FOOTPRINT ",free.size()," walkable 1m samples, ",(Time.get_ticks_usec()-survey_start)/1000.,"ms")

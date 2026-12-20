@@ -21,7 +21,7 @@ func build(kit):
 	_boat(g.at(-21,-118,.27),1.5,true)
 	_boat(g.at(51,-96,.15),1.19,true)
 	_beacon(g.at(12,-142))
-	for p in [Vector2(-60,-77),Vector2(-30,-70),Vector2(34,-76),Vector2(49,-78)]:
+	for p in [Vector2(-60,-77),Vector2(-50,-70),Vector2(34,-76),Vector2(49,-78)]:
 		_crane(g.at(p.x,p.y,PI*.72 if p.x>0 else -PI*.57))
 	for pos in [[-64,-70],[-59,-72],[-49,-64],[-46,-61],[13,-61],[22,-63],[36,-69],[66,-60],[74,-57]]:
 		var p:=Vector3(pos[0],0,pos[1])
@@ -49,7 +49,7 @@ func _hills():
 		var angle:=rng.randf_range(-1.91,1.89)
 		var x:=sin(angle)*rng.randf_range(76.,91.)
 		var z:=cos(angle)*rng.randf_range(77.,90.)
-		if Geometry2D.is_point_in_polygon(Vector2(x,z),town.boundary):continue
+		if Geometry2D.is_point_in_polygon(Vector2(x,z),town.boundary) or (x>72. and z<6. and z> -42.):continue
 		var a:Transform3D=g.at(x,z)
 		g.ball(a,Vector3(0,-4.6,0),Vector3(14.,9.67,14.),"465842",11)
 		_fir(a,Vector3(0,-.18,0),rng.randf_range(6.2,13.))

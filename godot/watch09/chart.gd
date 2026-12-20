@@ -12,7 +12,13 @@ var names:Dictionary
 var next_key:String
 var history:Array
 var focus:=""
+var restricted:=Rect2()
+var lodging_labels:Dictionary={}
 signal chose(id:String)
+signal rest_at(id:String)
+
+func room_tag(key:String)->Rect2:
+	return Rect2(label_point(key)+Vector2(-66,-46 if key=="market" else 20),Vector2(132,26))
 
 func plot(p:Vector2)->Vector2:
 	return Vector2(406,364)+p*3.13
@@ -24,7 +30,8 @@ func label_point(key:String)->Vector2:
 	var p:=plot(coordinate(key))
 	match key:
 		"counter":return p+Vector2(167,13)
-		"post","desk":return p+Vector2(68,-16 if key=="post" else 13)
+		"post":return p+Vector2(-73,-20) if restricted.has_area() else p+Vector2(68,-16)
+		"desk":return p+Vector2(68,13)
 		"hall","chapel":return p+Vector2(-70,-4 if key=="hall" else 13)
 		"gate":return p+Vector2(84,-4)
 		"alley":return p+Vector2(96,0)
@@ -75,6 +82,29 @@ func _draw() -> void:
 		draw_circle(p,4,color)
 		draw_rect(Rect2(q-Vector2(51,16),Vector2(102,32)),Color("385050") if focus==key else Color("112425"))
 		draw_string(font,Vector2(q.x-51,q.y+7),tr(names[key]),HORIZONTAL_ALIGNMENT_CENTER,102,14,color)
+	for key in lodging_labels:
+		var r:=room_tag(key)
+		var colour:=Color("ffdf9a") if focus=="room_"+key else Color("95d5c8")
+		if key=="market":
+			var foot:=plot(Vector2(-3,-20.))
+			var edge:=Vector2(foot.x,r.end.y)
+			draw_line(foot,edge,colour,1.6)
+			draw_circle(foot,5.5,Color("102a28"))
+			draw_circle(foot,3.6,colour)
+		draw_rect(r,Color("315854") if focus=="room_"+key else Color("123332"))
+		draw_rect(Rect2(r.position,Vector2(3,26)),colour)
+		draw_string(font,r.position+Vector2(4,18),tr(lodging_labels[key]),HORIZONTAL_ALIGNMENT_CENTER,126,14,colour)
+	if restricted.has_area():
+		var area:=Rect2(plot(restricted.position),restricted.size*3.13)
+		var tint:=Color("ffac6e")
+		draw_rect(area,Color("a5362ccc"))
+		draw_rect(area,tint,false,1.6)
+		for i in 5:
+			draw_line(area.position+Vector2(1,i*7+8),area.position+Vector2(area.size.x-1,i*7+2),tint,1.6)
+		var pin:=area.get_center()
+		draw_line(pin,pin+Vector2(37,-44),tint,1.6)
+		draw_rect(Rect2(pin+Vector2(36,-58),Vector2(116,27)),Color("52251e"))
+		draw_string(font,pin+Vector2(36,-39),tr("侧院禁区"),HORIZONTAL_ALIGNMENT_CENTER,116,15,tint)
 	var me:=plot(feet)
 	var dir:=Vector2(0,-1).rotated(-heading)
 	draw_circle(me,8.,Color("133438"))
@@ -89,6 +119,13 @@ func _draw() -> void:
 func _gui_input(e:InputEvent)->void:
 	if e is InputEventMouseMotion or e is InputEventMouseButton:
 		focus=""
+		for key in lodging_labels:
+			if room_tag(key).has_point(e.position):
+				focus="room_"+key
+				mouse_default_cursor_shape=CURSOR_POINTING_HAND
+				queue_redraw()
+				if e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT:rest_at.emit(key)
+				return
 		for k in names:
 			if Rect2(label_point(k)-Vector2(54,18),Vector2(108,36)).has_point(e.position) or e.position.distance_to(plot(coordinate(k)))<10.:
 				focus=k

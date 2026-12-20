@@ -166,6 +166,12 @@ func show_page(page:String)->void:
 		if n==reply:continue
 		body.remove_child(n)
 		n.queue_free()
+	if page in g.wards.PAGES:
+		g.wards.page(g,self)
+		return
+	if page in g.lodgings.BUSINESS:
+		g.lodgings.page(g,self)
+		return
 	match page:
 		"boot","offline","menu":start(page)
 		"film":return
@@ -233,7 +239,7 @@ func start(page:String)->void:
 	label("灰港 · 第十三声钟",140,210,880,103,72,PAPER,false,true)
 	var trial:String={"hall":"市政厅","works":"工厂侧门","cape":"鸦嘴岬"}.get(g.site_trial,"北堤" if g.tide_trial else "")
 	if g.shift_id:trial="三日会商 "+g.shift_id
-	label(trial+"试走     /     独立存档" if trial else ("第四版 · 谁替谁出面" if g.study==4 else "第一卷     /     档案馆轮值官"),146,325,800,57,28,GOLD)
+	label(trial+"试走     /     独立存档" if trial else ("灯下手记  ·  住处与夜访" if d.has("lamp") else "第四版 · 谁替谁出面" if g.study==4 else "第一卷     /     档案馆轮值官"),146,325,800,57,28,GOLD)
 	if page=="menu":
 		if g.study==4:btn("SubQ API key" if g.language.english else "SubQ 密钥设置",644,718,320,g.access.enter,false,50,19)
 		var fresh:bool=int(d.revision)==0 and d.turn==0
@@ -281,6 +287,7 @@ func hud()->void:
 	prompt=btn("F   观察",44,814,293,g.observe,true,47,19)
 	btn("E   交谈",347,814,118,g.contact,false,47,18)
 	mail_button=btn("",474,814,156,g.open.bind("agency"),true,47,18)
+	if d.has("lamp") and d.turn<7:btn("N   住处",638,814,116,g.open.bind("lodgings"),false,47,18)
 	if d.has("margin"):
 		margin_button=btn("",762,814,165,g.open.bind("margin"),false,47,18)
 		refresh_margin()
@@ -298,13 +305,22 @@ func task()->String:
 	if d.has("council") and d.turn==6:
 		if d.council.open:return "U    查看三人的会商提议"
 		if d.council.active and d.council.eligible:return "U 接济单    /    B 寄出请柬"
+	if d.get("lamp",{}).get("plan") and d.turn>=2 and d.turn<7:return "Q    "+d.lamp.plan.title
 	if not d.turn:
 		if d.marks.size()<3:return "验看案头来信    ·    %d / 3"%d.marks.size()
 		if d.tail.stage<4:return "C 立即等副联    /    也可跟随诺亚"
 		if not d.inferred:return "B    翻开未定稿，比对交接记录"
 		if not d.order:return "B    翻开未定稿，斟酌投递时刻"
 		return "B 等邮局封袋    /    可去东街旁观"
+	if d.turn==1 and d.deadline.kind!="receipt" and d.where=="east" and g.field.people.get("noah",{}).get("story",false):
+		return "Q 找诺亚  ·  E 商量送信  /  B 等候"
 	if d.turn==1:return "B    候邮局送来投递回执" if d.deadline.kind=="receipt" else "B 等至 "+d.expectedDelivery+"    /    可去东街旁观"
+	if g.has_appointment():
+		var who:String="诺亚" if d.visit.actorId=="noah" else "玛莎"
+		return "%s前   ·   %s在%s等你"%[d.visitDeadline,who,g.NAMES[d.visit.place]]
+	if d.has("lamp") and d.lamp.filed:
+		if d.turn==6:return "B  等到点名前    /    仍可调查"
+		return "N  去住处休息    /    仍可调查"
 	var lead:Dictionary=d.get("guide",{})
 	if lead.get("id",""):
 		return ("Q 对准 · E " if d.where==lead.place else "M "+g.NAMES[lead.place]+" · ")+lead.action
@@ -320,7 +336,8 @@ func tick()->void:
 	refresh_mail_button()
 	watch_button.text="C   怀表    ×%d"%g.pace
 	pointer.text="Tab  显示指针" if g.looking else "Tab  恢复转向"
-	location.text="%s     /     %s     ·     %02d:%02d:%02d"%[g.cape.district(g),"10 月 %d 日"%(29+int(ms/86400000)) if ms<259200000 else "11 月 1 日",int(ms/3600000)%24,int(ms/60000)%60,int(ms/1000)%60]
+	if field.winded and Input.is_key_pressed(KEY_SHIFT):pointer.text="疲惫    N 休息"
+	location.text="%s     /     %s     ·     %02d:%02d:%02d"%[g.wards.neighbourhood(g),"10 月 %d 日"%(29+int(ms/86400000)) if ms<259200000 else "11 月 1 日",int(ms/3600000)%24,int(ms/60000)%60,int(ms/1000)%60]
 	goal.text=task()
 	var p:Vector2=g.bearing()
 	marker.hide()
@@ -331,7 +348,7 @@ func tick()->void:
 		var dir:="前方" if absf(a)<.36 else ("身后" if absf(a)>2.48 else ("左侧" if a>0 else "右侧"))
 		if delta.length()>3. or (d.marks.size()==3 and d.tail.stage<4 and not field.tail_ready()):
 			route.text="%s%s  ·  %d 米      Q 指路    /    WASD 漫步"%["路口  " if p!=g.point_at() else "",dir,roundi(delta.length())]
-		var pos:=Vector3(p.x,field.town.ground(p.x,p.y)+(1.03 if g.in_reach() else 2.25),p.y)
+		var pos:=Vector3(p.x,field.town.floor_at(p)+(1.03 if g.in_reach() else 2.25),p.y)
 		if not field.cam.is_position_behind(pos) and delta.length()>.45:
 			var xy:Vector2=field.cam.unproject_position(pos)
 			marker.position=xy-Vector2(23,23)
@@ -339,7 +356,7 @@ func tick()->void:
 	var target:Dictionary=field.target_info()
 	tag.visible=not target.is_empty()
 	if tag.visible:
-		tag.text=target.name+"   /   "+target.job
+		tag.text=target.name if target.name==target.job else target.name+"   /   "+target.job
 		tag.position=Vector2(clampf(target.screen.x-178,16.,1068.),clampf(target.screen.y-45,145.,654.))
 		marker.visible=marker.visible and target.id!="noah"
 	prompt.text="F   验看托马斯的信" if g.in_reach() else ("F   此处已勘查" if field.zone() in d.inspected else "F   勘查"+g.cape.district(g))
@@ -349,6 +366,7 @@ func tick()->void:
 	g.tide.paint(g,self)
 	g.works.paint(g,self)
 	g.cape.paint(g,self)
+	g.wards.display(g,self)
 
 func letter_page()->void:
 	panel("致托马斯·里德的退信","市政档案馆     /     只验外封，切勿拆缄",68,1304)
@@ -411,12 +429,14 @@ func refresh_margin()->void:
 	if g.page=="margin":show_page("margin")
 	elif g.page=="" and is_instance_valid(margin_button):
 		margin_button.visible=not d.margin.closed or d.margin.edition>0
-		var fresh:=margin_page.has_news(d.margin)
+		# The side ledger stays available to curious players. Save its gold
+		# notification for the first receipt, when the courier lesson is over.
+		var fresh:bool=margin_page.has_news(d.margin) and (not d.has("lamp") or d.turn>=2)
 		margin_button.text="G   页边 · 新" if fresh else "G   页边"
 		margin_button.add_theme_color_override("font_color",GOLD if fresh else PAPER)
 	elif g.page=="book":
 		margin_warning.text=d.margin.get("warning","")
-		margin_warning.visible=not margin_warning.text.is_empty()
+		margin_warning.visible=not margin_warning.text.is_empty() and (not d.has("lamp") or d.turn>=2)
 
 func book()->void:
 	panel(d.title,"未定稿    /    三日共用余墨  %d 滴     ·     %s"%( [d.ink,d.time] ))
@@ -434,7 +454,7 @@ func book()->void:
 			return
 		label("「诺亚将在下午四点，敲响东街三号的门环。」",328,263,780,89,28,GOLD,false,true)
 		label("玛莎十一点要赶厂车。提前投递，或许能见到她。可里德家要是应了门，会招来什么？\n\n《未定稿》能改投递的时辰。门后的人肯不肯收信，谁也替她作不了主。",329,362,767,174,22)
-		btn("改为上午十点    /    2 分钟 · 耗墨一滴",329,564,774,g.send.bind({"type":"advance","choice":0}),true).disabled=not d.canRewrite
+		btn("改为上午十点    /    2 分钟 · 耗墨一滴",329,564,774,g.send.bind({"type":"advance","choice":0})).disabled=not d.canRewrite
 		btn("仍留作下午四点    /    合书搁笔",329,630,774,g.send.bind({"type":"advance","choice":1}))
 		label("邮局 09:41 准时封袋——若要动笔改写，须赶在钟声落下之前。",329,707,752,35,18,GREY)
 		return
@@ -447,9 +467,12 @@ func book()->void:
 		btn("先展街图看看",329,613,773,g.open.bind("map"))
 		return
 	label(d.description,329,254,770,128)
-	label("落笔定案后，时辰将行至  "+d.deadline.time,329,391,767,42,19,SEA)
+	var keep_day:bool=d.has("lamp") and d.turn in [2.,5.,6.]
+	label(("交卷后仍可行动    ·    下次交接  " if keep_day else "落笔定案后，时辰将行至  ")+d.deadline.time,329,391,767,42,19,SEA)
 	var lead:Dictionary=d.get("guide",{})
-	if lead.get("id",""):
+	if g.has_appointment():
+		btn(task(),329,437,774,g.back if d.visit.local else choose.bind(d.visit.place),false,40,18)
+	elif lead.get("id",""):
 		var instruction:String=(lead.action+"    ·    Q 指路，走近按 E" if d.where==lead.place else "去"+g.NAMES[lead.place]+"，"+lead.action)
 		if d.turn>=6:instruction="点名前最后机会    /    "+instruction
 		btn(instruction,329,437,774,follow_lead,true,40,18)
@@ -460,18 +483,26 @@ func book()->void:
 			label("津贴共 39 便士，每人 3 便士。请核算领款份数。",329,478,767,45,19)
 			var n:=input(329,527,212,"填入份数")
 			n.max_length=3
-			btn("提交账目核验",555,527,265 if d.has("guide") else 548,func():g.send({"type":"ledger","shares":int(n.text)}),not lead.get("id",""))
+			btn("提交账目核验",555,527,265 if d.has("guide") else 548,func():decide(0,int(n.text)))
 			if d.has("guide"):btn("查看核准回执" if d.official else "查档 · Savant（可选）",834,527,268,g.open.bind("archive"),false,50,18)
 		else:btn("返回档案馆核账",329,516,774,g.open.bind("map"),true)
-		btn("暂且搁置这笔账",329,591,774,g.send.bind({"type":"advance","choice":1}))
+		btn("暂且搁置这笔账",329,591,774,decide.bind(1))
 	elif d.turn==7 and d.where!="desk":btn("返回档案馆主持纪念点名",329,530,774,g.open.bind("map"),true)
 	else:
 		for i in d.choices.size():
 			var known:bool=d.turn==4 and d.get("guide",{}).get("nameKnown",false)
 			var skip_ink:bool=d.turn==4 and (known or not d.ink)
 			var words:String="已知旧名，无须提前解封" if known and i==0 else d.choices[i]
-			btn(words,329,484+i*64,773,g.send.bind({"type":"advance","choice":i}),i==(1 if skip_ink else 0)).disabled=skip_ink and i==0
+			btn(words,329,484+i*64,773,decide.bind(i)).disabled=skip_ink and i==0
 	label("  ·  ".join(d.clues),329,662,787,58,18,GREY)
+
+func decide(index:int,shares:=-1)->void:
+	if d.has("lamp") and d.turn in [2.,5.,6.]:
+		var request:={"turn":int(d.turn),"choice":index}
+		if shares>=0:request.shares=shares
+		g.lodgings.go(g,"file",request)
+	elif shares>=0:g.send({"type":"ledger","shares":shares})
+	else:g.send({"type":"advance","choice":index})
 
 func follow_lead()->void:
 	g.works.pinned=false
@@ -492,6 +523,11 @@ func map()->void:
 	chart.aim=g.point_at()
 	chart.heading=g.field.cam.rotation.y
 	chart.names=g.NAMES.duplicate()
+	if d.has("lamp") and d.turn<7:
+		chart.lodging_labels={"market":"◇  黛尔旅店","desk":"◇  值宿室","chapel":"◇  收容舍"}
+		chart.rest_at.connect(func(key:String):g.lodgings.mapped(g,key))
+	if d.get("yard",{}).get("active",false) and not d.yard.permit:
+		chart.restricted=g.yard.bounds
 	if d.has("cape"):
 		chart.names.merge(Chart.WALK_NAMES)
 		if g.cape.active(g) and g.cape.pinned:
@@ -502,10 +538,19 @@ func map()->void:
 	chart.history=d.traces
 	chart.chose.connect(choose)
 	body.add_child(chart)
-	label("此刻身处    /    "+g.cape.district(g),979,275,326,58,22,SEA)
-	label(g.cape.objective(g) if g.cape.active(g) and g.cape.pinned else g.works.objective(g) if g.works.active(g) and g.works.pinned else g.tide.objective(g) if g.tide.pinned and g.tide.active(g) else task(),979,340,334,96,23,GOLD)
-	label("金圈是目的地。选地名可赶路。\n\n六号泵站和救生所只标步行路线。按 L 追查蓝线，Q 转向。" if g.cape.active(g) else "青针是你面朝的方向，金圈是要去的地方，虚线是你见过的行迹。\n\n点选地名，再确认赶路。跨区用一分钟。步行时，钟表照走。",979,451,314,230,19,GREY)
-	btn("登高俯瞰灰港    T",979,706,303,g.open.bind("overlook"),true)
+	if g.wards.enabled(g):
+		btn("I    "+g.wards.text(g,"common.street"),979,245,303,g.wards.directory.bind(g),true,44,18)
+	label("此刻身处    /    "+g.wards.neighbourhood(g),979,296,326,40,20,SEA)
+	label(g.wards.text(g,g.wards.pin) if g.wards.pin else g.cape.objective(g) if g.cape.active(g) and g.cape.pinned else g.works.objective(g) if g.works.active(g) and g.works.pinned else g.tide.objective(g) if g.tide.pinned and g.tide.active(g) else task(),979,340,334,96,23,GOLD)
+	if chart.restricted.has_area():
+		label("斜纹区有看守。可去分拣窗登记，借阅用六分钟。\n\n点地名确认赶路。跨街用一分钟。",979,450,319,163,19,GREY)
+		btn("去分拣窗登记",979,631,303,choose.bind("counter"),false,47,18)
+	else:
+		label("金圈是目的地。选地名可赶路。\n\n六号泵站和救生所只标步行路线。按 L 追查蓝线，Q 转向。" if g.cape.active(g) else "青针是你面朝的方向，金圈是要去的地方，虚线是你见过的行迹。\n\n点选地名，再确认赶路。跨区用一分钟。步行时，钟表照走。",979,451,314,230,19,GREY)
+	if d.has("lamp") and d.turn<7:
+		btn("住处与休息    N",979,690,303,g.open.bind("lodgings"),false,41,18)
+		btn("登高俯瞰灰港    T",979,740,303,g.open.bind("overlook"),false,41,18)
+	else:btn("登高俯瞰灰港    T",979,706,303,g.open.bind("overlook"),true)
 
 func choose(key:String)->void:
 	if key in ["pump","rescue"]:
@@ -526,7 +571,8 @@ func travel()->void:
 
 func journal()->void:
 	panel("维尔的手记","埃德蒙·维尔    /    神秘学者 · 市政档案馆借调轮值官",194,1052)
-	label(task(),239,251,951,49,23,GOLD)
+	label(task(),239,251,683 if d.has("lamp") else 951,49,23,GOLD)
+	if d.has("lamp"):btn("人物与计划",945,251,248,g.open.bind("people"),false,45,19)
 	var last:int=maxi(0,int((d.events.size()-1)/5))
 	g.notes_page=clampi(g.notes_page,0,last)
 	for i in 5:
@@ -538,6 +584,9 @@ func journal()->void:
 	btn("前页旧记",240,717,174,turn_note.bind(1)).disabled=g.notes_page>=last
 	btn("后页新记",427,717,174,turn_note.bind(-1)).disabled=g.notes_page==0
 	btn("值房来函   R",615,717,193,g.open.bind("agency"))
+	if g.wards.enabled(g):
+		if d.ward.asked:btn(g.wards.text(g,"common.journal"),819,717,175,g.wards.book.bind(g),true,50,16)
+		else:btn("I   "+g.wards.text(g,"common.street"),819,717,175,g.wards.directory.bind(g),false,50,16)
 	btn("未定稿   B",1004,717,195,g.book,true)
 
 func turn_note(dir:int)->void:
@@ -560,7 +609,10 @@ func pause(page:String)->void:
 		btn("且慢，仍续此卷",328,596,772,g.back)
 		return
 	panel("怀表停摆","暂歇    /    案卷进度已存于本机")
-	label("WASD 漫步　 Shift 疾行　 鼠标环顾　 Q 指路　 Tab 显隐指针\nF 验看　 E 搭话　 J 手记　 M 街图　 T 俯瞰　 B 未定稿\nC 怀表　 G 页边　 R 来函　 L 蓝线　 Ctrl 蹲行\n\n可跟随诺亚，也可拨表静候副联。阅读时正常走时。暂停、拨表与序章放映期间怀表停摆。",328,253,777,200,20,GREY)
+	var controls:="WASD 漫步　 Shift 疾行　 鼠标环顾　 Q 指路　 Tab 显隐指针\nF 验看　 E 搭话　 J 手记　 M 街图　 T 俯瞰　 B 未定稿\nC 怀表　 G 页边　 R 来函　 L 蓝线　 Ctrl 蹲行"
+	var help:="可跟随诺亚，也可拨表静候副联。阅读时正常走时。暂停、拨表与序章放映期间怀表停摆。"
+	if d.has("lamp"):help="N 选择住处，回房后可点家具或按 1–8。整理手记停表，研究与睡眠计时。\n侧院先在分拣窗登记。警戒线前按 Y 去登记，按 X 确认潜入。"
+	label(controls+"\n\n"+help,328,253,777,211,19,GREY)
 	btn("继续查访",328,488,379 if d.has("saves") else 777,g.back,true)
 	if d.has("saves"):btn("保存与读档",722,488,383,g.saves.enter.bind(g),true)
 	btn("重温序章 · 少了一声的长铃",328,550,379,g.play_film.bind(0))
@@ -632,9 +684,9 @@ func refresh_mail_button()->void:
 	if echoes().any(unread_echo):hint="新回音"
 	elif echoes().any(actionable):hint="回音可办"
 	mail_button.visible=pending>0 or not hint.is_empty()
-	mail_button.size.x=228 if pending and hint else 156
+	mail_button.size.x=228 if pending and hint and not d.has("lamp") else 156
 	var title:="R   来函 · %d"%pending if pending else "R"
-	mail_button.text=title+"   "+hint if hint else title
+	mail_button.text=("R   来函与回音" if d.has("lamp") and pending and hint else title+"   "+hint if hint else title)
 
 func start_mail()->void:
 	mail_id=""
@@ -692,9 +744,11 @@ func mail()->void:
 		btn("赶往"+place+"，当面办理",328,587,777,choose.bind(where),true)
 	elif item.actions:
 		var w:int=777 if item.actions.size()==1 else 381
+		if item.actions.any(func(a):return a.id=="sponsor"):
+			label("今天只有一个联名申复席。替此人签字后，其他人今天无法再请你联名。",329,516,775,64,18,GOLD)
 		for n in item.actions.size():
 			var action:Dictionary=item.actions[n]
-			btn(action.label+"   /   1 分钟",328+n*396,587,w,g.send.bind({"type":"agency","id":item.id,"action":action.id}),n==0)
+			btn(action.label+"   /   1 分钟",328+n*396,587,w,g.send.bind({"type":"agency","id":item.id,"action":action.id}),n==0 and action.id!="sponsor")
 	rect(328,666,777,1,Color("4f655d"))
 	label("%d    /    %d"%[index+1,items.size()],598,696,244,50,20,GREY,true)
 	btn("上一条" if reading_echoes else "上一封",328,696,178,read_mail.bind(items[index-1].id)).disabled=index==0
@@ -751,8 +805,9 @@ func talk()->void:
 	var rows:=VBoxContainer.new()
 	scroll.add_child(rows)
 	for row in actions:
-		var primary:bool=row[1].get("text","")!="" and row[1].get("text","")==d.get("guide",{}).get("option","")
-		var b:=btn(row[0],0,0,944,g.send.bind(row[1]),primary,47,19)
+		var asked:bool=row[1].type=="talk" and d.chat.any(func(entry):return entry.get("id")==p.id and entry.get("q")==row[1].text)
+		var b:=btn(("已问    ·    " if asked else "")+row[0],0,0,944,g.send.bind(row[1]),false,47,19)
+		if asked:b.add_theme_color_override("font_color",GREY)
 		body.remove_child(b)
 		rows.add_child(b)
 		b.custom_minimum_size=Vector2(940,47)
@@ -772,7 +827,7 @@ func reply_status()->void:
 	var ai:Dictionary=d.get("ai",{})
 	var online:bool=ai.get("enabled",false)
 	var pending:String=ai.get("pending","")
-	reply.placeholder_text="自由发问    /    "+("经 SubQ 回应，请勿输入隐私" if online else "本地回应")
+	reply.placeholder_text="自由发问    /    "+("经 SubQ 回应，请勿输入隐私" if online else "本地仅能辨认部分问法，可用上方问句")
 	if g.busy and g.sent.get("free",false) and g.sent.id==g.talking:
 		reply_line.text="对方在斟酌你的话……"
 	elif pending==g.talking:
@@ -792,6 +847,9 @@ func ask(text:String)->void:
 	if text.strip_edges():g.send({"type":"talk","free":true,"id":g.talking,"text":text,"lang":"zh-Hans"})
 
 func report()->void:
+	if d.has("lamp") and d.turn==7 and g.sent.get("type","") in ["wait","chime","pulse","advance"]:
+		g.lodgings.handover(g,self)
+		return
 	var title:String={"letter":"封蜡底下，有人在等他回信","search":g.NAMES[d.where],"advance":"落笔已定 · 墨迹凝干","case":"走访所得","ledger":"账上多出的那一份"}.get(g.sent.get("type",""),"片刻见闻")
 	if g.sent.get("type")=="wait":title={"seal":"封袋钟落 · 邮袋已封","knock":"东街三号 · 门环响了三下","receipt":"邮局回执送达"}.get(g.sent.until,title)
 	panel(title,"轮值手记    /    "+d.time)
@@ -832,6 +890,7 @@ func credits()->void:
 			if d.score.route=="echo":
 				clue="尚缺："+"、".join(why) if why else "证据之外，还缺本人愿意开口的信任。试着保护他的姓名。"
 			label(clue,329,369,772,99,20,SEA)
+			if d.has("receipts"):btn("翻看三日人物回条",329,469,765,g.lodgings.history.bind(g))
 		if g.site_trial=="" and not g.tide_trial:
 			btn("翻到下一页    ·    未定稿     /     第四日至三十日",329,598,765,g.month_enter,true,60,22)
 		btn("读取检查点",578,680,245,g.saves.enter.bind(g),true)

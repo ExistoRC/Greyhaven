@@ -120,13 +120,14 @@ func _event(data:Dictionary)->int:
 	var snap:={"now":data.get("nowMs",0),"order":data.get("order",""),"signed":data.get("contacts",0),
 		"blocked":data.get("yard",{}).get("blocked",false),"salt":flags.get("salt",0),
 		"joint":flags.get("joint",false),"yielded":flags.get("yielded",false),"choice":data.get("cape",{}).get("choice",""),
-		"delivered":data.get("yard",{}).get("delivered",false)}
+		"delivered":data.get("yard",{}).get("delivered",false),"amber":data.get("lamp",{}).get("prompt")!=null}
 	var old:=previous
 	previous=snap
 	# Loading a saved state establishes a baseline. No backlog of missed rewards.
 	if old.is_empty() or snap.now<old.now:return 0
 	if not old.yielded and snap.yielded or snap.salt>old.salt and snap.salt>=2:return 24
 	if not old.blocked and snap.blocked:return 22
+	if not old.amber and snap.amber:return 23
 	if snap.salt>old.salt:return 23
 	if not old.order and snap.order=="early":return 6
 	if snap.signed>old.signed or not old.joint and snap.joint or not old.choice and snap.choice or not old.delivered and snap.delivered:return 21
@@ -137,6 +138,10 @@ func _track(g)->int:
 	if g.page=="film" and is_instance_valid(g.film):return 7+int(g.film.part)
 	var d:Dictionary=g.data
 	if d.get("route",[]):return LAST_TRACK.get(d.get("score",{}).get("route",""),14)
+	var room:String=d.get("lamp",{}).get("room","")
+	if room:
+		if g.page in ["study","dream"]:return 5
+		return 1 if room=="duty" else 16 if room=="shelter" else 15
 	if g.page=="cape":return 20
 	if g.page in ["talk","works","tide"]:return 9
 	if d.get("turn",0)==7:return 11
@@ -162,6 +167,7 @@ func _gain(g,dt:float)->void:
 	var duck:=1.
 	if accent.playing:duck=.105
 	elif g.page in ["talk","tide","works","copy","notes","report"]:duck=.55
+	elif g.data.get("lamp",{}).get("room",""):duck=.48
 	elif current==4 and g.field.crouched:duck=.19
 	if quiet>0.:duck=0.
 	for i in beds.size():

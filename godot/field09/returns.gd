@@ -27,6 +27,51 @@ var metres:=0.
 var walk_blend:=0.
 var phase:=0.
 var lit:=false
+var boundary_art:Node3D
+
+# Brass studs and painted slats lie flush with the street. They add no
+# invisible collision and leave both cover corridors and the patrol clear.
+func mark_bounds(r:Rect2,font:Font)->void:
+	if boundary_art:return
+	boundary_art=Node3D.new()
+	add_child(boundary_art)
+	var kit:=Fabric.new(boundary_art)
+	var a:=r.position
+	var b:=r.end
+	for edge in [[a,Vector2(b.x,a.y)],[b,Vector2(a.x,b.y)],[Vector2(b.x,a.y),b]]:
+		var u:Vector2=edge[0]
+		var v:Vector2=edge[1]
+		var length:=v.distance_to(u)
+		var count:=ceili(length/.51)
+		for i in count:
+			var p:=u.lerp(v,(i+.5)/count)
+			var t:=Transform3D(Basis(Vector3.UP,PI*.5 if u.x==v.x else 0.),Vector3(p.x,town.ground(p.x,p.y)+.034,p.y))
+			kit.box(t,Vector3.ZERO,Vector3(length/count+.001,.014,.21),"55211c",4)
+			kit.box(t,Vector3(0,.009,0),Vector3(length/count*.53,.009,.208),"ffe2a2" if i%2==0 else "dd632f",9,Vector3(0,.24,0))
+			kit.box(t,Vector3(0,.01,.15),Vector3(length/count,.012,.035),BRASS,7)
+	for pos in [Vector3(a.x+1.06,0,b.y-.55),Vector3(a.x+1.06,PI,a.y+.55),Vector3(a.x+.09,PI*.5,21.45)]:
+		var t:=Transform3D(Basis(Vector3.UP,pos.y),Vector3(pos.x,town.ground(pos.x,pos.z)+2.12,pos.z))
+		if pos.y!=PI*.5:
+			kit.box(t,Vector3(0,.478,-.04),Vector3(2.22,.075,.092),IRON,7)
+			kit.box(t,Vector3(-.53,.69,-.04),Vector3(1.22,.048,.048),BRASS,7,Vector3(0,0,-.36))
+			kit.box(t,Vector3(.53,.69,-.04),Vector3(1.22,.048,.048),BRASS,7,Vector3(0,0,.36))
+		kit.box(t,Vector3.ZERO,Vector3(1.62,.76,.07),"3e241a",4)
+		kit.box(t,Vector3(0,0,.04),Vector3(1.56,.70,.018),"eab870",7)
+		kit.box(t,Vector3(0,0,.053),Vector3(1.51,.65,.014),"81281c",4)
+		kit.box(t,Vector3(0,.42,0),Vector3(1.75,.074,.28),IRON,7)
+		kit.box(t,Vector3(0,.38,.083),Vector3(.48,.05,.075),"ffca71",9)
+		for pair in [["禁止入内",.092,.0046],["分拣侧院  ·  先登记",-.161,.0023]]:
+			var caption:=Label3D.new()
+			caption.font=font
+			caption.font_size=48
+			caption.outline_size=4
+			caption.text=pair[0]
+			caption.modulate=Color("fff2cb")
+			caption.pixel_size=pair[2]
+			caption.transform=t.translated_local(Vector3(0,pair[1],.066))
+			caption.visibility_range_end=38
+			boundary_art.add_child(caption)
+	kit.commit()
 
 func build(street)->void:
 	if town:return

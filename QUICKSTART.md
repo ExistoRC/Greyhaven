@@ -1,5 +1,15 @@
 # Greyhaven · The Thirteenth Bell
 
+## Three Wards · 三街灯火 · 0.11.0
+
+[Three Wards guide](THREE-WARDS.md) · [三街灯火试玩指引](THREE-WARDS.md)
+
+**I** opens the ward directory in the three-day case. Choose a door and walk with **Q**, or take the timed journey. Press **F** when you arrive.
+
+三日调查中，按 **I** 选门牌，再按 **Q** 指路或选择按路程赶路。到门前按 **F**。
+
+See [RUN.md](RUN.md) for setup and [THREE-WARDS.md](THREE-WARDS.md) for test commands. 安装与测试见这两份说明。
+
 **Spoiler-free controls · English and Simplified Chinese**
 
 Choose **English.cmd** or **Chinese.cmd**. Press **F2** at the main menu to change the language without starting a new case. **Play.cmd** follows the system language on first use.

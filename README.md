@@ -1,5 +1,15 @@
 # Greyhaven · The Thirteenth Bell
 
+## Three Wards · 三街灯火 · 0.11.0
+
+[Three Wards guide](THREE-WARDS.md) · [三街灯火试玩指引](THREE-WARDS.md)
+
+**I** opens the ward directory in the three-day case. Choose a door and walk with **Q**, or take the timed journey. Press **F** when you arrive.
+
+三日调查中，按 **I** 选门牌，再按 **Q** 指路或选择按路程赶路。到门前按 **F**。
+
+See [RUN.md](RUN.md) for setup and [THREE-WARDS.md](THREE-WARDS.md) for test commands. 安装与测试见这两份说明。
+
 Copyright © 2026 Manflux万象漫流 · [License map](LICENSE.md) · [Third-party credits](THIRD_PARTY.md)
 
 **Two licensing scopes.** The [standalone social simulation database and toolkit](social-core/) and the backend logic identified in the license map are available under [Apache-2.0](LICENSES/Apache-2.0.txt). All rights reserved in the occult systems, art, lore, characters, story and other first-party material outside that scope. You may build, test and play the original demo locally for evaluation.

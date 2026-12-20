@@ -46,7 +46,7 @@ func _block(id:int,lot:Array):
 		var facing:String=SHOP[(id+side)%SHOP.size()]
 		_front(front,width,high,floors,key,bldg,facing,id,side)
 		g.box(front,Vector3(0,high+.04,.161),Vector3(width+.33,.19,.36),IRON,7)
-		if usage in ["pit","fisher","house","shop"] and side==0:
+		if usage in ["pit","fisher","house","shop"] and side==(1 if id==49 else 0):
 			_door(front,Vector3.ZERO,facing)
 			if usage=="shop":_store(front,-width*.278,facing,BOARDS[id%BOARDS.size()])
 		if usage in ["pit","fisher","shed","warehouse"]:
@@ -117,6 +117,7 @@ func _front(t:Transform3D,w:float,h:float,floors:int,place:String,base:String,pa
 		var x:float=(col+.5)*w/spans-w*.5
 		for row in floors:
 			var y:float=1.96+row*3.35
+			if id==23 and side==1 and row<2:continue # external gallery and second-floor doors
 			if row==0:
 				if absf(x)<(3.5 if place!="" else 2.32):continue
 				if side==0 and Plan.LOTS[id][6]=="shop" and x<0.:continue

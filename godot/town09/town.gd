@@ -88,8 +88,13 @@ func _footprint(p:Vector2,pad:float)->bool:
 		elif depth<=1.73+pad and absf(absf(v.x)-1.38)<=.08+pad:return false
 	return true
 
+func floor_at(p:Vector2)->float:
+	var lift:=0.
+	if Plan.on_stair(p):lift=clampf((Plan.stair_local(p).y+4.9)/5.4,0.,1.)*3.6
+	return ground(p.x,p.y)+lift
+
 func can_walk(p:Vector2)->bool:
-	if not _footprint(p,.32):return false
+	if Plan.rail(p) or not _footprint(p,.32):return false
 	var cell:=Vector2i(floori(p.x*.125),floori(p.y*.125))
 	if solids.has(cell):
 		for r in solids[cell]:
@@ -171,6 +176,7 @@ func build()->void:
 	preload("res://town09/bay.gd").new().build(kit)
 	preload("res://town09/life.gd").new().build(kit)
 	preload("res://town09/pumphouse.gd").new().build(kit)
+	preload("res://town09/wards.gd").new().build(kit)
 	kit.commit()
 	set_clock(clock_ms)
 	set_night(night)

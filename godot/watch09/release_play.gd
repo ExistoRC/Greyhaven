@@ -39,8 +39,29 @@ func choose(i:int)->bool:
 	if g.data.turn==6:await shot("invite")
 	if g.data.turn==7:await shot("doors")
 	if not press(g.data.choices[i]) or not await settle():return false
+	if g.page=="filed" and g.data.turn==5:
+		if not await retire():return false
+	if g.page=="filed" and g.data.turn==6:
+		if not press("原地等到 23:58") or not await settle():return false
+		if not check(g.page=="report" and g.data.turn==7,"Roll call handover"):return false
+		if not press("翻看三日人物回条") or not check(g.page=="people","Handover receipts"):return false
+		key(KEY_ESCAPE)
 	print("Turn ",g.data.turn," ",g.data.score.route," ",g.data.guide.missing)
 	return true
+
+func retire()->bool:
+	# Walking up to a witness can leave an unsent sub-cell movement. Let the
+	# service quote the journey from those feet before choosing the guest room.
+	if not press("去住处") or not await settle():return false
+	if not check(g.page=="lodgings" and g.wards.ready,"Travel quote"):return false
+	if not press("黛尔旅店") or not await settle():return false
+	if not check(g.page=="room" and g.data.lamp.overnight,"Cannot retire"):return false
+	key(KEY_3)
+	if not press("整理后睡到明早") or not press("继续") or not await settle():return false
+	if g.page=="dream":
+		if not press("让书页翻动") or not await settle():return false
+	if not check(g.page=="wake","Not awake"):return false
+	return press("离开住处") and await settle()
 
 func contact(id:String)->bool:
 	if not await street():return false
@@ -124,12 +145,29 @@ func run()->void:
 	if not press("查档") or not check(g.page=="archive","Archive permission"):return
 	await shot("archive")
 	if not press("返回手动") or not check(g.page=="book" and not g.data.official,"Optional archive return"):return
+	if g.has_appointment():
+		if not await street():return
+		var start:=Time.get_ticks_msec()
+		while g.field.target_id()!="martha":
+			key(KEY_Q)
+			await process_frame
+			if g.field.target_id()=="martha":break
+			g.field.move_vector(g.bearing()-g.field.feet,g.get_process_delta_time())
+			if not check(Time.get_ticks_msec()-start<7500,"Priority appointment "+str(g.field.feet)+" -> "+str(g.point_at())+" "+g.field.target_id()):return
+		key(KEY_E)
+		for option in g.ui.body.find_children("*","Button",true,false):
+			if option.text.contains("先听"):
+				option.pressed.emit()
+				break
+		if not await settle() or not check(g.data.visit.status=="heard","Listen"):return
 	if not await contact("lin"):return
 	if not await street():return
 	key(KEY_B)
 	for input in g.ui.body.get_children():
 		if input is LineEdit:input.text="13"
 	if not press("提交账目") or not await settle():return
+	if not check(g.data.turn==2 and g.data.lamp.filed,"Ledger must not skip the day"):return
+	if not await retire():return
 	if not check(g.data.turn==3,"Ledger"):return
 	if not await contact("hermann"):return
 	if not await contact("grace"):return
@@ -140,6 +178,9 @@ func run()->void:
 	if not await choose(0):return
 	
 	if not check(g.data.score.route=="private","Private roll call"):return
+	if not press("翻看三日人物回条") or not check(g.page=="people" and g.data.receipts.size()>=4,"Sealed receipts"):return
+	key(KEY_ESCAPE)
+	if not check(g.page=="credits","Sealed book is read only"):return
 	await shot("ending")
 	if "--continue-test" in args and not await load("res://watch09/month_play.gd").new().bridge(self,"private"):return
 	if not press("读取检查点"):return

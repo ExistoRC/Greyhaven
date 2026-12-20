@@ -1,5 +1,7 @@
 import {randomUUID} from 'node:crypto'
 import {formatTime,at} from './clock.mjs'
+import {validWards} from './wards/service.mjs'
+import {validLodging} from './lamplight.mjs'
 
 const titles=['落笔前','等投递前','核算工钱前','复查旧账前','查旧名前','处理证词前','发请柬前','主持点名前']
 const manual=['hand1','hand2','hand3']
@@ -23,7 +25,7 @@ export function bookshelf(db,stops){
      ![w.events,w.signed,w.traces,w.watch.marks,w.watch.sites,w.margin.rounds,w.margin.history,
        w.chat,w.verifiedBy,w.clock.done,w.people,w.act.log,w.watch.pos,w.offstage,w.changes].every(Array.isArray)||
      !w.people.length||!w.events.length||
-     w.watch.pos.length!==2||!w.watch.pos.every(Number.isFinite))throw Error('该页记录不完整。请换一个存档。')
+     w.watch.pos.length!==2||!w.watch.pos.every(Number.isFinite)||!validLodging(w)||!validWards(w))throw Error('该页记录不完整。请换一个存档。')
   return w
  }
  function write(slot,id,w){
@@ -38,7 +40,8 @@ export function bookshelf(db,stops){
    state.watch.at=w.clock.nowMs
   }
   if(state.watch.works)state.watch.works={...state.watch.works,start:undefined,feet:undefined}
-  store.run(slot,id,randomUUID(),label(id,w.turn),formatTime(w.clock.nowMs),state.where,w.turn,JSON.stringify(state))
+  const name=id==='rest'?'上次入睡前':id==='dawn'?'上次醒来时':label(id,w.turn)
+  store.run(slot,id,randomUUID(),name,formatTime(w.clock.nowMs),state.lamp?.room||state.where,w.turn,JSON.stringify(state))
  }
  return {
   all:slot=>entries.all(slot),
@@ -67,9 +70,14 @@ export function bookshelf(db,stops){
    if(m?.type==='bookmark')return write(slot,m.id,game)
    if(m?.type==='restart')return write(slot,'old',prior)
    if(prior.verdict)return
+   if(m?.type==='lodging'&&m.op==='sleep'){
+    if(!prior.lamp?.prompt)write(slot,'rest',prior)
+    if(!game.lamp?.prompt)write(slot,'dawn',game)
+   }
+   if(m?.type==='lodging'&&m.op==='file')write(slot,'phase'+prior.turn,prior)
    const decision=prior.turn!==game.turn||!!game.verdict||(!prior.order&&game.order)||
      (prior.turn===7&&m?.type==='advance')
-   if(decision&&!(prior.turn===0&&prior.order))write(slot,'phase'+prior.turn,prior)
+   if(decision&&!prior.pendingChapter&&!(prior.turn===0&&prior.order))write(slot,'phase'+prior.turn,prior)
    const held=!prior.watch.returns?.inside&&game.watch.returns?.inside
    if(held||m?.type==='council'||m?.type==='margin'||m?.type==='agency'||m?.type==='cape'&&['keeper','sister'].includes(m.op)||
       m?.type==='chime'&&!decision||game.margin.attention>prior.margin.attention||

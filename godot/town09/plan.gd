@@ -11,19 +11,19 @@ const LOTS=[
 	[-19,22,22,14,0,3,"hall"],[-19,51,22,24,0,3,"chapel"],
 	[19,22,28,14,0,2,"post"],[19,46,17,14,0,3,"desk"],
 	# Coal tram quay, smokehouse, bonded stores and chandlers' lane.
-	[-69,-43,9,12,-13,1,"shed"],[-30,-57,13,9,-16,2,"warehouse"],
+	[-69,-43,9,12,-13,1,"shed"],[-30,-58.6,13,9,-5,2,"warehouse"],
 	[-13,-59,13,8,11,1,"shed"],[5,-57,11,7,16,2,"shop"],
-	[17,-53,10,8,22,2,"shop"],[29,-49,10,9,25,3,"warehouse"],
+	[17,-53,10,8,22,2,"shop"],[29.4,-49,10,9,25,3,"warehouse"],
 	[42,-44,10,9,8,1,"shed"],[71,-61,9,7,13,2,"pit"],
 	# Old river cottages and traders along the west return.
 	[-71,-21,9,8,16,1,"pit"],[-61,-8,9,7,28,2,"pit"],
-	[-51,-6,9,7,10,1,"pit"],[-39,-13,6,9,-26,2,"pit"],
+	[-50.45,-6,9,7,10,1,"pit"],[-39,-13,6,9,-26,2,"pit"],
 	[-28,-12,6,7,-18,1,"pit"],[-23,-22,10,8,-12,2,"shop"],
 	[-10,-25,9,8,12,2,"shop"],[-6,-11,8,12,16,3,"shop"],
 	# Pear market and the terraced houses flanking East Street.
 	[9,-34,9,7,-24,2,"shop"],[28,-31,10,7,20,3,"shop"],
 	[46,-30,9,6,-13,2,"fisher"],[64,-29,9,5,0,1,"fisher"],
-	[49,-7,9,8,8,3,"house"],[63,-6,9,8,-14,2,"house"],
+	[49,-6.35,9,8,8,3,"house"],[63,-6,9,8,-14,2,"house"],
 	[49,12,12,9,-18,2,"house"],[61,10,8,7,26,2,"fisher"],
 	[59,24,11,8,22,2,"house"],[47,28,8,7,29,3,"shop"],
 	[32,9,10,10,10,1,"shed"],[19,8,12,9,-6,2,"shop"],
@@ -35,7 +35,13 @@ const LOTS=[
 	[37,47,8,7,-26,2,"house"],[47,42,8,7,-31,1,"house"],
 	# The west wharf keeps its working sheds. C7 is on the eastern cape.
 	[-54,-51,18,15,0,1,"warehouse"],[-57,-22,14,13,0,1,"shed"],
-	[67,-81,10,7,0,1,"pump"],[72,-69,8,6,6,1,"pit"]
+	[67,-81,10,7,0,1,"pump"],[72,-69,8,6,6,1,"pit"],
+	# Behind the quay. Leave the harbour sheds and public doors in service.
+	[-46,-79,8,7,-9,2,"fisher"],[-35,-82,10,8,1,2,"house"],
+	[-24,-81,9,8,7,3,"house"],[-14.5,-77,7,7,14,2,"fisher"],
+	# East wash court, the shipwright's upper flat and the sheet yard.
+	[88,-29.5,8,7,-95,2,"house"],[90,-18.5,9,8,-88,3,"house"],
+	[85,-7.8,8,8,-69,2,"fisher"]
 ]
 
 static func _line(points:Array)->PackedVector2Array:
@@ -44,12 +50,12 @@ static func _line(points:Array)->PackedVector2Array:
 	return result
 
 static func shore()->PackedVector2Array:
-	return _line([[-80,-36],[-77,-58],[-67,-65],[-67,-82],[-58,-87],[-54,-68],
-		[-39,-67],[-33,-73],[-25,-73],[-24,-66],[-10,-68],[-4.7,-73],[-4.7,-100],
+	return _line([[-80,-36],[-77,-58],[-67,-65],[-67,-82],[-58,-87],[-54,-81],
+		[-50,-86],[-39,-90],[-27,-89],[-11,-84],[-8,-78],[-9,-69],[-4.7,-73],[-4.7,-100],
 		[4.7,-100],[4.7,-73],[15,-68],[25,-67],[32,-83],[39,-80],[34,-65],
 		[43,-62],[46,-77],[55,-81],[60,-89],[69,-91],[77,-97],
-		[84,-91],[81,-75],[85,-65],[82,-51],[85,-39],[80,-23],
-		[79,-9],[75,3],[69,15],[66,32],[52,49],[40,57],[30,66],[4,70],
+		[84,-91],[81,-75],[85,-65],[82,-51],[85,-39],[93,-36],[97,-24],[96,-11],
+		[90,-2],[77,3],[69,15],[66,32],[52,49],[40,57],[30,66],[4,70],
 		[-9,68],[-18,73],[-34,70],[-50,62],[-63,48],[-69,34],[-65,17],
 		[-59,10],[-72,7],[-80,-9]])
 
@@ -84,7 +90,12 @@ static func routes()->Array[PackedVector2Array]:
 		[[39,-54],[45,-58],[46,-69],[49,-74],[56,-74],[65,-74],[75,-75],[75,-86],[67,-87]],
 		[[75,-75],[79,-66],[78,-52]],
 		[[69,-33],[78,-33]],
-		[[-2,-51],[-4.3,-52]]
+		[[-2,-51],[-4.3,-52]],
+		[[-43,-63],[-41,-71],[-33,-74],[-22,-73],[-13,-70],[-11,-65]],
+		[[-24,-65],[-26,-73.4]],
+		[[78,-33],[80,-28],[82,-21],[81,-17],[76,-17]],
+		[[81,-17],[79,-10],[73,-5]],
+		[[68,4],[61,5],[52,5],[43,4]]
 	]:lines.append(_line(points))
 	return lines
 const STOPS={
@@ -117,7 +128,23 @@ const DISTRICTS={
 	"inn":Rect2(-26.1,-49.5,14.2,12.95)
 }
 
+# Stairs along the east wall of the fishmonger. Unlike an interior warp,
+# the player can turn around at any tread and descend the same way.
+const STAIR_CENTRE=Vector2(-6,-11)
+const STAIR_YAW=16.*PI/180.
+static func stair_local(p:Vector2)->Vector2:
+	return (p-STAIR_CENTRE).rotated(STAIR_YAW)
+static func on_stair(p:Vector2)->bool:
+	if p.x< -4. or p.x>1. or p.y< -19. or p.y> -8.:return false
+	var v:=stair_local(p)
+	return v.x>4.33 and v.x<5.88 and v.y>= -4.9 and v.y<2.63
+static func rail(p:Vector2)->bool:
+	if p.x< -4. or p.x>1. or p.y< -19. or p.y> -8.:return false
+	var v:=stair_local(p)
+	return v.y>= -4.9 and v.y<=3.12 and v.x>4. and v.x<=6.4 and (v.y>=2.63 or v.x>=5.88 or v.x<=4.33)
+
 static func zone(p:Vector2)->String:
+	if on_stair(p):return "market"
 	for key in DISTRICTS:
 		if DISTRICTS[key].has_point(p):return key
 	return "street"

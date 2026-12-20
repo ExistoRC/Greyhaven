@@ -20,6 +20,7 @@ The following table grants Apache-2.0 for the listed computational portions, inc
 
 | Release paths | Included operations |
 | --- | --- |
+| `world/wards/routine.mjs`, `world/wards/service.mjs` | Time and distance calculations, the generic selection of active shifts and household availability, and validation of social state. The anonymous calendar and routing toolkit are in `social-core/`. |
 | `world/citizens.mjs`, `world/evolution.mjs`, `world/social.mjs`, `world/worldbook.mjs` | Population generation, traits, household or occupation assignments, contact selection, co-location, activity matching, rank changes, memory indexing, knowledge visibility, information propagation and context filtering |
 | `world/agency.mjs`, `world/desk-effects.mjs`, `world/consequences.mjs`, `world/council.mjs`, `world/deliberation.mjs`, `world/intent.mjs`, `world/duty-packet.mjs`, `world/schedule.mjs` | Duty queues, time windows, eligibility, pay and relief accounts, seat allocation, generic action selection and vote or evidence validation |
 | `world/service.mjs`, `world/town-service.mjs`, `world/bookmarks.mjs`, `world/simulation.mjs`, `world/town.mjs`, `world/continuation/service.mjs`, `world/continuation/bridge.mjs` | Database schema and queries, transactions, revisions, save and restore, branch isolation, handling of social state and transfer of the social ledger |

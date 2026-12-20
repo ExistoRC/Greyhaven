@@ -6,7 +6,10 @@ import {placeOf,record} from './evolution.mjs'
 const permitCost=6*MINUTE, rack=[33.88,17.3], last=at(15,30,1)
 const counter=[30,31.35], nora=[20.7,-19.1]
 const cover=[[34,23.1,1.8,1.3,2.1],[34.75,19.6,1.5,1.1,1.35],[33.25,16.5,.9,1.6,1.12]]
-const privateLane=([x,z])=>x>33&&x<37.45&&z>15.5&&z<28.5
+// West, north, east and south edges. The client paints and guards this
+// same rectangle, including approaches that do not pass the counter.
+const boundary=Object.freeze([33,15.5,37.45,28.5])
+const privateLane=([x,z])=>x>boundary[0]&&z>boundary[1]&&x<boundary[2]&&z<boundary[3]
 const dist=([x,z],[a,b])=>Math.hypot(x-a,z-b)
 const resident=(w,id)=>w.people.find(p=>p.id===id)
 const eligible=w=>w.margin?.edition===4&&w.margin.branch===w.work.branchId&&w.clock.branchId===w.work.branchId
@@ -52,7 +55,7 @@ function status(w,session){
  if(!eligible(w))return
  const y=w.watch.returns??{},now=w.clock.nowMs
  const valid=session?.branch===w.work.branchId?session:null
- return {active:open(w)&&!y.delivered,permit:!!y.permit,logged:!!y.logged,blocked:!!y.blocked,
+ return {active:open(w)&&!y.delivered,boundary,permit:!!y.permit,logged:!!y.logged,blocked:!!y.blocked,
   item:y.item??'',delivered:!!y.delivered,inside:!!y.inside,read:valid?.read??0,
   alert:Math.round(valid?.alert??0),cue:valid?.cue??'',desk:now<at(17,30)||now>=at(8,10,1)&&now<last,
   route:y.message??'',night:!light(now)}

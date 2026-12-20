@@ -19,6 +19,7 @@ const CROUCH_TIME = .22
 var cam := Camera3D.new()
 var town := Town.new()
 var courier := Round.new()
+var walkers=preload("res://field09/ward_walk.gd").new()
 var wardrobe = preload("res://field09/wardrobe.gd").new()
 var actors := {}
 var people := {}
@@ -28,6 +29,9 @@ var errands := {}
 var state := {}
 var feet := Vector2.ZERO
 var guard_feet: Vector2 = Vector2.INF
+# Thresholds are checked on every substep, including a diagonal slide.
+var entry_gate := Callable()
+var winded:=false
 var crouched := false
 var _crouch_blend := 0.
 var clock := 0.
@@ -83,7 +87,7 @@ func build() -> void:
 	warp("desk")
 
 func body_position() -> Vector3:
-	return Vector3(feet.x,town.ground(feet.x,feet.y),feet.y)
+	return Vector3(feet.x,town.floor_at(feet),feet.y)
 
 func zone() -> String:
 	return Plan.zone(feet)
@@ -129,13 +133,15 @@ func _clear(p: Vector2) -> bool:
 	if guard_feet.is_finite() and _body_blocks(p,guard_feet):return false
 	for id in near_ids:
 		if _body_blocks(p,positions[id]):return false
+	# One-use consent is consumed only when a crossing actually succeeds.
+	if entry_gate.is_valid() and not entry_gate.call(feet,p):return false
 	return true
 
 func move_vector(direction: Vector2, dt: float, running := false) -> void:
 	if knocking():return
 	if dt <= 0. or direction.is_zero_approx():return
 	var origin := zone()
-	var speed := 1.95 if crouched else (5.9 if running else 3.75)
+	var speed := 1.95 if crouched else (5.9 if running and not winded else 3.75)
 	var distance := speed*minf(dt,.24)
 	var steps := ceili(distance/.08)
 	var stride := direction.normalized()*distance/steps
@@ -276,6 +282,7 @@ func update_state(data: Dictionary) -> void:
 	var occupied := []
 	var locals := []
 	for p in data.get("people",[]):
+		if p.has("journey"):continue
 		if p.id == "noah" and courier.active():
 			people.noah = p
 		elif Plan.STOPS.has(p.get("place","")):
@@ -290,12 +297,13 @@ func update_state(data: Dictionary) -> void:
 		return delta>0 if delta else a.id<b.id)
 	for p in locals:_assign(p,occupied)
 	_errands()
+	walkers.attach(self,data)
 	for id in actors:actors[id].sync(state)
 	_stream()
 
 func _in_view(p: Vector2) -> bool:
 	if distant_view:return false
-	var center := Vector3(p.x,town.ground(p.x,p.y)+1.1,p.y)
+	var center := Vector3(p.x,town.floor_at(p)+1.1,p.y)
 	var local := cam.transform.affine_inverse()*center
 	if local.z >= 0.:return false
 	var fov := -local.z*tan(deg_to_rad(cam.fov*.5))
@@ -304,6 +312,7 @@ func _in_view(p: Vector2) -> bool:
 	return not town.occludes(feet,p)
 
 func _heading(id: String) -> float:
+	if walkers.legs.has(id):return walkers.direction(id,positions[id],feet,id==speaker or id==target)
 	if id == "noah" and courier.moving():return courier.heading
 	var p: Vector2 = positions[id]
 	if errands.has(id) and errands[id].moving:
@@ -318,7 +327,7 @@ func _heading(id: String) -> float:
 	return atan2(to.x,to.y)
 
 func _sole(p: Vector2) -> float:
-	var h := town.ground(p.x,p.y)
+	var h := town.floor_at(p)
 	var key := Plan.zone(p)
 	if Plan.PORTALS.has(key):
 		var portal: Array = Plan.PORTALS[key]
@@ -337,6 +346,8 @@ func _stream() -> void:
 			var cell := base+Vector2i(dx,dz)
 			if grid.has(cell):near_ids.append_array(grid[cell])
 	if courier.active() and positions.has("noah"):near_ids.append("noah")
+	for id in walkers.legs:
+		if positions[id].distance_squared_to(feet)<=DRAW_RADIUS*DRAW_RADIUS:near_ids.append(id)
 	for id in near_ids:
 		var p: Vector2 = positions[id]
 		var d := feet.distance_squared_to(p)
@@ -374,7 +385,8 @@ func _aimed() -> String:
 		if d > REACH or d < .25:continue
 		if id=="noah" and courier.active():
 			if courier.moving():continue
-		elif people[id].get("place","") != zone():continue
+		elif not walkers.legs.has(id) and people[id].get("place","") != zone():continue
+		if absf(town.floor_at(feet)-town.floor_at(p))>1.85:continue
 		var head: Vector3 = actors[id].position+Vector3.UP*1.48
 		var ray := head-cam.position
 		var facing := ray.normalized().dot(-cam.basis.z)
@@ -427,8 +439,8 @@ func tick(dt: float, rate:=1) -> void:
 		positions.noah = _courier_position()
 	_stream()
 	for id in actors:
-		var leg: Dictionary = errands.get(id,{})
-		var walking: bool = courier.moving() if id=="noah" else leg.get("moving",false)
+		var leg: Dictionary = walkers.legs.get(id,errands.get(id,{}))
+		var walking: bool = courier.moving() if id=="noah" and courier.active() else leg.get("moving",false)
 		var activity: String = "talk" if id==speaker else str(people[id].get("pose","wait"))
 		if id=="noah":actors[id].show_evidence(courier.stage if not walking else -1)
 		actors[id].perform(clock,dt,id==target or id==speaker,activity,_heading(id),walking,leg.get("distance",courier.metres))

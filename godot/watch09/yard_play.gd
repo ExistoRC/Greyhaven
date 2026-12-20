@@ -37,8 +37,15 @@ func run()->void:
 	if not check(g.yard.pinned and g.page=="" and g.data.yard.active,"Yard marker"):return
 	if not await go_to("counter"):return
 	if caught:
-		for p in [Vector2(36.65,31.35),Vector2(36.65,22.05)]:
+		for p in [Vector2(36.65,31.35),Vector2(36.65,28.7)]:
 			if not await walk_to(p):return
+		for i in 6:
+			g.field.move_vector(Vector2.UP,.21,true)
+			await process_frame
+		if not check(g.field.feet.y>=28.5 and g.yard.threshold.visible and not g.data.yard.inside and not g.data.yard.logged,"Stopped safely before crossing"):return
+		key(KEY_X)
+		g.field.set_crouched(false)
+		if not await walk_to(Vector2(36.65,22.05)):return
 		var end:=Time.get_ticks_msec()+24000
 		while not g.data.yard.blocked and Time.get_ticks_msec()<end:await process_frame
 		if not check(g.data.yard.blocked and g.data.where=="counter" and g.field.feet.distance_to(g.yard.COUNTER)<.2,"No escort back to the clerk"):return
@@ -51,6 +58,11 @@ func run()->void:
 	if not await walk_to(Vector2(33.52,31.35)):return
 	key(KEY_CTRL)
 	if not check(g.field.crouched,"Crouch"):return
+	if sneak:
+		if not await walk_to(Vector2(33.52,29.2)):return
+		if not check(g.yard.threshold.visible,"No warning outside the lane"):return
+		key(KEY_X)
+		if not check(g.yard.armed(),"No consent timeout"):return
 	for p in [Vector2(33.52,27.4),Vector2(33.52,18.9),Vector2(34.95,18.9),Vector2(34.95,17.3)]:
 		if not await walk_to(p):return
 		if not check(g.data.yard.inside,"Entry "+str(g.data.yard)):return

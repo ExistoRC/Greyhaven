@@ -12,13 +12,84 @@ var pinned:=false
 var hint:Label
 var street_buttons:Array[Button]=[]
 var in_lane:=false
+var bounds:=Rect2(33.,15.5,4.45,13.)
+var threshold:Button
+var registration:Button
+var warning:Label
+var armed_until:=0
+var restricted:=false
+var may_risk:=false
+
+func distance_to_line(p:Vector2)->float:
+	return p.distance_to(p.clamp(bounds.position,bounds.end))
+
+func armed()->bool:
+	return Time.get_ticks_msec()<armed_until
+
+func can_step(old:Vector2,p:Vector2)->bool:
+	if not restricted or not lane(p) or lane(old):return true
+	if may_risk and armed():
+		armed_until=0
+		return true
+	return false
+
+func crosses(a:Vector2,b:Vector2)->bool:
+	# A direct sightline can still be an illegal shortcut. The player must
+	# never need a trespass confirmation just to follow a street waypoint.
+	var prism:=AABB(Vector3(bounds.position.x,-1.,bounds.position.y),Vector3(bounds.size.x,2.,bounds.size.y))
+	return prism.intersects_segment(Vector3(a.x,0.,a.y),Vector3(b.x,0.,b.y))!=null
+
+func sign_up(g)->void:
+	if g.page or not g.focused or not restricted or not is_instance_valid(registration) or not registration.visible:return
+	armed_until=0
+	g.ui.choose("counter")
+
+func accept_risk(g)->void:
+	if g.page or not g.focused or not may_risk or inside(g) or distance_to_line(g.field.feet)>2.2:return
+	if not is_instance_valid(threshold) or not threshold.visible:return
+	armed_until=0 if armed() else Time.get_ticks_msec()+5000
+	if armed():
+		g.pace=1
+		g.field.set_crouched(true)
+		g.cue("tap")
+		if not g.looking:g.capture_mouse()
+
+func warn(g,ui,y:Dictionary)->void:
+	if not is_instance_valid(warning):return
+	var near:=distance_to_line(g.field.feet)
+	var show:bool=y.active and not inside(g) and near<4.75 and g.field.feet.x>=bounds.position.x-.20
+	warning.visible=show
+	registration.visible=show and not y.permit and near<=2.2
+	threshold.visible=registration.visible and not y.blocked
+	if not show:return
+	var colour:Color=ui.SEA if y.permit else Color("ffcb87")
+	warning.add_theme_color_override("font_color",colour)
+	if y.permit:
+		warning.text="✓    分拣侧院  ·  已登记借阅，可通行"
+	elif y.blocked:
+		warning.text="×    禁止再入  ·  须在分拣窗具名借阅"
+	elif armed():
+		warning.text="已确认潜入  ·  %d 秒内越线有效，离开后需重新确认"%ceili((armed_until-Time.get_ticks_msec())/1000.)
+	else:
+		warning.text="!    分拣侧院  ·  未经许可禁止入内，越线可能惊动看守"
+	if registration.visible:
+		registration.text="Y    去分拣窗登记" if y.desk else "Y    找到分拣窗  ·  已打烊"
+		registration.position.x=417 if threshold.visible else 558
+	if threshold.visible:
+		threshold.text="X    取消越线" if armed() else "X    确认潜入"
 
 func build(g)->void:
 	if not g.data.has("yard"):return
+	armed_until=0
+	if g.data.yard.has("boundary"):
+		var b:Array=g.data.yard.boundary
+		bounds=Rect2(b[0],b[1],b[2]-b[0],b[3]-b[1])
+	g.field.entry_gate=can_step
 	if not scene:
 		scene=RackScene.new()
 		g.field.add_child(scene)
 		scene.build(g.field.town)
+		scene.mark_bounds(bounds,g.ui.font)
 	pinned=g.data.yard.inside or (g.data.yard.active and g.data.yard.item!="")
 	g.field.set_crouched(false)
 	tick(g)
@@ -27,7 +98,7 @@ func nearby(g)->bool:
 	return scene!=null and g.active and g.data.get("yard",{}).get("active",false) and (g.data.yard.inside or g.field.feet.distance_to(CENTRE)<13.)
 
 func lane(p:Vector2)->bool:
-	return p.x>33. and p.x<37.45 and p.y>15.5 and p.y<28.5
+	return p.x>bounds.position.x and p.x<bounds.end.x and p.y>bounds.position.y and p.y<bounds.end.y
 
 func inside(g)->bool:
 	return nearby(g) and (g.data.yard.inside or lane(g.field.feet))
@@ -35,6 +106,11 @@ func inside(g)->bool:
 func tick(g)->void:
 	if not scene or not g.data.has("yard"):return
 	var y:Dictionary=g.data.yard
+	restricted=y.active and not y.permit
+	may_risk=restricted and not y.blocked
+	if g.page or not may_risk or distance_to_line(g.field.feet)>2.2:armed_until=0
+	if restricted and distance_to_line(g.field.feet)<4.75:g.pace=1
+	scene.boundary_art.visible=y.active
 	if not y.active:pinned=false
 	scene.visible=g.field.feet.distance_to(CENTRE)<42. or g.field.distant_view
 	scene.watch.visible=y.active
@@ -86,7 +162,7 @@ func goal(g)->Vector2:
 				return Vector2(33.52,29.55)
 			return Vector2(38.8,17.35)
 		return g.field.positions.get("nora",Vector2(19,-17))
-	if not y.permit and (y.blocked or (not inside(g) and p.x<33. and not at_counter(g))):return COUNTER
+	if not y.permit and (y.blocked or (not inside(g) and not armed())):return COUNTER
 	if p.y>28.5 and p.x<33.:return Vector2(33.52,30.)
 	# A person can just squeeze through between the high crate and the wall.
 	if p.y>19.1 and p.x<34. and p.x>=33.:return Vector2(33.52,18.9)
@@ -104,7 +180,7 @@ func observe(g)->bool:
 		if not y.item and at_rack(g):
 			if not g.looking:g.ui.notice("按 Tab 恢复转向，看向红绳字盘，按住 F 一秒半。",2.)
 		else:g.ui.notice("先离开侧院。" if y.item else "红绳在北头。按 Ctrl 蹲行，别让他听见。")
-	elif pinned and not y.permit and not y.item and at_counter(g):
+	elif not y.permit and not y.item and at_counter(g):
 		if y.desk:g.send({"type":"yard","op":"permit"})
 		else:g.ui.notice("分拣窗已经落锁，明早八点十分再来。")
 	else:return false
@@ -138,12 +214,18 @@ func hud(g,ui)->void:
 		if node is Button and node!=ui.prompt and node.text!="Ⅱ":street_buttons.append(node)
 	hint=ui.label("",44,191,530,44,18,ui.PAPER,true)
 	hint.add_theme_stylebox_override("normal",ui.box(Color("0c1c20df")))
+	warning=ui.label("",391,555,658,54,21,ui.GOLD,true)
+	warning.add_theme_stylebox_override("normal",ui.box(Color("201619f2"),Color("ee924e")))
+	registration=ui.btn("",417,615,324,sign_up.bind(g),false,46,18)
+	threshold=ui.btn("",751,615,272,accept_risk.bind(g),false,46,18)
+	threshold.add_theme_stylebox_override("normal",ui.box(Color("391d1df2"),Color("da7650")))
 
 func paint(g,ui)->void:
 	if not g.data.has("yard") or not is_instance_valid(hint):return
 	var y:Dictionary=g.data.yard
 	var low:bool=g.field.crouched
 	var within:=inside(g)
+	warn(g,ui,y)
 	if within or in_lane:
 		in_lane=within
 		for button in street_buttons:
@@ -171,7 +253,10 @@ func paint(g,ui)->void:
 		elif at_counter(g) and not y.item and not y.permit:
 			ui.prompt.text="F   具名借阅   ·   6 分钟" if y.desk else "明早 08:10 开窗"
 			text="登记留名，查正面" + ("    /    侧院禁止再入" if y.blocked else "    /    向东绕行，查背面")
-	elif y.active and ((at_counter(g) and not y.item) or (g.in_reach() and "number" in g.data.marks)):
+	elif y.active and at_counter(g) and not y.item and not y.permit:
+		ui.prompt.text="F   具名借阅   ·   6 分钟" if y.desk else "明早 08:10 开窗"
+		text="登记留名，查正面。未登记切勿进入侧院。"
+	elif y.active and (g.in_reach() and "number" in g.data.marks):
 		text="V    追查退件 413    ·    分拣窗与侧院"
 	elif y.active and y.item and at_nora(g):ui.prompt.text="F   递纸认字   ·   2 分钟"
 	hint.visible=not text.is_empty()

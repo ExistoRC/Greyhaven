@@ -35,7 +35,8 @@ func submit(g)->void:
 
 func describe(g,row:Dictionary)->String:
 	if not row:return ""
-	return "%s  ·  %s  ·  %s"%[row.title,row.time,g.NAMES.get(row.place,"街面")]
+	var room={"guest":"黛尔旅店二楼","shelter":"教区收容舍","duty":"档案馆值宿室"}
+	return "%s  ·  %s  ·  %s"%[row.title,row.time,room.get(row.place,g.NAMES.get(row.place,"街面"))]
 
 func received(g,ok:bool)->void:
 	pending={}
@@ -58,7 +59,7 @@ func page(g,ui)->void:
 	ui.btn("主线检查点",722,250,383,select.bind(g,1),tab==1,45,19)
 	var slots:={}
 	for row in g.data.get("saves",[]):slots[row.id]=row
-	var keys:=["hand1","hand2","hand3","risk","back","old"] if tab==0 else ["phase7","phase6","phase5","phase4","phase3","phase2","phase1","phase0"]
+	var keys:=["hand1","hand2","hand3","rest","dawn","risk","back","old"] if tab==0 else ["phase7","phase6","phase5","phase4","phase3","phase2","phase1","phase0"]
 	var can_save:bool=origin=="pause" and g.active and not g.yard.inside(g) and not g.data.route
 	var y:=307
 	for id in keys:
@@ -70,7 +71,7 @@ func page(g,ui)->void:
 			ui.btn("覆盖" if row else "保存",864,y,108,request.bind(g,"bookmark",id,row),not row,42,18)
 		if row:
 			ui.btn("读取",986,y,116,request.bind(g,"rewind",id,row),false,42,18)
-		y+=51 if tab else 63
+		y+=51
 	if y==307:ui.label("第一处留页会在投递时刻确定前出现。",328,366,767,70,21,ui.GREY)
 	var hint:="街景按 Esc 可手动保存。每个试玩入口单独保存。"
 	if tab:hint="选错可以重查。错过证人或邀约，优先回到「复查旧账前」或「发请柬前」。"

@@ -10,7 +10,12 @@ import {capeInput,capeAction,capeView} from './cape.mjs'
 import {worksInput,worksAction,worksView,OTTO} from './works.mjs'
 import {tideInput,tideAction,tideView,ADA} from './tide.mjs'
 import {yardAction,yardView,privateLane,nora} from './yard.mjs'
+import {lampInput,lampAction,lampView,studyQuestions,echoes as privateReceipts,lodgingEnabled} from './lamplight.mjs'
+import {enabled as wardEnabled,letterDay,streetSlots,onStairs,lanes,pointNow,points as doorPoints} from './wards/routine.mjs'
+import {wardAction,wardView,wardInput} from './wards/service.mjs'
+export {motionChanged as wardMotion} from './wards/routine.mjs'
 export {yardStep,yardView} from './yard.mjs'
+export {lampVitals} from './lamplight.mjs'
 export const marginPulse=w=>marginView(w,waiting(w))
 
 const survey=readFileSync(new URL('../godot/town09/plan.gd',import.meta.url),'utf8')
@@ -21,7 +26,7 @@ function geometry(name,kind){
 }
 export const stops=geometry('STOPS','Vector2')
 const districts=geometry('DISTRICTS','Rect2')
-export const zone=([x,z])=>Object.keys(districts).find(id=>{
+export const zone=([x,z])=>onStairs([x,z])?'market':Object.keys(districts).find(id=>{
  const [u,v,a,b]=districts[id]
  return x>=u&&x<u+a&&z>=v&&z<v+b
 })??'street'
@@ -32,7 +37,7 @@ export const patrolInput=z.object({...point,fx:z.number().min(-1).max(1),fy:z.nu
 export const action=z.discriminatedUnion('type',[
  z.object({type:z.literal('council'),mode:z.enum(['solo','room','atlas','town','index','separate','combined','live','help'])}).strict(),
  z.object({type:z.literal('bookmark'),id:z.enum(['hand1','hand2','hand3']),token:z.union([z.literal(''),z.string().uuid()]),...point}).strict(),
- z.object({type:z.literal('rewind'),id:z.string().regex(/^(?:hand[123]|phase[0-7]|risk|old|back)$/),token:z.string().uuid()}).strict(),
+ z.object({type:z.literal('rewind'),id:z.string().regex(/^(?:hand[123]|phase[0-7]|risk|old|back|rest|dawn)$/),token:z.string().uuid()}).strict(),
  tideInput,worksInput,capeInput,
  z.object({type:z.literal('yard'),op:z.enum(['permit','show']),...point}).strict(),
  z.object({type:z.literal('margin'),op:z.string().max(20),stamp:z.string().max(48)}).strict(),
@@ -44,7 +49,7 @@ export const action=z.discriminatedUnion('type',[
  z.object({type:z.literal('search'),...point}),
  z.object({type:z.literal('infer'),answer:z.enum(['sender','void','faith'])}),
  z.object({type:z.literal('ledger'),shares:z.number().int().min(0).max(999)})
-])
+]).or(lampInput).or(wardInput)
 const requireThat=(yes,message)=>{if(!yes)throw Error(message)}
 const note=(w,text)=>w.events.push({turn:w.turn,time:formatTime(w.clock.nowMs),text})
 const distance=([x,z],[u,v])=>Math.hypot(x-u,z-v)
@@ -119,6 +124,20 @@ export function boundary(w){
  }
  // At 17:55 it is already too late to file a six-minute appeal. Leave one
  // street crossing and a minute to read. Only the accelerated watch stops.
+ if(w.wards?.letter&&!w.wards.collected){
+  before('paperReady',at(12,30,letterDay(w.wards.letter)),'网房窗口可以取回条了','按 I 选北堤旧居的网房寄宿屋，去看看十六号的便条送到没有。')
+ }
+ if(w.wards?.asked&&!w.wards.result){
+  before('waterLast',at(20,45),'换班条还有十五分钟封匣','钟表铺的蓝匣九点关闭。按 I 查还缺谁的同意。')
+ }
+ if(w.wards?.result==='signed'&&!w.wards.checked){
+  before('waterFirst',at(6,20,1),'第一户正在提水','三户改过顺序。按 I 找水柱，六点二十开始。')
+  if(distance(w.watch.pos,doorPoints.pump)<8){
+   before('waterShip',at(6,40,1),'轮到船匠提水','他得赶早班。再过十分钟，才轮到四号的外婆。')
+  }
+  before('waterLastPail',at(6,50,1),'轮到四号的外婆了','六点五十轮到她。过几分钟，到水柱或四号家门口问问。')
+  before('waterDone',at(6,56,1),'水桶应已提回家','可以去看看外婆是否顺利烧上了早饭。')
+ }
  const reminder=hearingCall(w)
  if(reminder)before('hearingCall',reminder.atMs,reminder.name,reminder.detail)
  if(w.agency?.ledger?.cases.some(c=>!c.closed)){
@@ -188,6 +207,10 @@ export function create(slot='',{council=false}={}){
   w.watch.studySlot=slot
   if(council&&pinned[1]==='4')w.council={manual:true}
   beginMargin(w,Number(pinned[1]))
+  if(wardEnabled(w)){
+   w.watch.postings.dale='market'
+   w.watch.mapVersion=3
+  }
   if(w.council)w.margin.history[0].text='诺拉在同一行字下面画了两个圈。一个圈是新墨，一个圈里，写着她父亲的名字。值房的打算还没送到。'
  }
  return w
@@ -196,7 +219,20 @@ export function create(slot='',{council=false}={}){
 // and deadline rules as the full investigation. They never edit that slot.
 export function upgradeSurvey(w){
  const a=w.watch
- if(!a||a.mapVersion>=2)return false
+ if(!a||a.mapVersion>=3)return false
+ if(wardEnabled(w)&&a.mapVersion>=2){
+  a.postings.dale='market'
+  if(!w.lamp?.room&&!w.watch.returns?.inside&&!lanes.nearest(a.pos,.355)){
+   // Retain a valid old address. A displaced wall should only move the feet
+   // to the adjacent walkable sample, with the district stop as a fallback.
+   a.pos=lanes.nearest(a.pos)??[...(stops[w.where]??stops.desk)]
+   a.at=w.clock.nowMs
+   w.where=zone(a.pos)
+  }
+  a.mapVersion=3
+  return true
+ }
+ if(a.mapVersion>=2)return false
  // Keep the old investigation and clock. Only migrate the physical footing.
  if(['mine','gate'].includes(w.where)||w.where==='street'&&
     (a.pos[0]>37&&a.pos[1]<-25||a.pos[0]>-10&&a.pos[0]<-3&&a.pos[1]<-45&&a.pos[1]>-56)){
@@ -256,6 +292,8 @@ export async function command(w,m,speak){
  const a=w.watch
  if(a.returns?.inside&&yardView(w)?.active)
   requireThat(m.type==='step','先离开分拣侧院，再办其他事情。')
+ requireThat(!w.lamp?.room||m.type==='lodging','先离开住处，再去街上办事。')
+ if(w.pendingChapter)requireThat(!['advance','ledger','subq'].includes(m.type),'这份决定已经交出，不能再交一次。')
  if(!['confirm','cancel'].includes(m.type))delete w.suggestion
  if(['step','letter','observe','search','yard','tide','works','cape'].includes(m.type))locate(w,m)
  // Only a stationary step or the matching completion can keep the listening interval.
@@ -265,6 +303,13 @@ export async function command(w,m,speak){
   delete a.works.feet
  }
  switch(m.type){
+ case 'ward':{
+  const parsed=wardInput.parse(m),prior=[w.where,a.pos,a.at]
+  locate(w,m)
+  try{return await wardAction(w,parsed,{settle,zone})}
+  catch(e){[w.where,a.pos,a.at]=prior;throw e}
+ }
+ case 'lodging':return lampAction(w,lampInput.parse(m),{settle,wait:waiting(w),stops})
  case 'cape':return capeAction(w,m,settle)
  case 'works':return worksAction(w,m,settle)
  case 'tide':return tideAction(w,m,settle)
@@ -340,7 +385,8 @@ export async function command(w,m,speak){
  case 'talk':{
   requireThat(!hidden(w,m.id),'眼下这会儿不方便搭话，另找个时机再来吧。')
   const p=townView(w).people.find(c=>c.id===m.id)
-  const line=!m.free&&[inquiry(w,p),p?.options.length&&marginInterview(w,m.id)].find(pair=>pair&&pair[0]===m.text)
+  const line=!m.free&&[inquiry(w,p),p?.options.length&&marginInterview(w,m.id),
+   ...(p?.place===w.where&&p.options.length?studyQuestions(w,m.id):[])].find(pair=>pair&&pair[0]===m.text)
   if(line&&line[0]===m.text){
    w.chat.push({id:p.id,name:p.name,q:m.text,a:line[1],event:'',turn:w.turn,time:formatTime(w.clock.nowMs),source:'interview'})
    const report=p.name+'说，「'+line[1]+'」'
@@ -391,6 +437,7 @@ function mainLead(w,people){
 export function view(w){
  const v=townView(w),a=w.watch
  v.margin=marginView(w,v.deadline)
+ const slots=streetSlots(w)
  const counts={}
  const people=[]
  // Only bodies on public shifts are sent to the renderer. Remote questions,
@@ -399,6 +446,10 @@ export function view(w){
   const model=w.people.find(c=>c.id===p.id)
   if(hidden(w,p.id))continue
   const place=placeOf(w,model)
+  // A moving cast member retains the story conversation only where that
+  // person and the player have actually met. No second standing body.
+  if(Object.hasOwn(slots,p.id)&&!(slots[p.id]&&model.initial&&place===w.where&&
+   p.options.length&&zone(pointNow(w,p.id))===place))continue
   if(!Object.hasOwn(stops,place)&&place!=='route')continue
   if(!model.initial){
    const key=Number(model.id.slice(1))
@@ -411,7 +462,8 @@ export function view(w){
   if(question)options.unshift(question[0])
   const follow=options.length&&marginInterview(w,p.id)
   if(follow)options.unshift(follow[0])
-  const position=w.margin?.edition===4&&(id==='nora'&&place==='market'?nora:id==='ada'&&place==='pier'?ADA:id==='otto'&&place==='gate'?OTTO:null)
+  if(options.length&&place===w.where)options.unshift(...studyQuestions(w,id).map(pair=>pair[0]))
+  const position=wardEnabled(w)&&id==='dale'&&place==='market'?[7,-16]:wardEnabled(w)&&id==='martha'&&place==='desk'?doorPoints.visitor:w.margin?.edition===4&&(id==='nora'&&place==='market'?nora:id==='ada'&&place==='pier'?ADA:id==='otto'&&place==='gate'?OTTO:null)
   const fixed=position?{x:position[0],z:position[1]}:{}
   people.push({id,name,job,gender,age,type,rank,pose,options:options.map(menuText),place,...fixed})
  }
@@ -437,6 +489,20 @@ export function view(w){
  v.chat=v.chat.map(line=>line.source?line:{...line,q:menuText(line.q)})
  const extra=w.margin?.edition===4?{yard:yardView(w),tide:tideView(w),works:worksView(w),cape:capeView(w),
   guide:mainLead(w,people),score:{salt:w.margin.attention??0,yielded:!!w.margin.surrendered,route:w.verdict?.route??'',joint:w.margin.request?.kind==='joint'}}:{}
+ const lamp=lampView(w,waiting(w))
+ if(w.verdict&&lodgingEnabled(w))extra.receipts=privateReceipts(w)
+ if(lamp){
+  extra.lamp=lamp
+  if(wardEnabled(w))extra.ward=wardView(w)
+  if(extra.ward)extra.ward.walkers=extra.ward.walkers.filter(walker=>{
+   const local=people.find(p=>p.id===walker.id)
+   if(!local)return true
+   local.journey=walker
+   return false
+  })
+  if(w.turn===2)v.description='托马斯最后一班的工钱账，能和纪念碑上的名字对上吗？交卷后仍能调查。回住处按 N。'
+  if(lamp.filed)v.description=lamp.filing
+ }
  return {...v,...extra,people,knock,dossier,boundary:boundary(w),body:{x:a.pos[0],z:a.pos[1]},marks:a.marks,inspected:a.sites,inferred:a.inferred,
   tail:{stage,seconds:Math.max(0,(w.clock.nowMs-a.leg)/1000)},hasBell:w.sawBell}
 }

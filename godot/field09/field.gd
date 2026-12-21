@@ -352,7 +352,7 @@ func _stream() -> void:
 		var p: Vector2 = positions[id]
 		var d := feet.distance_squared_to(p)
 		if d>DRAW_RADIUS*DRAW_RADIUS or not _in_view(p):continue
-		candidates.append({"id":id,"score":d if id!="noah" else -1.})
+		candidates.append({"id":id,"score":-2. if people[id].get("priority",false) else (-1. if id=="noah" else d)})
 	candidates.sort_custom(func(a,b):return a.score<b.score)
 	var wanted := {}
 	for i in mini(candidates.size(),MODEL_LIMIT):wanted[candidates[i].id] = true

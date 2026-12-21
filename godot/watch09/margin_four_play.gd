@@ -15,15 +15,23 @@ func go_to(place:String)->bool:
 			root.push_input(event,true)
 		break
 	if not check(g.page=="travel" and g.travel==place,"Selecting "+place+" on map"):return false
-	if not press("即刻启程") or not await settle():return false
+	if not await settle():return false
+	var go:="即刻启程"
+	if g.data.has("folio"):
+		var route:Dictionary=g.data.folio.routes[place]
+		if route.conflict:go="仍然前往"
+		elif not route.minutes:go="已在附近"
+	if not press(go) or not await settle():return false
 	return check(g.data.where==place,"Travel to "+place)
 
 func advance_to(stop:String)->bool:
 	for step in 20:
 		var target:Dictionary=g.data.boundary
 		if g.page!="clock":g.open("clock")
+		if not await settle():return false
 		if not check(not g.ui.watch_face.wait_button.disabled,"Watch disabled"):return false
 		g.ui.watch_face.wait_button.pressed.emit()
+		if g.page=="clock" and g.ui.watch_face.confirming and not g.busy:g.ui.watch_face.wait_button.pressed.emit()
 		if not await settle():return false
 		if not check(g.data.nowMs>=target.atMs,"Missed "+target.kind):return false
 		if target.kind==stop:return true

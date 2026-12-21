@@ -43,6 +43,7 @@ func choose(i:int)->bool:
 		if not await retire():return false
 	if g.page=="filed" and g.data.turn==6:
 		if not press("原地等到 23:58") or not await settle():return false
+		if g.ui.watch.timepiece.checking and (not press("确认等待") or not await settle()):return false
 		if not check(g.page=="report" and g.data.turn==7,"Roll call handover"):return false
 		if not press("翻看三日人物回条") or not check(g.page=="people","Handover receipts"):return false
 		key(KEY_ESCAPE)
@@ -82,6 +83,7 @@ func contact(id:String)->bool:
 	for opt in g.ui.body.find_children("*","Button",true,false):
 		if opt.text.contains(g.data.guide.option) and g.data.guide.option:
 			opt.pressed.emit()
+			if g.ui.watch.meeting.promise and not press("确认开口"):return false
 			if not await settle():return false
 			return check(g.data.guide.get("id","")!=id,"No evidence "+id+" "+str(g.data.guide))
 	return check(false,"No suggested question")
@@ -138,6 +140,7 @@ func run()->void:
 		if not await street():return
 		key(KEY_B)
 		if not press("拨动怀表") or not await settle():return
+		if g.ui.watch.timepiece.checking and (not press("确认等待") or not await settle()):return
 	if not check(g.data.turn==2,"Receipt"):return
 	if not await street():return
 	key(KEY_B)

@@ -8,6 +8,9 @@ import {caseEvent,caseAction,caseOptions} from './consequences.mjs'
 import {arrived,stepThrough} from './footsteps.mjs'
 import {syncAgency,openFirstShifts} from './agency.mjs'
 import {ringMargin} from './margin.mjs'
+import {setRequest,nextRelay,processRelay} from './wards/relay.mjs'
+import {linked} from './wards/routine.mjs'
+import {nextBell,processBell,nextPost,dispatchBell} from './wards/bell.mjs'
 
 export const stops={desk:'档案馆',post:'邮局门前',counter:'分拣窗',east:'东街三号',alley:'东街后巷',gate:'罐头厂侧门',pier:'北堤码头',street:'石板街'}
 const chapters=[at(9,21),at(9,41),null,at(8,10,1),at(16,40,1),at(21,0,1),at(10,0,2),at(23,58,2),at(7,20,3)]
@@ -81,7 +84,22 @@ async function due(w,{kind,atMs}){
 }
 export async function settleTime(w,targetMs){
  if(w.verdict)return []
- const events=await advanceTo(w.clock,targetMs,event=>due(w,event))
+ const events=[]
+ // A trip can straddle multiple contacts. Advance to each handoff, preserving
+ // the original clock's priority for decisions and the knock on equal times.
+ for(let n=0;n<64;n++){
+  const relay=nextRelay(w),bell=nextBell(w),post=nextPost(w)
+  const when=Math.min(relay??Infinity,bell??Infinity,post??Infinity)
+  if(when<w.clock.nowMs)throw Error('街巷记录的时刻不一致，请读取较早的存档。')
+  const until=Math.min(targetMs,when)
+  events.push(...await advanceTo(w.clock,until,event=>due(w,event)))
+  if(w.verdict||when>targetMs)break
+  syncDate(w)
+  if(when===relay)processRelay(w)
+  if(when===bell)processBell(w)
+  if(when===post)dispatchBell(w)
+  events.push({kind:'streetContact',atMs:when})
+ }
  syncDate(w)
  if(w.agency?.ledger)syncAgency(w)
  return events
@@ -162,7 +180,8 @@ export async function townCommand(w,m,speak){
   const options=questions(w,p)
   ensure(options.length&&(m.free||options.includes(m.text)),'这次谈话已经结束。')
  }
- if(timedRequest(w,m))await spend(w,'errand')
+ const sending=timedRequest(w,m)
+ if(sending)await spend(w,'errand')
  if(m.type==='talk'&&!m.free&&['愿意替我核实工钱吗？','能私下查查那根红线吗？','帮我问问街坊，谁见过小钟？'].includes(m.text)){
   const end=w.clock.nowMs+3*minute
   ensure(end<nextEvent(w.clock).atMs,'来不及了。请等下一个时段。')
@@ -175,6 +194,7 @@ export async function townCommand(w,m,speak){
   await spend(w,'register')
  }
  const game=await command(w,m,speak)
+ if(sending&&linked(game))setRequest(game)
  if(game.chat.length&&['talk','confirm'].includes(m.type))game.chat.at(-1).turn=game.turn
  return game
 }

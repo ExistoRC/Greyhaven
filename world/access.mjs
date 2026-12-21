@@ -5,6 +5,7 @@ import {readFileSync,mkdirSync,writeFileSync,renameSync,unlinkSync} from 'node:f
 import {join} from 'node:path'
 import {homedir} from 'node:os'
 import {spawnSync} from 'node:child_process'
+import {compatibleManager} from './compatible.mjs'
 
 const hash=s=>createHash('sha256').update(s).digest('hex')
 const valid=s=>typeof s==='string'&&/^[!-~]{12,512}$/.test(s)
@@ -125,12 +126,21 @@ export function protectBackend(app,{id,port,probe}){
   next()
  })
  return (owns,gate)=>{
-  app.post('/access',async(req,res)=>{
-   const result=await manager.run(req.body,owns,()=>{
-    gate.reset()
-    owns.refreshAccess()
-   })
-   res.set('Cache-Control','no-store').json({...result,proof})
+  const alternative=compatibleManager()
+  let changing=false
+  for(const path of ['/access','/compatible'])app.post(path,async(req,res)=>{
+   const reply=data=>res.set('Cache-Control','no-store').json({...data,proof})
+   if(changing)return reply({code:'busy'})
+   changing=true
+   try{
+    const isAlt=path==='/compatible'
+    const result=await (isAlt?alternative:manager).run(req.body,owns,remote=>{
+     if(!isAlt)alternative.reset()
+     gate.reset()
+     owns.refreshAccess(remote)
+    })
+    reply({...result,profile:alternative.status().profile,subq:!!manager.key()})
+   }finally{changing=false}
   })
  }
 }

@@ -2,9 +2,10 @@
 // Compute from absolute game time, never from the number of rendered frames.
 import {readFileSync} from 'node:fs'
 import {calendar,network,interpolate,areaSample} from '../../social-core/ward-time.mjs'
+import {compose} from './neighbours.mjs'
 import {DAY,MINUTE} from '../schedule.mjs'
 const json=name=>JSON.parse(readFileSync(new URL('./'+name+'.json',import.meta.url),'utf8'))
-export const cast=json('cast'),points=json('points'),lanes=network(json('grid'),points)
+export const cast=json('cast'),points={...json('points'),...json('posts')},lanes=network(json('grid'),points)
 // Recorded council dossiers carry fixed locations and no residential side work.
 export const enabled=w=>!w.council?.manual&&w.margin?.edition===4&&/^(?:test_)?margin_v4$/.test(w.watch?.studySlot)&&!w.verdict
 export const areaReport=w=>areaSample(w.clock.nowMs/MINUTE)
@@ -122,6 +123,16 @@ function buildRota(swap,bowl,deliveryDay){
  return tracks
 }
 const rosters=[]
+let district
+export function streetRoster(){
+ return district??=compose(lanes,jobs,points)
+}
+export function shiftList(w,id){
+ if(jobs[id])return rota(w.wards?.result==='signed',w.wards?.bowl,letterDay(w.wards?.letter))[id]
+ return streetRoster()[id]
+}
+export const linked=w=>enabled(w)&&w.watch.routeEdition>=12
+
 export function letterDay(timestamp){
  return !timestamp?-1:timestamp<720*MINUTE?0:1
 }
@@ -162,40 +173,64 @@ function principal(w,now){
   }
   if(w.knock?.outcome==='accepted'&&w.clock.early)leg('martha',618*60,626*60,'front','visitor')
  }
- if(w.turn===2&&w.act.delivery==='accepted'&&w.act.pledge){
-  leg('martha',650*60,658*60,'visitor','bus')
-  leg('martha',658*60,660*60,'bus','bus','bus')
+ if(linked(w)){
+  if(w.turn===2&&w.act.delivery==='accepted'||w.turn===1&&!w.clock.early){
+   // A late conversation cannot put her halfway to the stop retroactively.
+   const from=w.turn===1?'front':'visitor'
+   const departure=from==='front'?650*60:Math.max(650*60,Math.min(660*60,(w.watch.goodbye??39600000)/1000))
+   const arrive=departure+Math.max(180,Math.min(480,658*60-departure))
+   leg('martha',departure,arrive,from,'bus')
+   leg('martha',arrive,660*60,'bus','bus','bus')
+   const aboard=Math.max(660*60,arrive)
+   leg('martha',aboard,aboard+150,'bus','factory')
+  }
+  if(w.turn===2&&w.act.delivery!=='refused')leg('martha',1080*60,1084*60,'factory','front','return')
+  if(w.turn===6)leg('hermann',2*86400+1433*60,2*86400+1438*60,'warden','duty')
+ }else{
+  if(w.turn===2&&w.act.delivery==='accepted'&&w.act.pledge){
+   leg('martha',650*60,658*60,'visitor','bus')
+   leg('martha',658*60,660*60,'bus','bus','bus')
+  }
+  if(w.turn===2&&w.act.delivery!=='refused')leg('martha',1080*60,1084*60,'bus','front','return')
  }
- if(w.turn===2&&w.act.delivery!=='refused')leg('martha',1080*60,1084*60,'bus','front','return')
  // The manager of the market inn and the tavern keeper have separate jobs.
  if(!w.turn||w.turn===1){
   if(now>=540*60&&now<580*60)current.grace=null
   leg('grace',580*60,583*60,'bake','cart')
   leg('grace',583*60,592*60,'cart','cart','pears')
-  const named=w.clock.early&&(w.act.gossip||w.gossip)
+  const relay=w.relay
+  const named=linked(w)?w.clock.early&&(relay?.named||!!relay?.depart&&!relay?.spoken):w.clock.early&&(w.act.gossip||w.gossip)
+  const depart=named?(relay?.depart??592*60000)/1000:592*60
   if(named){
-   leg('grace',592*60,598*60+5,'cart','front')
-   leg('grace',598*60+5,599*60,'front','front','queue')
-   leg('grace',599*60,607*60,'front','bake','return')
+   leg('grace',592*60,depart,'cart','cart','pears')
+   leg('grace',depart,depart+365,'cart','front')
+   leg('grace',depart+365,depart+420,'front','front','queue')
+   leg('grace',depart+420,depart+900,'front','bake','return')
   }else leg('grace',592*60,595*60,'cart','bake','return')
-  if(now>=(named?607:595)*60)current.grace=null
+  if(now>=(named?depart+900:595*60)&&(!linked(w)||now<660*60))current.grace=null
+  if(w.clock.early&&relay?.start&&relay.visit){
+   const when=relay.start/1000
+   leg('noah',when,when+45,'rings','stall')
+   leg('noah',when+45,when+60,'stall','stall','tell')
+   leg('noah',when+60,when+110,'stall','rings','return')
+  }
  }
- if(w.turn===2&&now<660*60){
+ if((w.turn===2||linked(w)&&w.turn===1&&now>=653*60)&&now<660*60){
   current.grace=null
   leg('grace',653*60,660*60,'bake','grace','walk')
  }
  if(w.turn===3){
-  leg('nelly',86400+698*60,86400+708*60,'pearhome','grace')
+  leg('nelly',86400+698*60,86400+708*60,linked(w)?'stall':'pearhome','grace')
   leg('nelly',86400+708*60,86400+713*60,'grace','grace','soup')
   leg('nelly',86400+713*60,86400+717*60,'grace','quay')
   leg('nelly',86400+717*60,86400+725*60,'quay','quay','soup')
-  leg('nelly',86400+725*60,86400+736*60,'quay','pearhome','return')
+  leg('nelly',86400+725*60,86400+736*60,'quay',linked(w)?'stall':'pearhome','return')
  }
  return current
 }
 const movingKey=x=>x?x.start+'.'+x.end:'-'
 function skip(w,id){
- return w.thread?.other===id||w.visit?.actorId===id||w.watch.postings?.[id]
+ return (!linked(w)&&w.thread?.other===id)||w.visit?.actorId===id||w.watch.postings?.[id]
 }
 export function streetSlots(w,ms=w.clock.nowMs){
  if(!enabled(w))return {}
@@ -203,6 +238,11 @@ export function streetSlots(w,ms=w.clock.nowMs){
  const entries=principal(w,now)
  for(const [id,rows] of Object.entries(rota(w.wards?.result==='signed',w.wards?.bowl,letterDay(w.wards?.letter)))){
   if(!skip(w,id))entries[id]=locateIn(rows,now)
+ }
+ if(linked(w)){
+  for(const [id,rows] of Object.entries(streetRoster())){
+   if(!skip(w,id))entries[id]=locateIn(rows,now)
+  }
  }
  return entries
 }
@@ -214,11 +254,11 @@ export function motionChanged(w,previous){
 export function actors(w,slots=streetSlots(w)){
  const rows=[]
  for(const [id,seg] of Object.entries(slots)){
-  if(!seg)continue
+  if(!seg||seg.indoor)continue
   const {start,end,from,to,activity}=seg
-  const record=cast[id],path=lanes.path(from,to)
-  rows.push({id,gender:jobs[id]?1-jobs[id][2]:(id==='noah'?1:0),age:record.age,name:record.name||record.job,job:record.job,
-   start:start*1000,end:end*1000,path,activity,pose:from!==to?'walk':activity==='eat'?'wait':'work',rank:jobs[id]?0:2})
+  const record=cast[id]??w.people.find(p=>p.id===id),path=lanes.path(from,to)
+  rows.push({id,...(w.thread?.other===id?{priority:true}:{}),gender:jobs[id]?1-jobs[id][2]:(record.sex??(id==='noah'?1:0)),age:record.age,name:record.name||record.job,job:record.job,
+   start:start*1000,end:end*1000,path,activity,pose:from!==to?'walk':activity==='eat'?'wait':'work',rank:record.tier??(jobs[id]?0:2)})
  }
  return rows
 }

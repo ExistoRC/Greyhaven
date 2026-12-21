@@ -1,14 +1,16 @@
 # Greyhaven · The Thirteenth Bell
 
-## Three Wards · 三街灯火 · 0.11.0
+## First Watch · 第一班轮值 · 0.13.0
 
-[Three Wards guide](THREE-WARDS.md) · [三街灯火试玩指引](THREE-WARDS.md)
+[First Watch · 第一班轮值](FIRST-WATCH.md)　·　[Footsteps guide · 口信与脚步](FOOTSTEPS.md)　·　[Three Wards guide](THREE-WARDS.md) · [三街灯火试玩指引](THREE-WARDS.md)
 
-**I** opens the ward directory in the three-day case. Choose a door and walk with **Q**, or take the timed journey. Press **F** when you arrive.
+Begin a new three-day case. **F** inspects the letter. **R** explains your duties, **J** tracks inquiries and **G** lists requests. **B** shows changes to the book. **M** and **I** locate tasks and doors, **T** finds people, **C** shows deadlines and **N** arranges rest.
 
-三日调查中，按 **I** 选门牌，再按 **Q** 指路或选择按路程赶路。到门前按 **F**。
+新开三日调查。桌边按 **F** 验信。**R** 看值房公务，**J** 查手记，**G** 看民间委托，**B** 看可改的篇章。**M** 查任务地点，**I** 找门牌，**T** 找人，**C** 看时限，**N** 安排休息。
 
 See [RUN.md](RUN.md) for setup and [THREE-WARDS.md](THREE-WARDS.md) for test commands. 安装与测试见这两份说明。
+
+OpenAI-compatible chat is optional and session-only under **Model settings**. It does not replace SubQ for archive or council requests. **模型与密钥设置** 也提供 OpenAI 兼容交谈，仅本次有效。核档、会商和续篇的联网授权另行处理。
 
 **Spoiler-free controls · English and Simplified Chinese**
 
@@ -16,7 +18,7 @@ Choose **English.cmd** or **Chinese.cmd**. Press **F2** at the main menu to chan
 
 使用 **Chinese.cmd** 启动简体中文版，或在主菜单按 **F2** 切换界面语言。两种语言共用存档。
 
-需要联网时，在主菜单或暂停页打开 **SubQ 密钥设置**，粘贴自己的密钥，选择 **仅本次使用** 或 **用 Windows 加密保存**。测试连接只查模型列表，不保存密钥。点击 **查看联网授权** 单独开启对话和组织推演。档案核账、会商、续篇另行单次授权，可能产生费用。可随时离线游玩。
+需要联网时，在主菜单或暂停页打开 **模型与密钥设置** 里的 SubQ 页，粘贴自己的密钥，选择 **仅本次使用** 或 **用 Windows 加密保存**。测试连接只查模型列表，不保存密钥。点击 **查看联网授权** 单独开启对话和组织推演。档案核账、会商、续篇另行单次授权，可能产生费用。可随时离线游玩。
 
 Follow [RUN.md](RUN.md) for setup. All three routes work offline.
 
@@ -35,7 +37,7 @@ Select **The book** (文字续篇) from the main menu or launch **Month.cmd**. T
 3. Try **Ask the book → Local suggestion** (另写一句 → 本机提议) for a free local suggestion. Leave the field blank or type a question in English or Chinese, up to 120 characters. **Enter** also requests a local suggestion. Click the proposed action to accept, or **Back to text** (回到正文) to keep looking.
 4. Under **Save / Load** (保存与读取), use **Save this page** (保存此页) to save, **Load save** (读取存档) to load or **Undo last step** (撤回上一步) to undo. You can undo repeatedly, including a save or load. **Esc** goes back or closes the book.
 
-**Optional online play.** Open **SubQ API key** from the main menu or pause screen. Paste your key and choose **Use for this session** or **Save with Windows encryption**. **Test connection** alone checks the model list. Open **Review online play** to allow live conversations. In **Ask the book** (另写一句), **Live deduction** (实时推演) opens a preview. **Send once only** (只发送这一次) authorizes one SubQ request with your question and fictional case, character and town records. It excludes raw saves and previous chats. Avoid personal details. SubQ may retain the request and charge even if it fails. You decide whether to take the suggested action.
+**Optional online play.** Open the SubQ tab in **Model settings** from the main menu or pause screen. Paste your key and choose **Use for this session** or **Save with Windows encryption**. **Test connection** alone checks the model list. Open **Review online play** to allow live conversations. In **Ask the book** (另写一句), **Live deduction** (实时推演) opens a preview. **Send once only** (只发送这一次) authorizes one SubQ request with your question and fictional case, character and town records. It excludes raw saves and previous chats. Avoid personal details. SubQ may retain the request and charge even if it fails. You decide whether to take the suggested action.
 
 ## Your first few minutes in 3D
 
@@ -57,11 +59,13 @@ Press **Esc** to close a report or panel before using these keys.
 | Q · M | Face your lead or travel by map |
 | E | Face someone nearby and choose a conversation prompt |
 | B · J | Open the book or review your notes |
-| G → Main case (主案) | Return to the main lead from side cases |
-| R | Read incoming requests |
+| G | Review offers. Accepted cases move to J. |
+| T · I | Search people or look up a door |
+| C · N | Check appointments or arrange rest and cover |
+| R | Read your duties, visitor record and handover |
 | Esc → Save / Load (保存与读档) | Pause and save or load a checkpoint |
 
-If someone refuses, check **G → Main case** (G → 主案) for another lead. At **Audit · Savant (optional)** (查档 · Savant（可选）), choose **Audit by hand** (返回手动核账) to stay offline. Sending an archive request may incur a charge.
+If someone refuses, check **J → Case notes** (调查手记) or **R → Office duties** (值房公务) for another lead. At **Audit · Savant (optional)** (查档 · Savant（可选）), choose **Audit by hand** (返回手动核账) to stay offline. Sending an archive request may incur a charge.
 
 ## Compare the 09 council plans
 

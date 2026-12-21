@@ -6,6 +6,9 @@ var g
 var prior:="menu"
 var request:=HTTPRequest.new()
 var editor:LineEdit
+var custom:=false
+var address:LineEdit
+var model_name:LineEdit
 var message:Label
 var source:Label
 var actions:Dictionary={}
@@ -33,6 +36,7 @@ func lang(cn:String,en:String)->String:
 	return en if g.language.english else cn
 
 func enter()->void:
+	custom=false
 	prior=g.page
 	verified=false
 	confirm_clear=false
@@ -46,13 +50,56 @@ func enter()->void:
 
 func leave()->void:
 	if is_instance_valid(editor):editor.clear()
+	if is_instance_valid(address):address.clear()
+	if is_instance_valid(model_name):model_name.clear()
 	request.cancel_request()
 	waiting=""
 	verified=false
 	actions.clear()
 
+func switch_tab()->void:
+	if waiting!="":return
+	leave()
+	info={}
+	present=false
+	confirm_clear=false
+	custom=not custom
+	g.ui.show_page("access")
+	if token.length()==64:call_local("status")
+	else:report("untrusted")
+
+func show_compatible(ui)->void:
+	ui.panel(lang("OpenAI 兼容服务","OpenAI compatible"),"GREYHAVEN     /     CHAT COMPLETIONS",235,970)
+	actions.tab=ui.btn(lang("SubQ 设置","SubQ settings"),871,165,291,switch_tab,false,44,18)
+	source=ui.label("",278,245,884,42,18,ui.SEA)
+	ui.label(lang("服务地址","Base URL"),278,293,144,48,18,ui.GREY)
+	address=ui.input(434,293,728,"https://…/v1")
+	address.max_length=512
+	ui.label(lang("模型名","Model"),278,352,144,48,18,ui.GREY)
+	model_name=ui.input(434,352,728,lang("服务商提供的完整模型名","Exact model ID"))
+	model_name.max_length=120
+	ui.label(lang("独立密钥","API key"),278,411,144,48,18,ui.GREY)
+	editor=ui.input(434,411,728,lang("仅在本次运行使用。本机服务可留空","Session only. Optional on localhost."))
+	editor.max_length=512
+	editor.secret=true
+	editor.virtual_keyboard_type=LineEdit.KEYBOARD_TYPE_PASSWORD
+	editor.context_menu_enabled=false
+	for box in [address,model_name,editor]:box.text_changed.connect(edited)
+	actions.test=ui.btn(lang("测试连接","Test connection"),278,476,251,call_local.bind("test"),false,48,18)
+	actions.use=ui.btn(lang("测试并使用","Test and use"),539,476,274,call_local.bind("use"),true,48,18)
+	actions.clear=ui.btn(lang("停用并切回 SubQ","Clear and return to SubQ"),823,476,339,call_local.bind("default"),false,48,18)
+	message=ui.label("",278,530,884,67,18,ui.GOLD)
+	ui.label(lang("每次测试发送一条固定的 JSON 问候，可能计费。请核对服务地址，仅信任的服务可接收密钥。联网授权后，仅人物交谈、请托与交班使用此服务。完整查档与续篇仍单独使用 SubQ。","Each test sends a fixed JSON greeting and may incur a charge. Check the host before sending a key. After consent, only conversations, requests and handovers use this service. Archives and later chapters still use SubQ separately."),278,602,884,94,17,ui.PAPER)
+	actions.review=ui.btn(lang("查看联网授权","Review online play"),278,709,501,g.open.bind("ai"),true,50,18)
+	actions.back=ui.btn(lang("返回","Back"),790,709,372,g.back,false,50,18)
+	report("status")
+
 func show_panel(ui)->void:
+	if custom:
+		show_compatible(ui)
+		return
 	ui.panel(lang("SubQ 密钥","SubQ API key"),"GREYHAVEN     /     SUBQ SAVANT     ·     api.subq.ai",235,970)
+	actions.tab=ui.btn(lang("OpenAI 兼容服务","OpenAI compatible"),816,165,346,switch_tab,false,44,18)
 	source=ui.label("",278,252,884,41,21,ui.SEA)
 	editor=ui.input(278,308,884,lang("在此粘贴密钥，输入内容将隐藏","Paste a key here. The characters stay hidden."))
 	editor.max_length=512
@@ -92,6 +139,17 @@ func refresh_actions()->void:
 	var locked:=not verified or waiting!=""
 	var empty:=editor.text.strip_edges().is_empty()
 	editor.editable=not locked
+	actions.tab.disabled=waiting!=""
+	if custom:
+		address.editable=not locked
+		model_name.editable=not locked
+		var missing:=address.text.strip_edges().is_empty() or model_name.text.strip_edges().is_empty()
+		actions.use.disabled=locked or missing
+		actions.test.disabled=locked or missing
+		actions.clear.disabled=locked or not (info.get("profile") is Dictionary)
+		actions.review.disabled=waiting!="" or not (info.get("profile") is Dictionary)
+		actions.back.disabled=waiting!=""
+		return
 	actions.use.disabled=locked or empty
 	actions.save.disabled=locked or empty
 	actions.test.disabled=locked or (empty and not present)
@@ -102,6 +160,23 @@ func refresh_actions()->void:
 
 func report(code:String)->void:
 	if not is_instance_valid(message):return
+	if custom:
+		var active=info.get("profile")
+		source.text=(str(active.host)+"   /   "+str(active.model)) if active is Dictionary else lang("兼容服务未启用。不会自动填入 SubQ 密钥。","No custom service. SubQ keys are never copied here.")
+		var replies:={
+			"status":lang("仅 HTTPS 或本机 HTTP。请填入包含版本号的地址，如 /v1。","Use HTTPS or local HTTP. Include the version path, such as /v1."),
+			"checking":lang("正在核对本地服务……","Checking the local service…"),
+			"pending":lang("等待兼容服务返回 JSON……","Waiting for JSON…"),
+			"tested":lang("收到有效 JSON。测试没有切换服务。","Received valid JSON. Provider unchanged."),
+			"using":lang("当前服务仅本次使用。请再查看联网授权。","Session provider set. Review online play to enable it."),
+			"default":lang("已清除临时配置。可回 SubQ 页配置密钥或继续离线。","Custom settings cleared. Open SubQ settings or stay offline."),
+			"invalid":lang("检查地址、模型名和独立密钥。请去掉查询参数。","Check the URL, model ID and key. Remove query parameters."),
+			"failed":lang("没有收到约定的 JSON。请核对服务、模型和密钥，原设置保留。","No valid JSON reply. Check service, model and key. Settings unchanged."),
+			"busy":lang("另一项检查正在进行。","Another check is running.")
+		}
+		message.text=replies.get(code,lang("请用 Play.cmd 启动本地服务。","Start the local service with Play.cmd."))
+		refresh_actions()
+		return
 	var lines:={
 		"none":lang("尚未配置密钥","No key configured"),
 		"session":lang("正在使用本次临时密钥","Session key in use"),
@@ -110,6 +185,7 @@ func report(code:String)->void:
 	}
 	source.text=lines.get(info.get("source","none"),lines.none)
 	if info.get("damaged",false):source.text=lang("无法解密保存的密钥，请重新输入或清除。","Saved key unreadable. Replace or clear it.")
+	if info.get("profile") is Dictionary:source.text=lang("当前交谈使用兼容服务。应用 SubQ 密钥将切回 Savant。","Custom chat active. Applying a SubQ key switches back to Savant.")
 	var messages:={
 		"status":lang("粘贴密钥后选择使用方式，或先测试连接。","Paste a key and choose how to use it, or test the connection first."),
 		"checking":lang("正在核对本地服务……","Checking the local service…"),
@@ -134,9 +210,13 @@ func call_local(op:String)->void:
 	confirm_clear=false
 	var body:={"slot":g.slot,"window":g.window_id,"op":op}
 	if op in ["use","save","test"] and editor.text.strip_edges():body.value=editor.text.strip_edges()
+	if custom and op in ["test","use"]:
+		body.base=address.text.strip_edges()
+		body.model=model_name.text.strip_edges()
 	waiting=op
 	report("checking" if op in ["status","clear"] else "pending")
 	var url:="http://127.0.0.1:%d/access"%g.world_port()
+	if custom:url="http://127.0.0.1:%d/compatible"%g.world_port()
 	if request.request(url,headers(),HTTPClient.METHOD_POST,JSON.stringify(body))!=OK:
 		waiting=""
 		verified=false
@@ -154,9 +234,13 @@ func receive(result:int,status:int,_headers:PackedStringArray,body:PackedByteArr
 	info=parsed
 	present=info.get("available",false)
 	var code:String=info.get("code","failed")
-	if code in ["saved","using","cleared"]:
+	if code in ["saved","using","cleared","default"]:
+		present=bool(info.get("subq",present))
 		editor.clear()
 		g.data.ai={"available":present,"enabled":false,"notice":"","pending":"","background":false}
+		if info.get("profile") is Dictionary:
+			g.data.ai.available=true
+			g.data.ai.profile=info.profile
 		g.shift_grant=""
 		if g.data.get("council") is Dictionary:g.data.council.available=present
 		if g.month:g.month.available=present

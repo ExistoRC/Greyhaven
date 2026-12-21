@@ -1,16 +1,16 @@
-# Greyhaven · Three Wards · 三街灯火 · 0.11.0
+# Greyhaven · First Watch · 第一班轮值 · 0.13.0
 
-[Three Wards guide](THREE-WARDS.md) · [三街灯火试玩指引](THREE-WARDS.md)
+[First Watch · 第一班轮值](FIRST-WATCH.md)　·　[Footsteps guide · 口信与脚步](FOOTSTEPS.md)　·　[Three Wards guide](THREE-WARDS.md) · [三街灯火试玩指引](THREE-WARDS.md)
 
-**I** opens the ward directory in the three-day case. Choose a door and walk with **Q**, or take the timed journey. Press **F** when you arrive.
+Begin a new three-day case. **F** inspects the letter. **R** explains your duties, **J** tracks inquiries and **G** lists requests. **B** shows changes to the book. **M** and **I** locate tasks and doors, **T** finds people, **C** shows deadlines and **N** arranges rest.
 
-三日调查中，按 **I** 选门牌，再按 **Q** 指路或选择按路程赶路。到门前按 **F**。
+新开三日调查。桌边按 **F** 验信。**R** 看值房公务，**J** 查手记，**G** 看民间委托，**B** 看可改的篇章。**M** 查任务地点，**I** 找门牌，**T** 找人，**C** 看时限，**N** 安排休息。
 
 Read [Lamplight](LAMPLIGHT.md) for the new lodgings, sleep, private studies and sorting yard controls. 灯下手记版新增操作见 [双语试玩说明](LAMPLIGHT.md)。
 
 Launch English.cmd for English or Chinese.cmd for Simplified Chinese. Press F2 on the main menu to change the saved language. Play.cmd starts in your system language on first use (Chinese for zh locales, English otherwise). Both languages use the same saves. To launch the book or council directly in English, run npm run month -- --en or npm run shift -- --en. Use --zh for Chinese.
 
-For optional live play, choose SubQ API key from the title or pause menu. Test the connection or choose a storage option. Review online play opens the separate consent screen. See QUICKSTART.md for details.
+For optional live play, choose Model settings from the title or pause menu. Select SubQ or an OpenAI-compatible service for dialogue. Test the connection or choose a storage option. Review online play opens the separate consent screen. See QUICKSTART.md for details.
 
 Month.cmd or npm run month opens the sequel selector. Choose a sample to start on November 1. You can also open the book from the final hearing in Play.cmd. Sample saves and the player’s own history remain separate.
 

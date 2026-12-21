@@ -1,14 +1,16 @@
 # Greyhaven · The Thirteenth Bell
 
-## Three Wards · 三街灯火 · 0.11.0
+## First Watch · 第一班轮值 · 0.13.0
 
-[Three Wards guide](THREE-WARDS.md) · [三街灯火试玩指引](THREE-WARDS.md)
+[First Watch · 第一班轮值](FIRST-WATCH.md)　·　[Footsteps guide · 口信与脚步](FOOTSTEPS.md)　·　[Three Wards guide](THREE-WARDS.md) · [三街灯火试玩指引](THREE-WARDS.md)
 
-**I** opens the ward directory in the three-day case. Choose a door and walk with **Q**, or take the timed journey. Press **F** when you arrive.
+Begin a new three-day case. **F** inspects the letter. **R** explains your duties, **J** tracks inquiries and **G** lists requests. **B** shows changes to the book. **M** and **I** locate tasks and doors, **T** finds people, **C** shows deadlines and **N** arranges rest.
 
-三日调查中，按 **I** 选门牌，再按 **Q** 指路或选择按路程赶路。到门前按 **F**。
+新开三日调查。桌边按 **F** 验信。**R** 看值房公务，**J** 查手记，**G** 看民间委托，**B** 看可改的篇章。**M** 查任务地点，**I** 找门牌，**T** 找人，**C** 看时限，**N** 安排休息。
 
 See [RUN.md](RUN.md) for setup and [THREE-WARDS.md](THREE-WARDS.md) for test commands. 安装与测试见这两份说明。
+
+OpenAI-compatible chat is optional and session-only under **Model settings**. It does not replace SubQ for archive or council requests. **模型与密钥设置** 也提供 OpenAI 兼容交谈，仅本次有效。核档、会商和续篇的联网授权另行处理。
 
 Copyright © 2026 Manflux万象漫流 · [License map](LICENSE.md) · [Third-party credits](THIRD_PARTY.md)
 
@@ -36,11 +38,11 @@ npm test
 
 | Start here | Command | What opens |
 | --- | --- | --- |
-| **Play.cmd** | `npm start` | The original 04 investigation. Choose **Start in the archives** to begin at the letter. After the hearing, choose **Next Page** to carry your history into Day 4. |
+| **Play.cmd** | `npm start` | The three-day investigation. Choose **Start in the archives** to begin at the letter. After the hearing, choose **Next Page** to carry your history into Day 4. |
 | **Month.cmd** | `npm run month` | The book selector. Start with a sample or continue your own completed case with **Continue My Case Record**. |
 | **Shift.cmd** | `npm run shift` | The 09B council comparison, with its own save on the morning of Day 3. |
 
-Use one installation at a time. The local world service listens on loopback port 47847. Keep saves with the installation that wrote them. The source edition uses built-in sound effects. The separate local rehearsal includes the soundtrack. See [setup notes](RUN.md).
+Use one installation at a time. The local world service listens on loopback port 47847. Keep saves with the installation that wrote them. The source edition uses built-in sound effects. The full-score Windows package includes the soundtrack. See [setup notes](RUN.md).
 
 ## Turn the page
 
@@ -54,7 +56,7 @@ November 1–27 covers Days 4–30 in **nine three-day cycles**. Each opens with
 
 ## Optional live request in the book
 
-Open **SubQ API key** on the main menu or pause screen. Paste your key into the masked field. **Test connection** checks the SubQ model list without sending a prompt or saving the key. **Use for this session** keeps it until the local service exits. **Save with Windows encryption** uses Windows DPAPI under your account for this installation. Applying a key checks the model list again. Keep it out of chat, screenshots and the repository.
+Open the SubQ tab in **Model settings** on the main menu or pause screen. Paste your key into the masked field. **Test connection** checks the SubQ model list without sending a prompt or saving the key. **Use for this session** keeps it until the local service exits. **Save with Windows encryption** uses Windows DPAPI under your account for this installation. Applying a key checks the model list again. Keep it out of chat, screenshots and the repository.
 
 **Review online play** opens the separate consent screen for conversation and agency. Live requests can incur charges. The council, archive and book each ask before sending a request. You can keep playing offline.
 
@@ -89,7 +91,7 @@ The replay reconstructs the recorded inputs, checks their fingerprints and regra
 
 ## The separate archive check in the 3D investigation
 
-When the delivery report arrives, return to the archive desk. Open the ledger with **B** and choose **Archives**. Inspect the consent screen for free or go back to the manual ledger. For an optional live check, use **SubQ API key** on the main menu and approve one potentially billable request. Keep keys out of chat, recordings and repositories.
+When the delivery report arrives, return to the archive desk. Open the ledger with **B** and choose **Archives**. Inspect the consent screen for free or go back to the manual ledger. For an optional live check, use the SubQ tab in **Model settings** on the main menu and approve one potentially billable request. Keep keys out of chat, recordings and repositories.
 
 The backend checks model availability, then sends nine fictional records and the reconciliation question. The archive request excludes player conversations and saves. The game checks the four supporting document IDs, total and share count before showing a verified result. A failed check leaves the manual route available. You still enter the count, obtain testimony, invite a claimant and choose who can hear the case. Live character conversations, where enabled, have separate consent and may send dialogue and relevant character context.
 
@@ -97,7 +99,7 @@ On December 19 we called the game’s `checkArchive` function directly against t
 
 ## Through the first hearing
 
-**Controls** — WASD to walk, mouse to look, **F** to inspect the letter, **B** for the book, **C** for the watch, **M** for the map, **Q** to orient toward a lead, **E** to talk, **G** for cases, **Esc** to close a panel or pause in the street.
+**Controls** — WASD to walk, mouse to look, **F** to inspect the letter, **B** for the book, **C** for the watch, **M** for the map, **Q** to orient toward a lead, **E** to talk, **G** for new requests, **J** for notes, **R** for duties, **Esc** to close a panel or pause in the street.
 
 <details>
 <summary>Walkthrough with puzzle answers and ending choices</summary>

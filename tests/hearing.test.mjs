@@ -152,16 +152,22 @@ test('十八点截止前不足六分钟时不再承诺，补班不抹去旧损�
  await assert.rejects(g(w,'joint'))
  assert.equal(w.agency.ledger.cases[0].loss,2)
 })
-test('怀表在交接或收班八分钟前停下，赶一条街仍够问一次，办过不重停',async()=>{
- for(const [d,site,h,m] of [[0,'market',17,22],[1,'pier',15,22],[2,'gate',17,52]]){
+test('怀表按路长预留六分钟询问和操作余量，办过不重停，旧卷保留八分钟',async()=>{
+ for(const [d,site,h,m] of [[0,'market',17,22],[1,'pier',15,21],[2,'gate',17,51]]){
   const w=fresh()
   await settle(w,at(h,m-1,d))
   assert.equal(boundary(w).kind,'hearingCall')
   await command(w,{type:'chime',until:'hearingCall'})
   assert.equal(w.clock.nowMs,at(h,m,d))
+  assert.equal(view(w).folio.routes[site].minutes,d===0?1:2)
   assert.notEqual(boundary(w).kind,'hearingCall')
   await go(w,site)
   assert.ok(action(w,'joint'))
+  assert(w.clock.nowMs+6*60000<[at(17,30),at(15,30,1),at(18,0,2)][d])
+  const old=fresh()
+  delete old.watch.folio
+  await settle(old,at(h,m-1,d))
+  assert.equal(boundary(old).atMs,at(h,m+(d===0?0:1),d))
  }
  const w=fresh()
  await go(w,'market');await g(w,'strip')

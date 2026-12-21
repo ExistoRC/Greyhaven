@@ -12,6 +12,14 @@ import {tideInput,tideAction,tideView,ADA} from './tide.mjs'
 import {yardAction,yardView,privateLane,nora} from './yard.mjs'
 import {lampInput,lampAction,lampView,studyQuestions,echoes as privateReceipts,lodgingEnabled} from './lamplight.mjs'
 import {enabled as wardEnabled,letterDay,streetSlots,onStairs,lanes,pointNow,points as doorPoints} from './wards/routine.mjs'
+import {bellReceipt,readBell,bellWindow} from './wards/bell.mjs'
+import {active as hasRegister,isShift,openRegister,handleRegister,onExchange,rememberDemand,rollRegister} from './first-watch/records.mjs'
+import {atlas,provenance} from './first-watch/atlas.mjs'
+import {tasks as listTasks} from './first-watch/tasks.mjs'
+import {fare} from './first-watch/routes.mjs'
+import {courierReceipt} from './wards/relay.mjs'
+import {applyOccupations} from './wards/neighbours.mjs'
+import {streetZone} from './wards/presence.mjs'
 import {wardAction,wardView,wardInput} from './wards/service.mjs'
 export {motionChanged as wardMotion} from './wards/routine.mjs'
 export {yardStep,yardView} from './yard.mjs'
@@ -25,11 +33,7 @@ function geometry(name,kind){
   .filter(m=>m[2]===kind).map(m=>[m[1],m[3].split(',').map(Number)]))
 }
 export const stops=geometry('STOPS','Vector2')
-const districts=geometry('DISTRICTS','Rect2')
-export const zone=([x,z])=>onStairs([x,z])?'market':Object.keys(districts).find(id=>{
- const [u,v,a,b]=districts[id]
- return x>=u&&x<u+a&&z>=v&&z<v+b
-})??'street'
+export const zone=streetZone
 if(Object.keys(stops).length!==13||Object.keys(stops).some(k=>zone(stops[k])!==k))throw Error('镇区测绘数据有误')
 const point={x:z.number().min(-105).max(105),z:z.number().min(-110).max(105)}
 export const patrolInput=z.object({...point,fx:z.number().min(-1).max(1),fy:z.number().min(-1).max(1).optional(),fz:z.number().min(-1).max(1),hold:z.boolean(),low:z.boolean()}).strict()
@@ -38,12 +42,14 @@ export const action=z.discriminatedUnion('type',[
  z.object({type:z.literal('council'),mode:z.enum(['solo','room','atlas','town','index','separate','combined','live','help'])}).strict(),
  z.object({type:z.literal('bookmark'),id:z.enum(['hand1','hand2','hand3']),token:z.union([z.literal(''),z.string().uuid()]),...point}).strict(),
  z.object({type:z.literal('rewind'),id:z.string().regex(/^(?:hand[123]|phase[0-7]|risk|old|back|rest|dawn)$/),token:z.string().uuid()}).strict(),
+ z.object({type:z.literal('readBell')}).strict(),
+ z.object({type:z.literal('folio'),op:z.enum(['accept','track','cover','recover']),id:z.string().max(90)}).strict(),
  tideInput,worksInput,capeInput,
  z.object({type:z.literal('yard'),op:z.enum(['permit','show']),...point}).strict(),
  z.object({type:z.literal('margin'),op:z.string().max(20),stamp:z.string().max(48)}).strict(),
  z.object({type:z.literal('chime'),until:z.string().max(24)}),
  z.object({type:z.literal('step'),...point}),
- z.object({type:z.literal('travel'),where:z.enum(Object.keys(stops))}),
+ z.object({type:z.literal('travel'),where:z.enum(Object.keys(stops)),minutes:z.number().int().min(0).max(15).optional()}),
  z.object({type:z.literal('letter'),part:z.enum(['wax','tide','number']),...point}),
  z.object({type:z.literal('observe'),stage:z.number().int().min(0).max(3),...point}),
  z.object({type:z.literal('search'),...point}),
@@ -83,6 +89,7 @@ function recordLeg(w,seen,stamp){
  // Migrate an earlier save, which had no way to complete a leg unseen.
  a.sources??=w.traces.slice(0,i).map(t=>({...t,source:'sight'}))
  const row={actorId:'noah',place:posts[i],time:formatTime(stamp),source:seen?'sight':'copy',text:seen?sights[i]:copies[i]}
+ if(isShift(w))row.atMs=stamp
  a.sources.push(row)
  if(seen){
   w.traces.push(row)
@@ -122,8 +129,11 @@ export function boundary(w){
  if(w.turn===2&&['pending','deferred','heard'].includes(w.visit?.status)){
   before('visit',w.visit.expiresAtMs-6*60000,'赴约截止前六分钟','约好的工夫快到头了——再这么耗下去，怕是要错过当面核对的机会。')
  }
- // At 17:55 it is already too late to file a six-minute appeal. Leave one
- // street crossing and a minute to read. Only the accelerated watch stops.
+ // A review needs six minutes, the walk to the applicant and time to read.
+ // The old rehearsal keeps the original fixed one-minute crossing.
+ const mail=bellWindow(w)
+ if(mail&&!w.thread.plan.read)before('bellPost',mail,'小钟回话的约定','对方约好把便条留在档案馆。按 J 查看口信。')
+ if(isShift(w)&&w.watch.folio.file&&!w.watch.folio.collected)before('fileReady',w.watch.folio.file+600000,'补查存根备妥','回档案馆，在值房公务里亲自领取。')
  if(w.wards?.letter&&!w.wards.collected){
   before('paperReady',at(12,30,letterDay(w.wards.letter)),'网房窗口可以取回条了','按 I 选北堤旧居的网房寄宿屋，去看看十六号的便条送到没有。')
  }
@@ -138,7 +148,7 @@ export function boundary(w){
   before('waterLastPail',at(6,50,1),'轮到四号的外婆了','六点五十轮到她。过几分钟，到水柱或四号家门口问问。')
   before('waterDone',at(6,56,1),'水桶应已提回家','可以去看看外婆是否顺利烧上了早饭。')
  }
- const reminder=hearingCall(w)
+ const reminder=hearingCall(w,isShift(w)?key=>fare(w,key).minutes:null)
  if(reminder)before('hearingCall',reminder.atMs,reminder.name,reminder.detail)
  if(w.agency?.ledger?.cases.some(c=>!c.closed)){
   const day=w.clock.day
@@ -210,6 +220,9 @@ export function create(slot='',{council=false}={}){
   if(wardEnabled(w)){
    w.watch.postings.dale='market'
    w.watch.mapVersion=3
+   w.watch.routeEdition=12
+   applyOccupations(w)
+   openRegister(w)
   }
   if(w.council)w.margin.history[0].text='诺拉在同一行字下面画了两个圈。一个圈是新墨，一个圈里，写着她父亲的名字。值房的打算还没送到。'
  }
@@ -268,6 +281,7 @@ function locate(w,m){
 }
 function after(w){
  const a=w.watch
+ if(a.routeEdition>=12&&w.turn===2&&w.act.pledge&&w.act.delivery==='accepted')a.goodbye??=w.clock.nowMs
  // Some actions advance the legacy clock internally (e.g. an errand).
  while(running(w)&&a.leg+dwell[a.stage]<=w.clock.nowMs)recordLeg(w,false,a.leg+dwell[a.stage])
  return w
@@ -283,9 +297,21 @@ export async function settle(w,ms){
  }
  events.push(...await settleTime(w,ms))
  after(w)
+ rollRegister(w)
  return events
 }
 export async function command(w,m,speak){
+ const prior=w.chat.length,turn=w.turn
+ const game=await perform(w,m,speak)
+ if(isShift(game)){
+  onExchange(game,prior,m)
+  if(m.type==='advance'&&m.choice===0&&turn===4&&game.turn>4)game.watch.folio.registerOpened=true
+  rememberDemand(game)
+  rollRegister(game)
+ }
+ return game
+}
+async function perform(w,m,speak){
  if(m.type==='restart')return openBook(w.watch.studySlot)
  if(m.type==='ending')return townCommand(w,m,speak)
  requireThat(!w.verdict,'这卷案宗已经落印封存，再动不得笔了。')
@@ -303,6 +329,8 @@ export async function command(w,m,speak){
   delete a.works.feet
  }
  switch(m.type){
+ case 'folio':return handleRegister(w,m,settle,()=>listTasks(w))
+ case 'readBell':readBell(w);return w
  case 'ward':{
   const parsed=wardInput.parse(m),prior=[w.where,a.pos,a.at]
   locate(w,m)
@@ -334,9 +362,13 @@ export async function command(w,m,speak){
  case 'go': throw Error('眼下这卷案簿还办不了这桩事，不妨另寻他径。')
  case 'travel':
   requireThat(Object.hasOwn(stops,m.where),'手头这张灰港街图上，可找不着这个地名。')
-  if(w.where!==m.where){
-   w.where='street'
-   await settle(w,w.clock.nowMs+60000)
+  {
+   const travel=fare(w,m.where)
+   requireThat(travel.minutes>=0&&(m.minutes===undefined||m.minutes===travel.minutes),'出发位置变了，请重新查看路线。')
+   if(travel.minutes){
+    w.where='street'
+    await settle(w,w.clock.nowMs+travel.minutes*60000)
+   }
   }
   w.where=m.where
   a.pos=stops[w.where]
@@ -386,7 +418,7 @@ export async function command(w,m,speak){
   requireThat(!hidden(w,m.id),'眼下这会儿不方便搭话，另找个时机再来吧。')
   const p=townView(w).people.find(c=>c.id===m.id)
   const line=!m.free&&[inquiry(w,p),p?.options.length&&marginInterview(w,m.id),
-   ...(p?.place===w.where&&p.options.length?studyQuestions(w,m.id):[])].find(pair=>pair&&pair[0]===m.text)
+   ...(p?.place===w.where&&p.options.length?[...studyQuestions(w,m.id),...isShift(w)?provenance(w,m.id):[]]:[])].find(pair=>pair&&pair[0]===m.text)
   if(line&&line[0]===m.text){
    w.chat.push({id:p.id,name:p.name,q:m.text,a:line[1],event:'',turn:w.turn,time:formatTime(w.clock.nowMs),source:'interview'})
    const report=p.name+'说，「'+line[1]+'」'
@@ -448,10 +480,11 @@ export function view(w){
   const place=placeOf(w,model)
   // A moving cast member retains the story conversation only where that
   // person and the player have actually met. No second standing body.
-  if(Object.hasOwn(slots,p.id)&&!(slots[p.id]&&model.initial&&place===w.where&&
+  const scheduled=Object.hasOwn(slots,p.id),contact=w.thread?.other===p.id
+  if(scheduled&&!(slots[p.id]&&!slots[p.id].indoor&&(model.initial||contact||model.tier>=1)&&place===w.where&&
    p.options.length&&zone(pointNow(w,p.id))===place))continue
   if(!Object.hasOwn(stops,place)&&place!=='route')continue
-  if(!model.initial){
+  if(!model.initial&&!contact&&!scheduled){
    const key=Number(model.id.slice(1))
    if(model.job!=='分拣员'&&(key+7*w.turn)%9!==0)continue
    counts[place]=(counts[place]??0)+1
@@ -463,9 +496,11 @@ export function view(w){
   const follow=options.length&&marginInterview(w,p.id)
   if(follow)options.unshift(follow[0])
   if(options.length&&place===w.where)options.unshift(...studyQuestions(w,id).map(pair=>pair[0]))
+  if(isShift(w)&&options.length&&place===w.where)options.unshift(...provenance(w,id).map(pair=>pair[0]))
   const position=wardEnabled(w)&&id==='dale'&&place==='market'?[7,-16]:wardEnabled(w)&&id==='martha'&&place==='desk'?doorPoints.visitor:w.margin?.edition===4&&(id==='nora'&&place==='market'?nora:id==='ada'&&place==='pier'?ADA:id==='otto'&&place==='gate'?OTTO:null)
-  const fixed=position?{x:position[0],z:position[1]}:{}
-  people.push({id,name,job,gender,age,type,rank,pose,options:options.map(menuText),place,...fixed})
+  const stand=position??(wardEnabled(w)?id==='nelly'?doorPoints.stall:id==='hermann'&&w.turn!==7?doorPoints.warden:null:null)
+  const fixed=stand?{x:stand[0],z:stand[1]}:{}
+  people.push({id,name,job,gender,age,type,rank,pose,options:options.map(menuText),place,...(contact?{priority:true}:{}),...fixed})
  }
  const stage=w.turn?4:a.stage
  const dossier=(a.sources??w.traces.slice(0,a.stage).map(t=>({...t,source:'sight'}))).filter(t=>a.stage===4||t.source==='sight')
@@ -493,7 +528,12 @@ export function view(w){
  if(w.verdict&&lodgingEnabled(w))extra.receipts=privateReceipts(w)
  if(lamp){
   extra.lamp=lamp
-  if(wardEnabled(w))extra.ward=wardView(w)
+  if(wardEnabled(w)){
+   extra.ward=wardView(w)
+   if(w.thread?.plan)extra.bell=bellReceipt(w)
+   const courier=courierReceipt(w)
+   if(courier)extra.courier=courier
+  }
   if(extra.ward)extra.ward.walkers=extra.ward.walkers.filter(walker=>{
    const local=people.find(p=>p.id===walker.id)
    if(!local)return true
@@ -503,6 +543,7 @@ export function view(w){
   if(w.turn===2)v.description='托马斯最后一班的工钱账，能和纪念碑上的名字对上吗？交卷后仍能调查。回住处按 N。'
   if(lamp.filed)v.description=lamp.filing
  }
+ if(isShift(w))extra.folio=atlas(w,{...v,...extra})
  return {...v,...extra,people,knock,dossier,boundary:boundary(w),body:{x:a.pos[0],z:a.pos[1]},marks:a.marks,inspected:a.sites,inferred:a.inferred,
   tail:{stage,seconds:Math.max(0,(w.clock.nowMs-a.leg)/1000)},hasBell:w.sawBell}
 }

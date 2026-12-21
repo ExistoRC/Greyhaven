@@ -9,6 +9,7 @@ var focus:=Vector2(0,-4)
 var height:=107.
 var font:Font
 var g
+var eye:Dictionary={}
 
 func begin(game,face:Font)->void:
 	g=game
@@ -31,7 +32,7 @@ func place()->void:
 	queue_redraw()
 
 func _process(dt:float)->void:
-	if not g.focused:return
+	if not g.focused or get_viewport().gui_get_focus_owner() is LineEdit:return
 	var before:=focus
 	axis+=(float(Input.is_key_pressed(KEY_E))-float(Input.is_key_pressed(KEY_Q)))*dt*.89
 	var move:=Vector2(float(Input.is_key_pressed(KEY_D))-float(Input.is_key_pressed(KEY_A)),float(Input.is_key_pressed(KEY_S))-float(Input.is_key_pressed(KEY_W)))
@@ -54,14 +55,23 @@ func screen(p:Vector2,up:float)->Vector2:
 func _draw()->void:
 	var seen:=[]
 	var last:=Vector2.INF
-	for event in g.data.traces:
+	for event in g.data.traces if not eye else []:
 		if not event.place in g.Plan.STOPS:continue
 		var p:=screen(g.Plan.STOPS[event.place],11.)
 		if last.is_finite():draw_dashed_line(last,p,Color("e7b877"),2.8,9.,true)
 		last=p
 		seen.append(event.place)
+	if eye:
+		for event in eye.events:
+			if event.kind!="seen" or not event.where in g.Plan.STOPS:continue
+			if event.where in seen:continue
+			seen.append(event.where)
+			var point:=screen(g.Plan.STOPS[event.where],6.)
+			draw_arc(point,14.,0,TAU,32,Color("efcd7b"),2.,true)
 	var used:=[]
 	var sites:=["desk","post","chapel","hall","pier","east","market","inn","mine","gate"]
+	for place in seen:
+		if place not in sites:sites.append(place)
 	if g.data.has("cape"):sites.append_array(Chart.WALK.keys())
 	for id in sites:
 		var foot:bool=id in Chart.WALK

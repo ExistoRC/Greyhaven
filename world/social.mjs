@@ -1,6 +1,9 @@
 import {hash} from './citizens.mjs'
 import {memory,placeOf,record} from './evolution.mjs'
 
+import {linked} from './wards/routine.mjs'
+import {publicSite} from './wards/presence.mjs'
+import {arrangeBell,bellQuestion,helloBell} from './wards/bell.mjs'
 const askBell='听说海边有口缠红线的小钟？'
 const discreet='能私下查查那根红线吗？'
 const askAround='帮我问问街坊，谁见过小钟？'
@@ -15,7 +18,7 @@ const knows=(p,key)=>p.known.includes(key)
 const threadParty=(w,p)=>w.thread&&(w.thread.owner===p.id||w.thread.other===p.id)
 
 export function threadQuestions(w,p,activity){
- const options=threadParty(w,p)?[report]:canCommission(w,p)?[discreet,askAround]:owners.includes(p.id)?[askBell]:[]
+ const options=threadParty(w,p)?[report]:canCommission(w,p)?[discreet,askAround]:owners.includes(p.id)?[bellQuestion(w,p,askBell)]:[]
  if(activity.companionId&&!threadParty(w,p))options.push(aside)
  return options
 }
@@ -30,23 +33,38 @@ export function discussThread(w,p,q){
  const keeper=p.id==='hermann'
  if(!owners.includes(p.id)&&!threadParty(w,p))return
  const quiet=q===discreet||/私下|别外传|不要声张|保密/.test(q)
- const related=q===askBell||q===askAround||q===report||/回声会|小钟|红线/.test(q)
+ const related=q===helloBell||q===askBell||q===askAround||q===report||/回声会|小钟|红线/.test(q)
  if(!related)return
  if(threadParty(w,p)){
   const clue=memory(w,p.id).find(x=>x.object==='private-thread-report')
-  if(clue&&p.threadReply)return {reply:p.threadReply,label:report}
+  if(clue&&p.threadReply){
+   const b=w.thread.plan
+   if(b){
+    if(w.thread.done&&p.id===(w.thread.other||w.thread.owner))b.read=w.clock.nowMs
+    else if(p.id===w.thread.owner)b.told=w.clock.nowMs
+   }
+   return {reply:p.threadReply,label:report}
+  }
   if(w.thread.other===p.id)return {reply:'问的时候人太多。等他们散了，我自己看一眼。',label:report}
   return {reply:keeper?'等这盏灯的油添完。我有两只手，只够做一桩事。':'先让我把这筐梨卖完。',label:report}
  }
  const declines=/不用|不必|不想|别查|别问|别打听|莫问|不要查|不要打听|算了/.test(q)
  if(canCommission(w,p)&&!declines&&(quiet||q===askAround||/问问|打听/.test(q))){
   w.thread={owner:p.id,quiet,askedAt:w.turn,trust:p.trust,agreed:p.asked.includes('答应点名')}
+  if(linked(w)){
+   w.thread.paper=!!w.knotSource
+   arrangeBell(w,p)
+  }
   record(w,p.id,quiet?'档案员托我独自查一查红线':'档案员托我向街坊打听小钟','private-thread-brief',null,'当面转述')
   const reply=keeper
    ?quiet?'我先把门闩上。钟舌还在不在，摸一下就知道。':'我可以查。至于问谁，我得自己挑。'
    :quiet?'知道啦，哪能让半条街都听见呢。':'街坊都来我这儿买梨。秤砣一起一落，就问出来了。'
   const event=quiet?'你托'+p.name+'私下查那根红线。':'你请'+p.name+'向街坊打听海边的小钟。'
   return {reply,event,label:quiet?discreet:askAround}
+ }
+ if(linked(w)){
+  if(!keeper)w.knotSource=true
+  return {reply:keeper?'圣维尔堂的祭台上倒扣着一口小铜钟，底下压了根红线。有人说是回声会放的，我可没看见是谁。':'昨天我外甥从海边回来，往秤盘下塞了个红线纸结。他说有人用小钟诱活人替死人应名。我问他亲眼见过没有，他就跑了。',label:askBell}
  }
  const reply=keeper
   ?'祭台上有口小铜钟，倒扣着，底下压了根红线。外头说是回声会放的。我没见谁来放过。'
@@ -90,7 +108,7 @@ function leaveReport(w,p,reply,last){
 // passed at arm's length, but a second witness needs a full interval to check it.
 export function settleThread(w){
  const job=w.thread
- if(!job||w.turn<=job.askedAt||job.done)return
+ if(!job||job.plan||w.turn<=job.askedAt||job.done)return
  const owner=person(w,job.owner)
  if(job.other){
   const other=person(w,job.other)
@@ -216,12 +234,12 @@ export function streetLife(w){
  const street=new Map()
  const byId=new Map(w.people.map(p=>[p.id,p]))
  function pair(a,b,say,hear){
-  if(!a||!b||a===b||street.has(a.id)||street.has(b.id)||placeOf(w,a)!==placeOf(w,b))return false
+  if(!a||!b||a===b||!publicSite(placeOf(w,a))||street.has(a.id)||street.has(b.id)||placeOf(w,a)!==placeOf(w,b))return false
   street.set(a.id,idle('talk',say,b.id))
   street.set(b.id,idle('listen',hear,a.id))
   return true
  }
- if(w.thread?.metAt===w.turn)pair(byId.get(w.thread.owner),byId.get(w.thread.other),'用手指比画铜钟的大小','停下手里的活听人说话')
+ if(w.thread?.metAt===w.turn&&(!w.thread.plan||w.clock.nowMs<w.thread.plan.met+60000))pair(byId.get(w.thread.owner),byId.get(w.thread.other),'用手指比画铜钟的大小','停下手里的活听人说话')
  if(w.turn===0)for(const scene of encounters){
   if(w.thread?.owner===scene.a||w.thread?.owner===scene.b)continue
   pair(byId.get(scene.a),byId.get(scene.b),scene.action,scene.response)

@@ -3,6 +3,9 @@ import {at} from '../clock.mjs'
 import {population} from '../citizens.mjs'
 import {resolve} from '../ending.mjs'
 import {memory} from '../evolution.mjs'
+import {validWards} from '../wards/service.mjs'
+import {validBell} from '../wards/bell.mjs'
+import {validRelay} from '../wards/relay.mjs'
 
 const residents=new Set(population().map(p=>p.id))
 const validPence=n=>Number.isSafeInteger(n)&&n>=0
@@ -62,6 +65,18 @@ export function derive(slot,w){
  if(delivery!=='unknown'&&w.knock?.outcome&&w.knock.outcome!==delivery)invalid()
  const seed={route,ink,delivery,signed:[...w.signed],lost,aid:w.council?.sent?.paid===1,
   secret:w.hasName,marks:[...marks],trust:Object.fromEntries([...residents].map(id=>[id,people.get(id).trust]))}
+ // Never grant a courier or reveal testimony just because the player visited a door.
+ // Preserve the identity of pre-Footsteps volumes, including their existing saves.
+ if(w.watch.routeEdition>=12){
+  if(!validWards(w)||!validBell(w)||!validRelay(w))invalid()
+  const a=w.wards,b=w.thread?.plan,district={}
+  if(a?.asked)district.water=a.result||'expired'
+  if(a?.bowl)district.bowl=a.bowl
+  if(a?.letter)district.letter=a.collected?'read':'left'
+  if(b?.read)district.bell={by:w.thread.other||w.thread.owner,result:b.result}
+  else if(b?.sent)district.bell={result:'sealed'}
+  if(Object.keys(district).length)seed.neighbourhood=district
+ }
  // Carry the technique and its price, never the personal journal or a
  // room's ward. Leave the hash for existing, pre-lodging volumes untouched.
  if(w.lamp){

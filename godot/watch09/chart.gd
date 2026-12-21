@@ -10,6 +10,7 @@ var heading:float
 var font:Font
 var names:Dictionary
 var next_key:String
+var signs:Dictionary={}
 var history:Array
 var focus:=""
 var restricted:=Rect2()
@@ -77,6 +78,10 @@ func _draw() -> void:
 		var p:=plot(coordinate(key))
 		var q:=label_point(key)
 		var color:=brass if key==next_key else (Color("93d3c6") if key in WALK else Color("dad6bf"))
+		if signs.has(key):
+			color=signs[key]
+			draw_arc(p,8,0,TAU,32,color,2.,true)
+			draw_rect(Rect2(q-Vector2(54,19),Vector2(108,38)),color,false,1.5)
 		if focus==key:color=Color.WHITE
 		draw_line(p,q,color,1.35)
 		draw_circle(p,4,color)

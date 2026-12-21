@@ -38,6 +38,7 @@ func run()->void:
 		if not await street():return
 		key(KEY_B)
 		if not press("拨动怀表") or not await settle():return
+		if g.ui.watch.timepiece.checking and (not press("确认等待") or not await settle()):return
 	if not check(g.data.turn==2 and g.has_appointment(),"Receipt leads to visitor"):return
 	await frame("visit")
 	if not await street():return

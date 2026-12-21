@@ -5,6 +5,32 @@ extends Node
 var english:=false
 var words:Dictionary={}
 var english_resource:=Translation.new()
+var zh_resource:=Translation.new()
+# Short forms used by the original bilingual ledger are still the wire values.
+# Apply the new wording at the display boundary, including old saved receipts.
+const TERMS={
+	"联同轮值官具名申复":"和轮值官共同签名申请复查",
+	"联名申复席":"共同签名的复查名额",
+	"具名申复":"签字申请复查",
+	"申复席":"正式复查名额",
+	"申复":"申请复查",
+	"联名":"共同签名",
+	"联署":"共同签名",
+	"具名借阅":"签字确认借阅",
+	"具名抄送":"签字后抄送",
+	"具名":"签字确认",
+	"签收补核单":"拿回缺材料的通知",
+	"签领回条":"收下核准凭据",
+	"按 G 查看页边回执":"按 J 查看交接回条",
+	"按 G 看是谁要你替他出面":"按 J 看答应过谁",
+	"G   页边":"G   民间委托"
+}
+func plain(s:String)->String:
+	if not s:return s
+	var out:=s
+	for k in TERMS:
+		if out.contains(k):out=out.replace(k,TERMS[k])
+	return out
 var buckets:Dictionary={}
 var formats:Array=[]
 var han:=RegEx.create_from_string("[一-龥]")
@@ -36,8 +62,13 @@ func _ready()->void:
 	if night is Dictionary:table.merge(night,false)
 	var ward=JSON.parse_string(FileAccess.get_file_as_string("res://../localization/wards-en.json"))
 	if ward is Dictionary:table.merge(ward,true)
+	var foot=JSON.parse_string(FileAccess.get_file_as_string("res://../localization/footsteps-en.json"))
+	if foot is Dictionary:table.merge(foot,true)
 	# The street UI selects its own language. Event receipts and replies in
 	# the general journal reuse the exact same bilingual source strings.
+	var first=JSON.parse_string(FileAccess.get_file_as_string("res://../localization/first-watch-en.json"))
+	if first is Dictionary:table.merge(first,true)
+	zh_resource.locale="zh_CN"
 	var doors=JSON.parse_string(FileAccess.get_file_as_string("res://../world/wards/text.json"))
 	if doors is Dictionary:
 		for pair in doors.values():
@@ -77,8 +108,12 @@ func _ready()->void:
 
 func activate(enabled:bool,save:=true)->void:
 	english=enabled
-	if english:TranslationServer.add_translation(english_resource)
-	else:TranslationServer.remove_translation(english_resource)
+	if english:
+		TranslationServer.remove_translation(zh_resource)
+		TranslationServer.add_translation(english_resource)
+	else:
+		TranslationServer.remove_translation(english_resource)
+		TranslationServer.add_translation(zh_resource)
 	TranslationServer.set_locale("en" if english else "zh_CN")
 	DisplayServer.window_set_title("Greyhaven  /  The Thirteenth Bell" if english else "灰港  /  第十三声钟")
 	if not test_mode and save:
@@ -124,6 +159,9 @@ func _convert(s:String)->String:
 	while pos<t.length():
 		var hit:=""
 		for key in buckets.get(t[pos],[]):
+			# “ 分” is a unit only after a number. It must not eat the
+			# opening of a place name such as “ · 分拣窗”.
+			if key==" 分" and (pos==0 or not t[pos-1].is_valid_int()):continue
 			if t.substr(pos,key.length())==key:
 				hit=key
 				break
@@ -153,8 +191,22 @@ func _process(dt:float)->void:
 		var c=weak.get_ref()
 		if c==null or not c.is_inside_tree():continue
 		active.append(weak)
-		if english and c.is_visible_in_tree():_refresh(c)
+		if c.is_visible_in_tree():
+			if english:_refresh(c)
+			else:_clear_words(c)
 	controls=active
+
+func _clear_words(c)->void:
+	if not (c is Button or c is Label):return
+	var s:String=c.text
+	if not s or c.get_meta("plain_src","")==s:return
+	c.set_meta("plain_src",s)
+	var readable:=plain(s)
+	if s==readable:return
+	zh_resource.add_message(s,readable)
+	c.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_ALWAYS
+	c.notification(NOTIFICATION_TRANSLATION_CHANGED)
+	if c.has_meta("box_height") and c.get_meta("box_height")>0:fit(c,readable)
 
 func _refresh(c)->void:
 	var s:String=c.placeholder_text if c is LineEdit else c.text
@@ -169,7 +221,6 @@ func _refresh(c)->void:
 			fit(c,text)
 
 func fit(c,text:String)->void:
-	if not english:return
 	var size0:int=c.get_meta("point")
 	var pt:=size0
 	var w:float=c.get_meta("box_width")

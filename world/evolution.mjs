@@ -3,6 +3,7 @@ import {attendedChapter} from './release-memory.mjs'
 import {prepareStoryRecords,storyIndex,storyStateView} from './release-memory.mjs'
 import {hash,ranks,places} from './citizens.mjs'
 
+import {actualSite,publicSite} from './wards/presence.mjs'
 const rumour='public-shift-rumour'
 const shift='public-shift'
 
@@ -75,7 +76,7 @@ function offstage(w){
   const peer=p.relations.map(id=>people.get(id)).find(x=>x&&x!==p&&!x.known.includes(e.object)&&
    (x.place!==p.place||(!busy.has(x.id)&&!busy.has(p.id))))
   if(!peer)return
-  const channel=peer.place===p.place?'当面转述':'便条送达'
+  const channel=peer.place===p.place&&publicSite(peer.place)?'当面转述':'便条送达'
   return {characterId:p.id,chapterId:e.chapterId,branchId:w.work.branchId,
    eventId:e.id,confirmed:e.status==='confirmed',visible:p.known.includes(e.object),target:peer.id,
    duty:p.goal,channel,action:'转告'+peer.name,cost:'占用一次休息',effect:e.value,change:e.object,
@@ -100,6 +101,8 @@ function offstage(w){
 // 旧卷曾把上工中的玛莎也放在东街。读取旧卷和结算新时段使用同一条班表规则。
 export function placeOf(w,p){
  if(w.watch){
+  const position=actualSite(w,p.id,w.clock?.nowMs??0)
+  if(position!==undefined)return position
   if(p.id==='noah'&&!w.turn&&[1,2,3].includes(w.watch.stage))return 'route'
   if(p.id==='hermann')return w.turn===7?'desk':'chapel'
   if(p.id==='grace')return 'inn'

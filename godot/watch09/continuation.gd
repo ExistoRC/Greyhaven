@@ -143,6 +143,10 @@ func _choice(g,ui,rows:VBoxContainer,a:Dictionary)->void:
 	b.reparent(rows,false)
 	var note:String=a.get("hint","")
 	var cost:String=a.get("cost","")
+	if a.id=="death":
+		cost="断环 · 致命危险"
+		b.add_theme_color_override("font_color",Color("fdada1"))
+		b.get_theme_stylebox("normal").bg_color=Color("080c0d")
 	var amount:=0
 	if cost:
 		var cost_width:=ceili(ui.font.get_string_size(g.language.render(cost) if "language" in g else cost,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x)+12

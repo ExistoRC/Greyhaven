@@ -53,7 +53,7 @@ export function morning(s, note) {
     const [title, call] = rounds[round(s)]
     note('轮值簿 · '+title+'。'+call)
   }
-  if (d.shelter === s.day-1) {
+  if (d.shelter === s.day-1 || d.pumpMail === s.day-1) {
     s.ward = true
     note('奥珀尔已读过求助条，亲自领来一个肯陪夜的护工。他答应守到下一次纸上来潮。')
   }

@@ -210,7 +210,7 @@ func do_action(g,id:String)->void:
 func received(g,cmd:Dictionary)->void:
 	ready=true
 	if cmd.op=="sync":
-		if g.page in PAGES or g.page=="lodgings":g.ui.show_page(g.page)
+		if g.page in PAGES or g.page in ["lodgings","travel","hours","clock"]:g.ui.show_page(g.page)
 		return
 	if cmd.op=="travel":
 		reset_others(g)

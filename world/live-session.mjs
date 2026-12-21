@@ -21,7 +21,7 @@ export class LiveSession{
   this.notice=''
  }
  status(){
-  return {enabled:this.enabled,available:!!this.remote,pending:this.front?.job.m.id??'',background:!!this.back,notice:this.notice}
+  return {...(this.remote?.profile?{profile:this.remote.profile}:{}),enabled:this.enabled,available:!!this.remote,pending:this.front?.job.m.id??'',background:!!this.back,notice:this.notice}
  }
  reset(on=false){
   this.front?.abort.abort()
@@ -32,7 +32,7 @@ export class LiveSession{
  }
  async operate(w,m,normal){
   if(m.type==='ai'){
-   if(m.enabled&&!this.remote)throw Error('本机尚未配置 SubQ。')
+   if(m.enabled&&!this.remote)throw Error('请先设置对话模型。')
    return {game:w,temporary:true,after:()=>this.reset(m.enabled)}
   }
   if(m.type==='agency'){

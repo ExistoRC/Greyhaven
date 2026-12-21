@@ -26,6 +26,7 @@ const story=[
  ['翌晨','雾潮散去。昨夜的事实已经封存。']
 ]
 const say=(w,text)=>w.events.push({turn:w.turn,time:time(w),text})
+import {relayLine,relayTopic} from './wards/relay.mjs'
 const person=(w,id)=>w.people.find(p=>p.id===id)
 const publicNews=(w,where,key,text)=>{w.topic={where,key:'public-'+key,text}}
 const check=(ok,m)=>{if(!ok)throw Error(m)}
@@ -58,6 +59,7 @@ export function questions(w,p,activity){
  if(w.clock&&w.turn===1&&w.knock&&['noah','martha'].includes(p.id))return []
  const v=cast[p.id]&&w.turn<=2&&presence(w.act)[p.id]?lines(w.act,p.id).slice(0,-2).map(x=>x.label):[]
  if(canAskSender(w,p))v.unshift(senderQuestion)
+ if(relayLine(w,p.id))v.unshift(relayTopic)
  const common=['今天在忙什么？','这几天有什么消息？']
  if(w.verifiedBy.includes(p.id))common.unshift('后来您自己去查了什么？')
  if(w.turn>=2&&w.turn<=6&&w.petitionAt!==w.turn&&!p.asked.includes('核查委托')&&!['edward','austin','finch'].includes(p.id))common.push('愿意替我核实工钱吗？')
@@ -71,6 +73,7 @@ function chat(w,id,q){
  check(p&&placeOf(w,p)===w.where&&q.trim()&&q.length<=180,'对方不在这里，或问题太长。')
  let reply,action='与档案员闲谈',change=''
  const silent=p.literacy.startsWith('识数')
+ if(q===relayTopic&&relayLine(w,id))return finish(relayLine(w,id),'',relayTopic)
  const thread=discussThread(w,p,q)
  if(thread)return finish(thread.reply,thread.event||'',thread.label)
  if(canAskSender(w,p)&&(q===senderQuestion||/谁.{0,4}(寄|投递)|寄信人/.test(q))){

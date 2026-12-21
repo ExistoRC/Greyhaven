@@ -137,7 +137,7 @@ func toggle(g)->void:
 	if pinned:
 		g.works.pinned=false
 		g.tide.pinned=false
-	if g.page=="margin":g.open("")
+	if g.page in ["margin","offers"]:g.open("")
 	if pinned:
 		g.ui.notice("退件 413。去分拣窗具名借阅，或绕过邮局东墙，查看字盘背面。" if not g.data.yard.item else "把纸交给梨市的诺拉。",6.)
 	else:g.ui.notice("已转回原先的调查。")

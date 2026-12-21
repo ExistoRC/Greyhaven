@@ -336,11 +336,17 @@ export function marginBoundary(w){
  const s=w.margin,c=cases[s?.index]
  return c&&valid(w)?{name:c.paper+'交接',detail:'在'+places[destination(s,c)]+'交接。'+places[c.street]+'的争执也在此刻。停表时维尔还在原地，赶路请用街图。'}:null
 }
-export function hearingCall(w){
+export function hearingCall(w,travel){
  const s=w.margin,c=cases[s?.index]
  if(s?.edition!==4||!valid(w)||!c||w.clock.nowMs<c.opens||s.request||
     s.tried&&!s.needProof||w.agency?.ledger?.seats[s.index])return
  const end=Math.min(c.bell,at(18,0,s.index))
+ if(travel){
+  const minutes=Math.max(0,travel(c.street))
+  return {atMs:end-(7+Math.max(1,minutes))*MINUTE,name:places[c.street]+' · 复查将截止',
+   detail:'路上约 '+minutes+' 分钟。问'+first(w,c.worker)+'是否签字要六分钟，须在 '+hhmm(end)+' 前办完。'+
+    (end<c.bell?'错过复查仍能在试铃前另封警讯。':'留在原地，就只能看见这里的事。')}
+ }
  return {atMs:end-8*MINUTE,name:places[c.street]+' · 申复将截止',
   detail:'去现场至多一分钟。问'+first(w,c.worker)+'是否具名要六分钟，须在 '+hhmm(end)+' 前办完。'+
    (end<c.bell?'错过这席仍能在试铃前另封警讯。':'留在这里会按此处的见闻结算。')}

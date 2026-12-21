@@ -1,6 +1,7 @@
 import {z} from 'zod'
 import {refreshCastText} from './citizens.mjs'
 import {slotName} from './session.mjs'
+import {onExchange} from './first-watch/records.mjs'
 import {LiveSession} from './live-session.mjs'
 import {bookshelf,isBook} from './bookmarks.mjs'
 import {callSavant,configured} from './savant.mjs'
@@ -37,8 +38,8 @@ export function attachTown(app,{db,latest,insert,port,gate,test,speak,query,rule
  let closing
  const shelf=rules?.openBook?bookshelf(db,rules.stops):null
  const owns=(slot,id)=>state.get(slot)?.id===id
- owns.refreshAccess=()=>{
-  remote=configured()?callSavant:null
+ owns.refreshAccess=(custom=null)=>{
+  remote=custom??(configured()?callSavant:null)
   for(const owner of state.values())if(owner.live){
    owner.live.reset()
    owner.live.remote=remote
@@ -115,8 +116,9 @@ export function attachTown(app,{db,latest,insert,port,gate,test,speak,query,rule
    const touched=due.length>0||!!closed||!!reopened||!!patrol?.changed||delivered!==w.agency?.entries.filter(r=>r.deliveredAtMs).length
    // A stale click must not postpone a real deadline. Persist the elapsed
    // timeline even when the accompanying action is rejected.
-   const conflict=!!cmd&&(recovered||revision!==rev||stopped||patrol?.eject||due.some(e=>e.kind!=='postalLeg')||
+   const conflict=!!cmd&&(recovered||revision!==rev||stopped||patrol?.eject||due.some(e=>!['postalLeg','streetContact'].includes(e.kind))||
     touched&&cmd.type==='observe')
+   const chatBefore=w.chat.length
    let issue,game=w,result
    if(cmd&&!conflict){
     const working=structuredClone(w)
@@ -154,6 +156,7 @@ export function attachTown(app,{db,latest,insert,port,gate,test,speak,query,rule
    }else if(pulse&&!release&&live){
     result=await live.collect(game,touched||!!owner.draft)
    }
+   if(!issue&&!conflict&&(cmd?.type==='agency'||!cmd&&game.chat.length>chatBefore))onExchange(game,chatBefore,cmd)
    const changed=recovered||migrated||touched||result?.changed||cmd&&!conflict&&!issue&&!result?.temporary
    db.exec('BEGIN IMMEDIATE')
    try{

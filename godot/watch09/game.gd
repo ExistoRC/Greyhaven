@@ -276,7 +276,7 @@ func check_sight(dt:float)->void:
 func frozen()->bool:
 	if page in wards.PAGES or (busy and sent.get("type","")=="ward"):return true
 	if lodgings.inside(self) or page in lodgings.BUSINESS or (busy and sent.get("type","")=="lodging"):return true
-	if page in ["council","continuation","samples","access"]:return true
+	if page in ["council","continuation","samples","access","hours","travel"]:return true
 	return not active or not focused or page in ["clock","pause","restart","saves","archive","ai","offline","boot","menu","film","credits"] or (page=="margin" and data.get("route")) or closing or (busy and (sent.get("free",false) or sent.get("type") in ["ending","subq","rewind","bookmark"]))
 
 func _process(dt:float)->void:
@@ -517,6 +517,10 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 		if data.get("recoveredVolume",false):ui.notice("本机原卷无法读取，已打开独立恢复卷。原文件已保留。",9.)
 		elif data.get("recovered",false):ui.notice("最近一页损坏，已恢复较早的可读记录。",9.)
 		return
+	if key=="folio" and status<400 and not data.conflict and data.has("folio"):
+		cue("paper")
+		ui.watch.result(sent)
+		return
 	if key=="ward":
 		if status>=400 or data.conflict or data.get("stopped",""):
 			wards.ready=false
@@ -530,7 +534,7 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 			ui.notice(data.get("error","交接有变，请再看一下时间。"),6.)
 			return
 		if key=="observe" and data.tail.stage!=sent.stage:return
-		if page in ["talk","agency","ai"]:ui.show_page(page)
+		if page in ["talk","agency","ai","offers","notes","cover","chapters","hours","travel"]:ui.show_page(page)
 		elif page=="listening" or data.conflict and page!="margin":open("")
 		ui.notice(data.get("error","钟响了。先核对最新的见闻。"),6.)
 		return
@@ -570,18 +574,28 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 	if key=="advance":cue("stamp")
 	if key=="margin":
 		cue("paper")
+		if page in ["chapters","book"] and data.has("folio"):ui.watch.writing.refreshed()
 		if page=="margin" and data.margin.edition==4 and ui.margin_page.unread(data.margin):
 			ui.notice("新回执    /    "+data.margin.history.back().title)
 	var changed:bool=old.get("turn",-1)!=data.turn or old.get("knock","")!=data.knock
-	if key=="ai":
+	if data.has("bell") and data.bell.delivered and not data.bell.read and not old.get("bell",{}).get("delivered",false):
+		ui.notice("小钟的回话已送到档案馆。按 J 查看口信。",5.)
+	if key=="readBell":
+		cue("paper")
+		open("thread")
+	elif key=="ai":
 		if page=="ai":back()
 		else:ui.refresh_service()
 	elif key=="pulse" and not changed and not complete and not data.get("stopped",""):
 		# Mail and dialogue can arrive while reading the book or writing a question.
 		# Never switch the player to the conversation that produced the reply.
-		if page=="clock":
+		if data.has("folio") and page in ["notes","agency","offers","cover","chapters","history"] and (old.get("folio",{}).get("tasks",[])!=data.folio.tasks or old.get("folio",{}).get("warning",{})!=data.folio.warning):
+			ui.show_page(page)
+		elif data.has("folio") and not page and old.get("folio",{}).get("lesson",[])!=data.folio.lesson:ui.show_page("")
+		elif page=="clock":
 			if old.boundary!=data.boundary:ui.show_page("clock")
 			else:ui.watch_face.refresh(visual_ms)
+		elif page=="thread" and old.get("bell",{})!=data.get("bell",{}):ui.show_page("thread")
 		elif page=="talk" and (old.chat!=data.chat or old.suggestion!=data.suggestion or old.visit!=data.visit):
 			ui.show_page("talk")
 		elif page=="agency" and old.get("agency",{})!=data.get("agency",{}):
@@ -600,7 +614,7 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 	elif (key=="chime" or data.get("stopped","")) and not changed:
 		open("")
 		var stop:String=data.get("stopped",sent.get("until",""))
-		ui.notice({"lastCall":"九点三十八分。距封袋还剩三分钟。","visit":"约见还有六分钟。","shiftStart":"厂车已经开走。","shiftEnd":"工厂下班了。","deskClosing":"值房五分钟后收班。按 R 查看回音。","deskOpening":"值房开门了。按 R 查看昨日积压的回音。","hearingCall":"还有八分钟。按 G 看是谁要你替他出面。","marginBell":"交接的钟响了。按 G 查看页边回执。"}.get(stop,"已恢复正常走时。"))
+		ui.notice({"fileReady":"存根已备妥。回馆按 R 领取。","bellPost":"小钟的回话已送到档案馆。按 J 查看口信。","lastCall":"九点三十八分。距封袋还剩三分钟。","visit":"约见还有六分钟。","shiftStart":"厂车已经开走。","shiftEnd":"工厂下班了。","deskClosing":"值房五分钟后收班。按 R 查看回音。","deskOpening":"值房开门了。按 R 查看昨日积压的回音。","hearingCall":"复查快截止了。按 C 看路程，另留六分钟问本人。" if data.has("folio") else "还有八分钟。按 G 看是谁要你替他出面。","marginBell":"交接的钟响了。按 G 查看页边回执。"}.get(stop,"已恢复正常走时。"))
 	elif key=="respond" and sent.choice=="listen" and talking:
 		open("talk")
 	elif changed or key in ["wait","case","search","advance","ledger","respond"]:
@@ -611,7 +625,11 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 	elif key=="observe":
 		ui.notice(data.traces.back().text,6.)
 	elif key=="agency":
-		if page=="agency":ui.show_page("agency")
+		if page=="agency":
+			if data.has("folio"):
+				ui.watch.pick(sent.id)
+				if ui.watch.get_task(sent.id).get("status","")=="open":ui.notice("交接已登记。")
+			ui.show_page("agency")
 		cue("paper")
 	elif key=="infer":open("book")
 	elif key in ["talk","confirm","cancel"]:
@@ -620,6 +638,7 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 	if pending and not changed:send(pending)
 
 func reset_playback()->void:
+	ui.watch.reset()
 	wards.reset()
 	lodgings.reset()
 	score.stop_all()
@@ -706,7 +725,7 @@ func open(which:String)->void:
 		ui.notice("先离开分拣侧院。")
 		return
 	if page=="access" and which!="access":access.leave()
-	if (which in wards.PAGES or which in ["map","travel","agency","book","deduce","margin","clock","overlook","talk","notes","cases","tide","works","listening","copy","cape"]) and yard.inside(self):
+	if (which in wards.PAGES or which in ["map","travel","agency","book","deduce","margin","clock","overlook","talk","notes","thread","cases","tide","works","listening","copy","cape"]) and yard.inside(self):
 		ui.notice("先回到街上。侧院里可以按 Esc 暂停。")
 		return
 	release_mouse()
@@ -727,23 +746,29 @@ func open(which:String)->void:
 	if which=="works" and page!="works":works.portrait(self,true)
 	if page=="tide" and which!="tide":tide.portrait(self,false)
 	if which=="tide" and page!="tide":tide.portrait(self,true)
+	ui.watch.enter(which,page)
+	ui.watch.timepiece.from_page(which,page)
 	page=which
 	lodgings.page_change(self,which)
 	if which in ["book","notes","letter","map","agency","margin"]:cue("paper",-12.)
 	if which=="notes":notes_page=0
 	if which!="talk":talking=""
 	if field.built:field.speaking("otto" if which=="works" else ("ada" if which=="tide" else talking))
-	if which=="lodgings" and wards.enabled(self):
+	if (which=="lodgings" or data.has("folio") and which in ["travel","hours","clock"]) and wards.enabled(self):
 		wards.ready=field.feet.distance_to(Vector2(data.body.x,data.body.z))<=.08 and absf(visual_ms-data.nowMs)<400.
 		if not wards.ready:send({"type":"ward","op":"sync"})
 	ui.show_page(which)
 	if not which:capture_mouse()
 
 func back()->void:
+	if ui.watch.cancel():return
+	if page=="primer":
+		open("agency")
+		return
 	if wards.back(self):return
 	if lodgings.back(self):return
 	if page=="access":
-		if access.waiting in ["clear","save","use"]:return
+		if access.waiting in ["clear","save","use","default"]:return
 		open(access.prior)
 		return
 	if page=="continuation":
@@ -814,6 +839,9 @@ func point_at()->Vector2:
 	if works.pinned and works.active(self):return works.target(self)
 	if tide.pinned and tide.active(self):return tide.target(self)
 	if yard.pinned and data.get("yard",{}).get("active",false):return yard.goal(self)
+	if data.get("folio",{}).get("tracked",""):
+		var flagged:Vector2=ui.watch.tracked_goal()
+		if flagged.is_finite():return flagged
 	if data.get("lamp",{}).get("plan") and data.turn>=2 and data.turn<7:
 		var pin:Dictionary=data.lamp.plan
 		if pin.place==data.where:return field.positions.get(pin.get("actor",pin.id),Plan.STOPS[pin.place])
@@ -882,6 +910,7 @@ func bearing()->Vector2:
 	return waypoint
 
 func book()->void:
+	if data.has("folio"):ui.watch.writing.reset()
 	if data.get("lamp",{}).get("filed",false):
 		open("filed")
 		return
@@ -892,6 +921,10 @@ func switch_language()->void:
 	ui.show_page(page)
 
 func _input(event:InputEvent)->void:
+	if page in ["talk","overlook"] and data.has("folio") and event is InputEventKey and event.keycode==KEY_ESCAPE and event.pressed and not event.echo and ui.get_viewport().gui_get_focus_owner() is LineEdit:
+		get_viewport().set_input_as_handled()
+		ui.watch.cancel()
+		return
 	if page in ["menu","pause","samples"] and event is InputEventKey and event.keycode==KEY_F2 and event.pressed and not event.echo:
 		get_viewport().set_input_as_handled()
 		switch_language()
@@ -926,6 +959,17 @@ func _unhandled_input(event:InputEvent)->void:
 	if event.keycode==KEY_ESCAPE:
 		back()
 		return
+	if ui.get_viewport().gui_get_focus_owner() is LineEdit:return
+	if data.has("folio") and page in ["","book","chapters","map","notes","agency","offers","history","primer","thread","report","hours","cover","overlook","margin","clock"] and not yard.inside(self):
+		var keys:={KEY_M:"map",KEY_T:"overlook",KEY_J:"notes",KEY_R:"agency",KEY_G:"offers",KEY_C:"clock",KEY_N:"lodgings"}
+		if event.keycode==KEY_B:
+			if page=="book":back()
+			else:book()
+			return
+		if keys.has(event.keycode):
+			if page==keys[event.keycode] or (page=="hours" and event.keycode==KEY_C):back()
+			else:open(keys[event.keycode])
+			return
 	if event.keycode==KEY_I and page in ["","map","notes","streets","threshold","waterbook"] and wards.enabled(self):
 		if page=="streets":back()
 		else:wards.directory(self)
@@ -952,7 +996,7 @@ func _unhandled_input(event:InputEvent)->void:
 	if data.has("yard") and page=="" and event.keycode==KEY_Y:
 		yard.sign_up(self)
 		return
-	if event.keycode==KEY_V and page in ["","margin"] and data.get("yard",{}).get("active",false):
+	if event.keycode==KEY_V and page in ["","margin","offers"] and data.get("yard",{}).get("active",false):
 		yard.toggle(self)
 		return
 	var from_agency:bool=page=="agency" and data.get("margin",{}).get("edition",0)==4
@@ -960,6 +1004,9 @@ func _unhandled_input(event:InputEvent)->void:
 		if ui.get_viewport().gui_get_focus_owner() is LineEdit:return
 		if page=="margin":back()
 		elif data.margin.edition or not data.margin.closed:open("margin")
+		return
+	if page in ["report","book","thread"] and event.keycode==KEY_J and not data.route:
+		open("notes")
 		return
 	if page:
 		if page=="margin" and not data.route:

@@ -31,6 +31,14 @@ function morningMail(s) {
   morning(s,receive)
 }
 
+function districtMail(s){
+  const n=s.seed.neighbourhood
+  if(!n)return
+  if(n.letter)note(s,n.letter==='read'?'网房的回条还在。桑德斯太太愿替水手留床，点名时却得由他自己开口。':'寄到网房的便条有了回音。我没取回条，还不知道桑德斯太太怎么说。')
+  if(n.bowl)note(s,n.bowl==='held'?'盖尔把夜班的蓝碗送回来。梅格说那晚她多走了一趟，才买到面包。':'梅格还碗时，木屑沾在碗沿。护工盖尔下夜班只赶得上鱼盐铺的面包。')
+  if(n.bell)note(s,({sealed:'档案馆还压着一封没拆的小钟便条。信里的话，我一句也不能替人说。',missed:'上次托人打听小钟，没碰上愿意停步的人。',declined:'问过小钟的事，对方不愿作证。',private:'红线是在私下查的。那段话留在自己的手记里。',found:'街坊回了小钟的口信。口述可以指路，不能替点名的人开口。'})[n.bell.result])
+  if(n.water)note(s,n.water==='signed'?'洗衣院四号的外婆来还水牌。如今早饭能按点做了，头三天她能替我捎一次求助条到教区。':'换水牌没办成。四号的外婆还要等女儿回来才能出门，捎信得另找人。')
+}
 export function start(seed, copy={}) {
   if (!Object.hasOwn(status,seed?.route) || !Number.isInteger(seed.ink) || seed.ink<0 || seed.ink>3)
     throw Error('请先核对第三日的点名和余墨。')
@@ -46,6 +54,7 @@ export function start(seed, copy={}) {
   note(s,(delivery[seed.delivery] || delivery.unknown)+(seed.secret?'维尔知道那个旧名，也答应过保密。':'旧名一栏空着。')+
     (seed.aid?'教区认得上一笔接济单，可按原约安排陪护。':'教区可以安排陪护，先得备一顿饭。'))
   morningMail(s)
+  districtMail(s)
   note(s,source(s,copy))
   return s
 }
@@ -55,6 +64,8 @@ function menu(s) {
   const last = s.day === 30
   const add = (id,label,hint,props={})=> options.push({id,label,hint,...props})
   if (s.time === dawn) {
+    if(s.seed.neighbourhood?.water==='signed'&&s.day<=6&&!s.done.pumpMail&&!s.ward)
+      add('pumpMail','把求助条托给洗衣院四号的外婆','她记得换水牌的事。这三天只能托一次。明早才有陪护，今天仍赶得上午邮。',{until:'08:10'})
     if (s.stay?.wave && s.stay.load<4 && disruption(s)==='字迹被替换' && !last &&
         (!s.done.compareTide || s.done.compareTide < 4+round(s)*3))
       add('compareTide','回客房闩门，用逆潮拓图辨字','本轮只可核对一次。负荷增加一层，仅得线索，正午前仍可赴约。',{until:'10:20'})
@@ -67,7 +78,7 @@ function menu(s) {
   }
   if(!last && s.stay?.load>0)
     add('sealRubbing','回黛尔旅店，封存拓图后就寝','放弃今天余下的约见。负荷减轻一层，已经招来的水声仍在。',{result:'维尔闩好客房，把拓图压进铅匣。负荷减轻一层。'+calendar[s.day].lapse})
-  if (!last && !s.ward) {
+  if (!last && !s.ward && s.done.pumpMail!==s.day) {
     const pay = !(s.seed.aid || s.help || s.done.bench)
     if (!pay || s.tickets) add('shelter','送求助条，等教区派陪护','明早收到答复才有人保护。耽误今天的差事。',{ticket:pay,result:'求助条已经送到教区。奥珀尔还要亲自找到愿意来的人。'})
   }
@@ -94,7 +105,9 @@ function seal(s) {
 function shortShift(s, a) {
   if (a.until > '12:00') seal(s)
   s.time = a.until
-  if (a.id === 'observe') {
+  if (a.id === 'pumpMail') {
+    note(s,'外婆把求助条夹进围裙，提着空桶往教区走。「您放心，我只把它交给奥珀尔。」今天不必再跑一趟。')
+  } else if (a.id === 'observe') {
     if (disruption(s) === '水声遮蔽') {
       note(s,'水声盖住了笔尖。维尔把灯挪近，整页纸白得刺眼，什么也读不出来。')
     } else if (disruption(s)) {

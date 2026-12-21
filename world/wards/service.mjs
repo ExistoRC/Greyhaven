@@ -230,7 +230,7 @@ function answer(w,id,choice){
 function passer(w,id){
  const part=streetSlots(w)[id]
  const p=pointNow(w,id)
- check(part&&p&&Math.hypot(p[0]-w.watch.pos[0],p[1]-w.watch.pos[1])<3.85,'他已经走远了。')
+ check(part&&!part.indoor&&p&&Math.hypot(p[0]-w.watch.pos[0],p[1]-w.watch.pos[1])<3.85,'他已经走远了。')
  if(part.activity==='water'&&w.wards?.result==='signed'&&Math.floor(w.clock.nowMs/DAY)===1){
   const key={b1176:'say.first',r105:'say.middle',b1195:'say.last'}[id]
   if(key)return key

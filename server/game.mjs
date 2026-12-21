@@ -11,7 +11,7 @@ function moveClock(s,t){
  s.time=t;s.hour=Number(t.slice(0,2))
 }
 export function deliveryOutcome(s){
- return !s.early?'absent':s.request==='help'?'refused':'accepted'
+ return !s.early?'absent':(s.relayHeard??(s.request==='help'))?'refused':'accepted'
 }
 function advance(s,early){
  if(s.phase===0){
@@ -19,12 +19,12 @@ function advance(s,early){
   event(s,early?'墨迹变干。诺亚重新排过邮袋，往东街拐去。':'你搁下了笔。邮差先往码头走，信还在他包里。')
  }else if(s.phase===1){
   // 传话早于投递。好意不一定换来信任。
-  s.gossip=s.request==='help'
+  s.gossip=s.relayHeard??(s.request==='help')
   const home=s.early
   s.delivery=deliveryOutcome(s)
   s.phase=2
   moveClock(s,home?'10:26':'16:20')
-  if(s.gossip)event(s,'梨摊的婶子挨个找替班，车间里却传成了“里德家的死人又寄钱了”。')
+  if(s.gossip)event(s,s.relayHeard?'梨摊的替班口信赶在敲门前传到。玛莎怕厂里以为她要误工，把信退了回去。':'梨摊的婶子挨个找替班，车间里却传成了“里德家的死人又寄钱了”。')
   event(s,s.delivery==='accepted'?'门铃响了。玛莎说她签收了信，只托你查一笔夜班钱。':s.delivery==='refused'?'玛莎隔着门退了信。诺亚低头走过街角。工程处的旧账到了。':'邮局送回执来，东街无人应门。工程处请你核查末班津贴。')
   if(!home)event(s,'医院门口换了下午的出诊牌。')
  }else if(s.phase===2){

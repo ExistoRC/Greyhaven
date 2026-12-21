@@ -1,5 +1,8 @@
 import {randomUUID} from 'node:crypto'
 import {formatTime,at} from './clock.mjs'
+import {validRegister} from './first-watch/records.mjs'
+import {validRelay} from './wards/relay.mjs'
+import {validBell} from './wards/bell.mjs'
 import {validWards} from './wards/service.mjs'
 import {validLodging} from './lamplight.mjs'
 
@@ -25,7 +28,7 @@ export function bookshelf(db,stops){
      ![w.events,w.signed,w.traces,w.watch.marks,w.watch.sites,w.margin.rounds,w.margin.history,
        w.chat,w.verifiedBy,w.clock.done,w.people,w.act.log,w.watch.pos,w.offstage,w.changes].every(Array.isArray)||
      !w.people.length||!w.events.length||
-     w.watch.pos.length!==2||!w.watch.pos.every(Number.isFinite)||!validLodging(w)||!validWards(w))throw Error('该页记录不完整。请换一个存档。')
+     w.watch.pos.length!==2||!w.watch.pos.every(Number.isFinite)||!validLodging(w)||!validWards(w)||!validRelay(w)||!validBell(w)||!validRegister(w))throw Error('该页记录不完整。请换一个存档。')
   return w
  }
  function write(slot,id,w){

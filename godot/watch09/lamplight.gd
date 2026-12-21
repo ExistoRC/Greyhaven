@@ -179,9 +179,14 @@ func lodgings(g,ui)->void:
 			var q:Dictionary=d.ward.doors[id]
 			b.disabled=not g.wards.ready or not q.allowed
 			ui.label(facts[i][1],572,y-5,615,49,18)
-			ui.label((g.wards.price(g,id) if q.allowed else g.wards.text(g,"common.declare")) if g.wards.ready else "…",572,y+43,615,36,17,ui.SEA)
+			var label:String=(g.wards.price(g,id) if q.allowed else g.wards.text(g,"common.declare")) if g.wards.ready else "…"
+			if d.has("folio") and g.wards.ready and q.allowed:label+="   /   "+ui.watch.timepiece.return_note(id)
+			ui.label(label,572,y+43,615,36,16,ui.SEA)
 		else:ui.label(facts[i][1],572,y,615,74,21)
 		ui.rect(236,y+91,953,1,Color("354e4c"))
+	if d.has("folio"):
+		ui.watch.timepiece.suite()
+		return
 	ui.label("按路程计时。也可按 I 标出旅店外梯，自己走上二楼。" if d.has("ward") else "赶路用一分钟。进屋后，整理笔记不走时，研究和睡眠会消耗时间。",236,633,946,53,19,ui.SEA)
 	var note:String=d.lamp.due
 	if d.turn<2:note="退信还没投妥。可以查资料，等收到回执才能休息。"
@@ -199,7 +204,8 @@ func filed(g,ui)->void:
 	ui.btn("去住处    /    研究、整理或睡眠    N",329,503,775,g.open.bind("lodgings"))
 	if d.turn==6:
 		ui.label("等待会错过沿途的见闻与晚间试铃。点名时须在档案馆。",329,638,772,89,19,ui.GOLD)
-		ui.btn("原地等到 23:58    /    纪念点名",329,568,775,g.send.bind({"type":"wait","until":"next"}))
+		var cmd:={"type":"wait","until":"next"}
+		ui.btn("原地等到 23:58    /    纪念点名",329,568,775,ui.watch.timepiece.leaving.bind(cmd,int(d.deadline.atMs)) if d.has("folio") else g.send.bind(cmd))
 	else:
 		ui.btn("在手记里选下一站",329,568,775,g.open.bind("plans"))
 		ui.label("回房后选床铺，可直接整理到睡前，次晨再出门。",329,638,772,89,19,ui.GOLD)
@@ -520,6 +526,7 @@ func confirm_sleep(g,ui)->void:
 	if now<142200000 and finish>=142200000:reminders.append("15:30 结算阿黛尔的船钱。")
 	if now<246600000 and finish>=246600000:reminders.append("20:30 结算奥托的试铃工钱。")
 	if s.imminent and int(now/86400000)*86400000+64800000<=finish and now%86400000<64800000:reminders.append("值房 18:00 收班，今天的申复席不会保留。")
+	if d.has("folio"):reminders=ui.watch.timepiece.reminders(finish)
 	if not reminders:reminders.append("没有代写任何新决定。可以从读档菜单回到睡前。")
 	ui.label("\n".join(reminders),329,429,762,146,19,ui.SEA)
 	if later:ui.btn("确认整理到晚上",329,603,770,go.bind(g,"dusk",{}))

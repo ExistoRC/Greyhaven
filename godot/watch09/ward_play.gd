@@ -44,6 +44,7 @@ func east_delivery(quiet:bool)->bool:
 			available=true
 			item.pressed.emit()
 			break
+	if available and g.data.has("folio") and not press("确认开口"):return false
 	if not check(available,"Missing delivery option") or not await settle():return false
 	await frame("wards-errand" if not quiet else "wards-quiet")
 	for i in 2:
@@ -101,6 +102,7 @@ func run()->void:
 		if not await street():return
 		key(KEY_B)
 		if not press("拨动怀表") or not await settle():return
+		if g.ui.watch.timepiece.checking and (not press("确认等待") or not await settle()):return
 	if not check(g.data.turn==2 and g.has_appointment(),"Receipt leads to visitor"):return
 	if "--doors" in args:
 		if await all_addresses():g.quit_game()

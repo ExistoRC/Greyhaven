@@ -43,7 +43,7 @@ func actions(ui,m:Dictionary,x:int,y:int,w:int,gap:int,px:=20,preview:Label=null
 		# Bind the stamp visible when the choice was offered, even if the
 		# player happens to click while a pulse is in flight.
 		var command:={"type":"margin","op":item.id,"stamp":m.stamp}
-		var choice:Button=ui.btn(item.label,x,y+gap*i,w,ui.g.send.bind(command),item.id=="v3",gap-9,px)
+		var choice:Button=ui.btn(item.label,x,y+gap*i,w,ui.watch.writing.move.bind(command) if ui.d.has("folio") else ui.g.send.bind(command),item.id=="v3",gap-9,px)
 		if preview and TRADEOFFS.has(item.id):
 			choice.mouse_entered.connect(preview.set_text.bind(TRADEOFFS[item.id]))
 			choice.mouse_exited.connect(preview.set_text.bind(preview.text))

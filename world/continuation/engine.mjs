@@ -55,6 +55,18 @@ export function start(seed, copy={}) {
     (seed.aid?'教区认得上一笔接济单，可按原约安排陪护。':'教区可以安排陪护，先得备一顿饭。'))
   morningMail(s)
   districtMail(s)
+  const heard=seed.voice
+  if(heard){
+    if(heard.notice==='open')note(s,'印房回了公函。那一盒铅字已经入柜，往后要查得凭编号领副本。')
+    if(heard.conduit)note(s,'我堵过六号泵站的管口。再有人隔着墙替谁报平安，我得绕过去找本人。')
+    if(heard.warned)note(s,'我指给水手看过那条绳子。没去救生棚，孩子的下落还得另问。')
+    if(heard.shelter)note(s,'救生棚递来一张皱巴巴的纸。「昨天您说今天再来。今天我想先去吃早饭。」')
+    if(heard.statement)note(s,'凯德承认准许拿住户试声。借条可以追，谁把旧信塞回邮袋仍待查。')
+    if(heard.corrected)note(s,'我记得他怎样纠正我。看守传的是「他说」，孩子原来讲的是「我说」。')
+    if(heard.line==='return')note(s,'我把点名页交还给了本人。今晨案头空着，见证簿上没有他的名字。')
+    if(heard.line==='omit')note(s,'昨夜那一格还是空白。谁也不能替本人应声。')
+    if(heard.line)note(s,heard.review?'旧案可以申请重查。公开工钱账就够了，个人的答复另放一页。':'旧案仍缺足够的公账凭据。即使有人走进档案馆，也不能补齐缺页。')
+  }
   note(s,source(s,copy))
   return s
 }

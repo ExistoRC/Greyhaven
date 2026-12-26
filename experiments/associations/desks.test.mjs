@@ -72,7 +72,7 @@ test('容量对照分母与晚到者。五家满压共三十二组，每一次�
 })
 
 test('全量核四套策略和四个开关。离线页与脚本一致，所有借调、交接和排次序有归属',()=>{
- const html=readFileSync(new URL('../../docs/玩法重铸/第十张桌.html',import.meta.url),'utf8')
+ const html=readFileSync(new URL('../../docs/gameplay/第十张桌.html',import.meta.url),'utf8')
  const script=offline()
  assert.ok(html.includes(script))
  const replay=new Function(script+'\nreturn month')()

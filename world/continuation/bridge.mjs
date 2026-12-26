@@ -5,6 +5,7 @@ import {resolve} from '../ending.mjs'
 import {memory} from '../evolution.mjs'
 import {validWards} from '../wards/service.mjs'
 import {validBell} from '../wards/bell.mjs'
+import {carried,validVoice} from '../first-watch/voice-ledger.mjs'
 import {validRelay} from '../wards/relay.mjs'
 
 const residents=new Set(population().map(p=>p.id))
@@ -67,6 +68,11 @@ export function derive(slot,w){
   secret:w.hasName,marks:[...marks],trust:Object.fromEntries([...residents].map(id=>[id,people.get(id).trust]))}
  // Never grant a courier or reveal testimony just because the player visited a door.
  // Preserve the identity of pre-Footsteps volumes, including their existing saves.
+ if(w.watch?.folio?.voice!==undefined){
+  if(!validVoice(w))invalid()
+  const observed=carried(w)
+  if(observed)seed.voice=observed
+ }
  if(w.watch.routeEdition>=12){
   if(!validWards(w)||!validBell(w)||!validRelay(w))invalid()
   const a=w.wards,b=w.thread?.plan,district={}

@@ -39,6 +39,7 @@ func _water():
 	paint.shader=preload("res://town09/water.gdshader")
 	water.mesh=sea
 	water.material_override=paint
+	town.sea=paint
 	water.position=Vector3(0,-1.57,-170.)
 	water.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	town.add_child(water)
@@ -67,6 +68,16 @@ func _dock():
 			var p:=Vector3(s*4.481,0,12.9-j*3.74)
 			g.pole(t,p-Vector3(0,.96,0),.44,4.29,OAK,4)
 			g.pole(t,p+Vector3(0,1.19,0),.51,.16,TAR,7)
+			if j in [2,5]:
+				g.pole(t,p+Vector3(0,1.63,0),.114,.74,"393935",7)
+				g.pole(t,p+Vector3(0,1.969,0),.39,.103,TAR,7)
+				g.pole(t,p+Vector3(0,2.209,0),.281,.419,"ffc270",9)
+				for k in 4:
+					var edge:=Vector3(.156,0,0).rotated(Vector3.UP,k*PI*.5+.46)
+					g.pole(t,p+edge+Vector3(0,2.209,0),.018,.455,TAR,7)
+				g.pole(t,p+Vector3(0,2.485,0),.482,.198,COPPER,7,3)
+				g.ball(t,p+Vector3(0,2.625,0),Vector3(.089,.147,.089),"d6ac69",7)
+				town.light(t*(p+Vector3(-s*.205,2.154,0)),2.65,8.4)
 			for y in [.48,.88]:
 				g.pole(t,p+Vector3(0,y,0),.51,.105,TAR,7)
 				if j<7:_rope(t,p+Vector3(0,y,0),p+Vector3(0,y,-3.74),.158,.049)
@@ -122,6 +133,16 @@ func _boat(anchor:Transform3D,s:float,steam:bool):
 		g.box(t,Vector3(-1.,2.527,0),Vector3(8.38,1.51,4.379),WHITE,10)
 		g.box(t,Vector3(-1.,3.486,0),Vector3(8.6,.569,4.603),"29383c",8)
 		g.box(t,Vector3(-1.,3.86,0),Vector3(9.,.234,4.843),TAR)
+		for sign_x in [-1.,1.]:
+			for window in 8:
+				var rx:float=-4.54+window*1.013
+				g.box(t,Vector3(rx,2.58,2.2*sign_x),Vector3(.659,.745,.095),TAR)
+				g.box(t,Vector3(rx,2.58,2.26*sign_x),Vector3(.538,.62,.085),"405054" if window in [0,3,6] else "b27d49",8)
+				g.box(t,Vector3(rx,2.61,2.32*sign_x),Vector3(.063,.65,.027),TAR)
+				g.box(t,Vector3(rx,3.52,2.36*sign_x),Vector3(.092,.66,.086),TAR,7)
+			g.box(t,Vector3(-1.,3.108,2.24*sign_x),Vector3(8.66,.073,.254),RUST,7)
+			g.box(t,Vector3(-1.,4.62,2.23*sign_x),Vector3(8.702,.093,.093),TAR,7)
+			for k in 7:g.pole(t,Vector3(-5.16+k*1.36,4.25,sign_x*2.23),.067,.784,TAR,7)
 		for i in [-1,1]:
 			g.pole(t,Vector3(-1.+i*1.84,6.032,0),1.465,4.23,RUST)
 			g.pole(t,Vector3(-1.+i*1.84,7.859,0),1.527,.818,TAR)
@@ -144,6 +165,16 @@ func _beacon(t):
 	for i in 3:g.pole(t,Vector3(0,4.27+i*4.32,0),5.73-i*.708,1.538,RUST)
 	g.pole(t,Vector3(0,16.27,0),5.492,.582,TAR,7)
 	g.pole(t,Vector3(0,17.65,0),3.39,2.475,"ffca6b",9)
+	var flare:=MeshInstance3D.new()
+	var halo:=QuadMesh.new()
+	halo.size=Vector2(22.,22.)
+	flare.mesh=halo
+	flare.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	flare.position=t*Vector3(0,17.65,0)
+	town.beacon.shader=preload("res://town09/gaslight.gdshader")
+	town.beacon.set_shader_parameter("beacon",true)
+	flare.material_override=town.beacon
+	town.add_child(flare)
 	g.pole(t,Vector3(0,19.99,0),5.037,2.51,COPPER,7,2)
 	for i in 12:
 		var a:Transform3D=t.rotated_local(Vector3.UP,i*PI/6.)

@@ -80,7 +80,10 @@ export function bookshelf(db,stops){
    if(m?.type==='lodging'&&m.op==='file')write(slot,'phase'+prior.turn,prior)
    const decision=prior.turn!==game.turn||!!game.verdict||(!prior.order&&game.order)||
      (prior.turn===7&&m?.type==='advance')
-   if(decision&&!prior.pendingChapter&&!(prior.turn===0&&prior.order))write(slot,'phase'+prior.turn,prior)
+   // Keep the checkpoint before the doors were chosen, not halfway
+   // through the exchange. A manual save may retain the conversation.
+   const gates=m?.type==='voice'&&m.op==='begin'
+   if((gates||decision&&!prior.watch?.folio?.voice?.begin)&&!prior.pendingChapter&&!(prior.turn===0&&prior.order))write(slot,'phase'+prior.turn,prior)
    const held=!prior.watch.returns?.inside&&game.watch.returns?.inside
    if(held||m?.type==='council'||m?.type==='margin'||m?.type==='agency'||m?.type==='cape'&&['keeper','sister'].includes(m.op)||
       m?.type==='chime'&&!decision||game.margin.attention>prior.margin.attention||

@@ -18,7 +18,7 @@ The replay rebuilds three histories through the game, verifies the input fingerp
 
 Use **Shift.cmd** in the release, or launch the B scenario with **npm run shift**. In **打开会商记录** compare **合读全镇卷** with **合读三人卷**. The previews are free. Click **看出处** for the four source checks or **照单办理，谁来付钱？** for a dry run to 20:30. The dry run leaves your save untouched. **采用这份提议** registers two letters and a request in the margin. Press **R** to read both letters and **G** to see Otto's note. Only the player can travel, agree or sign. On the street use **Esc → 保存与读档 → 上次关键行动前** to try a different decision before taking another consequential action.
 
-The A and C launchers in 玩法重铸 offer another path. Pick **合读索引选页**, go to the post office with **M** and use **U** to hand over an anonymous request. A valid referral takes three minutes and keeps the hearing seat free. If Otto's boiler bill remains unpaid at 18:00 the relief fund pays one penny toward it. The desk requires both a directed chain of acquaintances and a matching open application. Reaching the right person after settlement cannot reopen the bill.
+The A and C launchers in rehearsals offer another path. Pick **合读索引选页**, go to the post office with **M** and use **U** to hand over an anonymous request. A valid referral takes three minutes and keeps the hearing seat free. If Otto's boiler bill remains unpaid at 18:00 the relief fund pays one penny toward it. The desk requires both a directed chain of acquaintances and a matching open application. Reaching the right person after settlement cannot reopen the bill.
 
 ## What changed between requests
 

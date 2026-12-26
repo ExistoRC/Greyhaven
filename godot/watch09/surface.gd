@@ -12,6 +12,7 @@ const GREY=Color("afbfba")
 const RETURN_NOTE="退件簿上那道回执号竟早在昨日便已入账，而那截红线末梢，赫然打着邮局惯用的退件结。"
 var g
 var watch=preload("res://watch09/first_watch.gd").new()
+var sv=preload("res://watch09/second_voice.gd").new()
 var font:=SystemFont.new()
 var serif:=SystemFont.new()
 var body:=Control.new()
@@ -49,6 +50,7 @@ var d:Dictionary:
 func init(game)->void:
 	g=game
 	watch.setup(self)
+	sv.setup(self)
 	size=Vector2(1440,900)
 	mouse_filter=MOUSE_FILTER_IGNORE
 	font.font_names=PackedStringArray(["Microsoft YaHei UI","Microsoft YaHei","DengXian"])
@@ -179,6 +181,9 @@ func show_page(page:String)->void:
 		if n==reply:continue
 		body.remove_child(n)
 		n.queue_free()
+	if page=="voice":
+		sv.page()
+		return
 	if d.has("folio"):
 		if watch.timepiece.checking and page in ["book","filed"]:
 			watch.timepiece.double_check()
@@ -281,7 +286,7 @@ func start(page:String)->void:
 	label("灰港 · 第十三声钟",140,210,880,103,72,PAPER,false,true)
 	var trial:String={"hall":"市政厅","works":"工厂侧门","cape":"鸦嘴岬"}.get(g.site_trial,"北堤" if g.tide_trial else "")
 	if g.shift_id:trial="三日会商 "+g.shift_id
-	label(trial+"试走     /     独立存档" if trial else ("0.13.0　第一班轮值" if d.has("folio") else "0.12.1　口信与脚步" if d.has("lamp") else "第四版 · 谁替谁出面" if g.study==4 else "第一卷     /     档案馆轮值官"),146,325,800,57,28,GOLD)
+	label(trial+"试走     /     独立存档" if trial else ("0.14.0　第二声" if d.has("folio") else "0.12.1　口信与脚步" if d.has("lamp") else "第四版 · 谁替谁出面" if g.study==4 else "第一卷     /     档案馆轮值官"),146,325,800,57,28,GOLD)
 	if page=="menu":
 		if g.study==4:btn("Model settings" if g.language.english else "模型与密钥设置",644,718,320,g.access.enter,false,50,19)
 		var fresh:bool=int(d.revision)==0 and d.turn==0
@@ -341,10 +346,12 @@ func hud()->void:
 	g.tide.hud(g,self)
 	g.works.hud(g,self)
 	g.cape.hud(g,self)
+	sv.hud()
 	if d.has("folio") and not g.yard.inside(g) and not g.yard.pinned and not g.tide.pinned and not g.works.pinned and not g.cape.pinned and not g.wards.pin:watch.lesson()
 	tick()
 
 func task()->String:
+	if sv.aim and sv.goal().is_finite():return "Z   "+sv.spot(sv.aim).get("name","调查现场")
 	if d.get("folio",{}).get("tracked",""):return watch.get_task(d.folio.tracked).get("title","")
 	if d.has("council") and d.turn==6:
 		if d.council.open:return "U    查看三人的会商提议"
@@ -556,6 +563,9 @@ func book()->void:
 	label("  ·  ".join(d.clues),329,662,787,58,18,GREY)
 
 func decide(index:int,shares:=-1)->void:
+	if d.turn==7 and d.get("voice",{}).get("invited",false):
+		sv.begin(index)
+		return
 	if d.has("lamp") and d.turn in [2.,5.,6.]:
 		var request:={"turn":int(d.turn),"choice":index}
 		if shares>=0:request.shares=shares
@@ -707,7 +717,7 @@ func pause(page:String)->void:
 	var help:="可跟随诺亚，也可拨表静候副联。阅读时正常走时。暂停、拨表与序章放映期间怀表停摆。"
 	if d.has("lamp"):help="N 选择住处，回房后可点家具或按 1–8。整理手记停表，研究与睡眠计时。\n侧院先在分拣窗登记。警戒线前按 Y 去登记，按 X 确认潜入。"
 	if d.has("folio"):
-		controls="WASD 漫步　 Shift 疾行　 鼠标环顾　 Q 指路　 Tab 显隐指针"+"\n"+"F 验看　 E 搭话　 J 调查手记　 R 值房公务　 G 民间委托"+"\n"+"B 撰写篇章　 M 灰港地图　 I 街区图　 T 俯瞰　 C 怀表　 N 住处"
+		controls="WASD 漫步　 Shift 疾行　 鼠标环顾　 Q 指路　 Tab 显隐指针"+"\n"+"F 验看　 E 搭话　 J 调查手记　 R 值房公务　 G 民间委托"+"\n"+"B 撰写篇章　 M 灰港地图　 I 街区图　 T 俯瞰　 C 怀表　 N 住处　 Z 现场"
 	label(controls+"\n\n"+help,328,253,777,211,19,GREY)
 	btn("继续查访",328,488,379 if d.has("saves") else 777,g.back,true)
 	if d.has("saves"):btn("保存与读档",722,488,383,g.saves.enter.bind(g),true)
@@ -718,7 +728,8 @@ func pause(page:String)->void:
 	btn("恢复环境音" if g.silent else "关闭环境音",328,680,184 if d.has("saves") else 379,toggle_audio)
 	if d.has("saves"):btn("开启配乐" if g.score.muted else "关闭配乐",523,680,184,toggle_music)
 	btn(ai_title(),722,680,383,g.open.bind("ai"))
-	btn("中文   /   F2" if g.language.english else "English    /    F2",328,742,379,g.switch_language,false,40,17).auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
+	btn("中文   /   F2" if g.language.english else "English    /    F2",328,742,184,g.switch_language,false,40,17).auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
+	btn(g.visual_title(),523,742,184,g.cycle_visual,false,40,17).auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
 	if g.study==4:btn("Model settings" if g.language.english else "模型与密钥设置",722,742,383,g.access.enter,false,40,17)
 
 func toggle_audio()->void:
@@ -995,6 +1006,7 @@ func credits()->void:
 			var clue:String="可回到点名前，试试另一种见证方式。"
 			if d.score.route=="echo":
 				clue="尚缺："+"、".join(why) if why else "证据之外，还缺本人愿意开口的信任。试着保护他的姓名。"
+			if d.has("voiceAfter"):clue=sv.after()
 			label(clue,329,369,772,99,20,SEA)
 			if d.has("receipts"):btn("翻看三日人物回条",329,469,765,g.lodgings.history.bind(g))
 		if g.site_trial=="" and not g.tide_trial:

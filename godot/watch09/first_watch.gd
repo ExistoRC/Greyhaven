@@ -131,6 +131,7 @@ func result(cmd:Dictionary)->void:
 		u.notice("接待安排已登记。")
 		return
 	if op=="track" or op=="accept":
+		u.sv.aim=""
 		g.wards.reset_others(g)
 		g.wards.pin=""
 		var r:=get_task(cmd.id)
@@ -148,6 +149,7 @@ func result(cmd:Dictionary)->void:
 func tracked_goal()->Vector2:
 	if not data.get("tracked",""):return Vector2.INF
 	var r:=get_task(data.tracked)
+	if r.get("action","")=="voice" and u.sv.goal(r.id).is_finite():return u.sv.goal(r.id)
 	if r.get("door","") and g.wards.enabled(g) and g.wards.points.has(r.door):return g.wards.points[r.door]
 	if r.id=="type" and r.get("place","")=="counter" and g.data.get("yard",{}).get("active",false):
 		return g.yard.goal(g)
@@ -270,7 +272,7 @@ func detail(r:Dictionary)->void:
 			u.btn(ac.label,593+i*width,640,width-9,consider.bind(r.id,ac.id),i==0,48,17)
 		return
 	var open:bool=r.status=="open" and current!="G"
-	var label:String={"letter":"回桌边验信","book":"翻开未定稿","business":"办理本章公务","map":"在地图上找人","trail":"查看原始记录","thread":"查看口信","recheck":"去看补查办法","recover":"办理补查  ·  3 分钟","doors":"查看门牌","margin":"查看办理办法","round":"查看交接回条","people":"翻看人物回条","clock":"打开怀表","accept":"答应并记入手记"}.get(r.action,"查看记录")
+	var label:String={"voice":"Z   看现场与来路","letter":"回桌边验信","book":"翻开未定稿","business":"办理本章公务","map":"在地图上找人","trail":"查看原始记录","thread":"查看口信","recheck":"去看补查办法","recover":"办理补查  ·  3 分钟","doors":"查看门牌","margin":"查看办理办法","round":"查看交接回条","people":"翻看人物回条","clock":"打开怀表","accept":"答应并记入手记"}.get(r.action,"查看记录")
 	if r.action=="recover" and g.data.where!="desk":label="赶回档案馆"
 	if r.id=="visitor" and r.status=="open" and g.data.visit and g.data.visit.get("local",false):label="听来人说"
 	u.btn(label,593,640,277 if open else 402,act.bind(r),true,48,18)
@@ -284,6 +286,7 @@ func act(r:Dictionary)->void:
 		g.open("talk")
 		return
 	match r.action:
+		"voice":u.sv.enter(r.id)
 		"accept":post("accept",r.id)
 		"recover":
 			if g.data.where!="desk":u.choose("desk")

@@ -12,6 +12,9 @@ mkdirSync(out,{recursive:true})
 const env={...process.env,APPDATA:out,SUBQ_API_KEY:'',OPENAI_API_KEY:'',GH_LOCAL_SESSION:'',GH_END_MODEL:''}
 const hooks={cwd:root,env,windowsHide:true}
 const routes={
+ transit:['transit_play','TRANSIT PASS'],
+ second:['second_voice_play','SECOND VOICE PASS'],
+ second_en:['second_voice_play','SECOND VOICE PASS','--en','--audit-en'],
  first:['first_watch_play','FIRST WATCH PASS'],
  first_en:['first_watch_play','FIRST WATCH PASS','--en','--audit-en'],
  footsteps:['footsteps_play','FOOTSTEPS PASS'],
@@ -41,7 +44,7 @@ for(const key of chosen.length?chosen:Object.keys(routes)){
   let status
   for(let i=0;i<60&&!status;i++){await delay(120);status=await ping()}
   assert.equal(status,'greyhaven-watch-test')
-  const args=[...render?['--windowed','--resolution','1440x900','--position','-1800,-1200']:['--headless'],'--audio-driver','Dummy','--quit-after','25000','--path','godot','--log-file',join(out,key+'.log'),'--script','res://watch09/'+script+'.gd','--','--watch-test','--margin-4','--'+key,...params]
+  const args=[...process.argv.includes('--verbose')?['--verbose']:[],...render?['--windowed','--resolution','1440x900','--position','-1800,-1200']:['--headless'],'--audio-driver','Dummy','--quit-after','25000','--path','godot','--log-file',join(out,key+'.log'),'--script','res://watch09/'+script+'.gd','--','--watch-test','--margin-4','--'+key,...params]
   if(render)args.push('--preview')
   const g=spawn(join(root,'tools/godot451/Godot_v4.5.1-stable_win64_console.exe'),args,hooks)
   let log=''

@@ -39,6 +39,11 @@ func choose(i:int)->bool:
 	if g.data.turn==6:await shot("invite")
 	if g.data.turn==7:await shot("doors")
 	if not press(g.data.choices[i]) or not await settle():return false
+	if g.page=="voice" and g.data.turn==7:
+		if not check(g.ui.sv.stage=="heard","Hearing must leave the response open"):return false
+		if not press("停笔，等他自己说") or not await settle():return false
+		if not check(g.ui.sv.stage=="wait","Willing witness corrects the line"):return false
+		if not press("按他的意思") or not await settle():return false
 	if g.page=="filed" and g.data.turn==5:
 		if not await retire():return false
 	if g.page=="filed" and g.data.turn==6:

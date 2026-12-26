@@ -14,6 +14,7 @@ import {lampInput,lampAction,lampView,studyQuestions,echoes as privateReceipts,l
 import {enabled as wardEnabled,letterDay,streetSlots,onStairs,lanes,pointNow,points as doorPoints} from './wards/routine.mjs'
 import {bellReceipt,readBell,bellWindow} from './wards/bell.mjs'
 import {active as hasRegister,isShift,openRegister,handleRegister,onExchange,rememberDemand,rollRegister} from './first-watch/records.mjs'
+import {voiceAction,voiceInput,voiceView,voiceAfter} from './first-watch/voice.mjs'
 import {atlas,provenance} from './first-watch/atlas.mjs'
 import {tasks as listTasks} from './first-watch/tasks.mjs'
 import {fare} from './first-watch/routes.mjs'
@@ -44,7 +45,7 @@ export const action=z.discriminatedUnion('type',[
  z.object({type:z.literal('rewind'),id:z.string().regex(/^(?:hand[123]|phase[0-7]|risk|old|back|rest|dawn)$/),token:z.string().uuid()}).strict(),
  z.object({type:z.literal('readBell')}).strict(),
  z.object({type:z.literal('folio'),op:z.enum(['accept','track','cover','recover']),id:z.string().max(90)}).strict(),
- tideInput,worksInput,capeInput,
+ voiceInput,tideInput,worksInput,capeInput,
  z.object({type:z.literal('yard'),op:z.enum(['permit','show']),...point}).strict(),
  z.object({type:z.literal('margin'),op:z.string().max(20),stamp:z.string().max(48)}).strict(),
  z.object({type:z.literal('chime'),until:z.string().max(24)}),
@@ -329,6 +330,12 @@ async function perform(w,m,speak){
   delete a.works.feet
  }
  switch(m.type){
+ case 'voice':{
+  const parsed=voiceInput.parse(m),prior=[w.where,a.pos,a.at]
+  locate(w,parsed)
+  try{return after(await voiceAction(w,parsed,{settle,advance:choice=>townCommand(w,{type:'advance',choice},speak)}))}
+  catch(e){[w.where,a.pos,a.at]=prior;throw e}
+ }
  case 'folio':return handleRegister(w,m,settle,()=>listTasks(w))
  case 'readBell':readBell(w);return w
  case 'ward':{
@@ -412,6 +419,7 @@ async function perform(w,m,speak){
  case 'advance':
   if(!w.turn)requireThat(a.inferred,'眼下墨迹还是干的——先把诺亚这几趟经手的来龙去脉理清，再看书页上哪一处松动了。')
   if(w.turn===2&&m.choice===0)throw Error('这笔账容不得含糊，先亲手把核算出的份数填进格子里吧。')
+  if(w.turn===7)requireThat(!a.folio?.voice?.begin,'点名已经开始。按 Z 回到那一页，等本人作答。')
   if(w.turn===7)requireThat(w.where==='desk','纪念点名的名册摆在档案馆桌前，得亲自回到馆里去主持。')
   break
  case 'talk':{
@@ -543,7 +551,11 @@ export function view(w){
   if(w.turn===2)v.description='托马斯最后一班的工钱账，能和纪念碑上的名字对上吗？交卷后仍能调查。回住处按 N。'
   if(lamp.filed)v.description=lamp.filing
  }
- if(isShift(w))extra.folio=atlas(w,{...v,...extra})
+ if(isShift(w)){
+  extra.folio=atlas(w,{...v,...extra})
+  if(w.turn>=2)extra.voice=voiceView(w)
+ }
+ if(w.verdict&&hasRegister(w)&&voiceAfter(w))extra.voiceAfter=voiceAfter(w)
  return {...v,...extra,people,knock,dossier,boundary:boundary(w),body:{x:a.pos[0],z:a.pos[1]},marks:a.marks,inspected:a.sites,inferred:a.inferred,
   tail:{stage,seconds:Math.max(0,(w.clock.nowMs-a.leg)/1000)},hasBell:w.sawBell}
 }

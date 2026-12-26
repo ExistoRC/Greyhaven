@@ -124,7 +124,30 @@ func _archive(t:Transform3D):
 	town.light(a*Vector3(-.288,1.349,-.191),1.22,2.136)
 	g.pole(a,Vector3(.173,1.001,-.285),.126,.135,INK,7,3)
 	g.beam(a,Vector3(.173,1.018,-.285),Vector3(.369,1.402,-.373),.011,PAPER)
-	g.box(a,Vector3(.318,1.319,-.355),Vector3(.059,.181,.021),PAPER,0,Vector3(.03,0,-.54))
+	g.pole(a,Vector3(.173,1.058,-.285),.103,.015,GOLD,7)
+	var quill:=a.translated_local(Vector3(.257,1.188,-.325)).rotated_local(Vector3.BACK,-.465)
+	for j in 17:
+		var y:=j*.015
+		var w:=.005+.038*sin(PI*pow(float(j+1)/18.,1.54))
+		for side in [-1,1]:
+			if j==7 and side==1:continue
+			g.beam(quill,Vector3(0,y,-.2*y),Vector3(side*w,y+.031,-.2*y+.004),.012,"e8dfbf" if side==1 else "c9b796",0,.008)
+	g.beam(quill,Vector3(0,0,.001),Vector3(0,.259,-.05),.006,"f8edd0")
+	for j in 3:
+		var file:=a.translated_local(Vector3(-.15,.942+.009*j,.41)).rotated_local(Vector3.UP,-.23+j*.161)
+		g.box(file,Vector3.ZERO,Vector3(.23,.008,.313),"decda6")
+		if j==2:
+			g.box(file,Vector3(0,.006,-.096),Vector3(.155,.002,.014),INK)
+			for l in 6:g.box(file,Vector3(0,.006,-.04+l*.027),Vector3(.13+.035*cos(l),.002,.004),"977651")
+			g.box(file,Vector3(.086,.011,-.132),Vector3(.066,.022,.043),GOLD,7)
+	# A hand lens and a broken stick of sealing wax, away from the letter.
+	var rim:=a.translated_local(Vector3(.811,.958,-.259))
+	for i in 22:
+		var r:=TAU*i/22.
+		var s:=TAU*(i+1)/22.
+		g.beam(rim,Vector3(cos(r)*.09,0,sin(r)*.09),Vector3(cos(s)*.09,0,sin(s)*.09),.011,GOLD,7,.016)
+	g.beam(rim,Vector3(.022,0,.081),Vector3(.075,0,.266),.025,INK,7,0.,true)
+	g.beam(a,Vector3(-.524,.946,.025),Vector3(-.729,.946,-.064),.03,"9d352e",0,0.,true)
 	# The wax seal is its own mesh group so returning the letter removes
 	# both paper and wax while preserving the writing desk and lamp.
 	var ink:=preload("res://town09/fabric.gd").new(town.letter)

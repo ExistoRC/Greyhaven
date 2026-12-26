@@ -5,7 +5,7 @@ extends RefCounted
 # features every time the player looks over their shoulder.
 const Lead = preload("res://cast/resident.gd")
 const Local = preload("res://cast/townsfolk.gd")
-const CAPACITY = 12
+const CAPACITY = 52
 var stock := {}
 var recent := []
 var builds := 0
@@ -74,10 +74,105 @@ func _make(person: Dictionary) -> PackedScene:
 	assert(err==OK)
 	return scene
 
-func acquire(person: Dictionary) -> Node3D:
-	var id: String = person.id
-	if not stock.has(id):stock[id] = _make(person)
+const VAULT="res://cache14/"
+const BUDGET_US=2350
+const LEAD_METRES=17.
+var catalog:={}
+var imports:=0
+var sync_reads:=0
+var errors:=0
+var budget_frame:=-1
+var spent:=0
+var births:=0
+var decoded:=0
+var pending:=[]
+var destination:=Vector2.INF
+
+func _init()->void:
+	if FileAccess.file_exists(VAULT+"index.json"):
+		var index=JSON.parse_string(FileAccess.get_file_as_string(VAULT+"index.json"))
+		if index is Dictionary:catalog=index
+
+func _keep(id:String,skin:PackedScene)->void:
 	recent.erase(id)
 	recent.append(id)
+	stock[id]=skin
 	if recent.size()>CAPACITY:stock.erase(recent.pop_front())
-	return stock[id].instantiate()
+
+func begin_frame()->void:
+	var frame:=Engine.get_process_frames()
+	if frame!=budget_frame:
+		budget_frame=frame
+		spent=0
+		births=0
+		decoded=0
+
+# A loaded PackedScene owns meshes and materials. Keep decoding and frees
+# on the rendering thread. No concurrent handoff of driver resources.
+func _read(id:String)->PackedScene:
+	decoded+=1
+	var path:=VAULT+id+".scn"
+	var skin:PackedScene
+	if FileAccess.file_exists(path):skin=ResourceLoader.load(path,"PackedScene") as PackedScene
+	if not skin:
+		errors+=1
+		catalog.erase(id)
+	return skin
+
+# The route confirmation screen warms 16 nearby models without moving an NPC
+# or giving the observer knowledge of their presence. Changing route discards
+# only the list of pending ids. Normal movement uses the same bounded budget.
+func anticipate(point:Vector2,positions:Dictionary)->void:
+	if point!=destination:
+		pending.clear()
+		destination=point
+		if point.is_finite() and not catalog.is_empty():
+			for id in positions:
+				if catalog.has(id) and point.distance_squared_to(positions[id])<27.*27.:pending.append(id)
+			pending.sort_custom(func(a,b):return point.distance_squared_to(positions[a])<point.distance_squared_to(positions[b]))
+			if pending.size()>16:pending.resize(16)
+	if pending.is_empty():return
+	begin_frame()
+	if decoded or births or spent>=BUDGET_US:return
+	while not pending.is_empty():
+		var id:String=pending.pop_front()
+		if not stock.has(id) and catalog.has(id):
+			_prime(id)
+			return
+
+func _prime(id:String)->void:
+	var start:=Time.get_ticks_usec()
+	var skin:=_read(id)
+	if skin:
+		imports+=1
+		_keep(id,skin)
+	spent+=Time.get_ticks_usec()-start
+
+func nearby(ids:Array,positions:Dictionary,feet:Vector2)->void:
+	if catalog.is_empty() or decoded or births or spent>=BUDGET_US or not pending.is_empty():return
+	var best:=""
+	var d:=LEAD_METRES*LEAD_METRES
+	for id in ids:
+		if stock.has(id) or not catalog.has(id):continue
+		var dist:float=positions[id].distance_squared_to(feet)
+		if dist<d:
+			best=id
+			d=dist
+	if best:_prime(best)
+
+func eligible(id:String,urgent:bool)->bool:
+	# The player must be able to address the first person within reach in
+	# the same input event. Defer other cold reads until the following frame.
+	if births==0 or urgent and stock.has(id):return true
+	if spent>=BUDGET_US or births>=3:return false
+	return stock.has(id) or not decoded
+
+func acquire(person: Dictionary) -> Node3D:
+	var id:String=person.id
+	var skin:PackedScene=stock.get(id)
+	if not skin and catalog.has(id):
+		skin=_read(id)
+		sync_reads+=1
+	if not skin:skin=_make(person)
+	_keep(id,skin)
+	return skin.instantiate()

@@ -1,3 +1,4 @@
+import {validVoice} from './voice-ledger.mjs'
 import {at,DAY,MINUTE,nextEvent} from '../schedule.mjs'
 import {formatTime} from '../clock.mjs'
 import streetPeople from '../wards/cast.json' with {type:'json'}
@@ -63,7 +64,7 @@ export function validRegister(w){
  if(f===undefined)return true
  const valid=t=>Number.isSafeInteger(t)&&t>=0&&t<=w.clock.nowMs
  const ids=new Set([...w.people.map(x=>x.id),...Object.keys(streetPeople)])
- if(!active(w)||!f.accepted||typeof f.accepted!=='object'||Array.isArray(f.accepted)||typeof f.tracked!=='string'||f.tracked.length>90||
+ if(!active(w)||!validVoice(w)||!f.accepted||typeof f.accepted!=='object'||Array.isArray(f.accepted)||typeof f.tracked!=='string'||f.tracked.length>90||
     !['none','lin','ruth'].includes(f.cover)||!['','return','sealed'].includes(f.follow)||
     ![f.file,f.collected].every(valid)||f.collected&&(!f.file||f.collected<f.file+13*MINUTE)||
     f.follow&&(!f.file||w.visit?.outcome!=='accepted'||f.cover!==(f.follow==='return'?'lin':'ruth'))||

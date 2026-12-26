@@ -68,6 +68,8 @@ func _ready()->void:
 	# the general journal reuse the exact same bilingual source strings.
 	var first=JSON.parse_string(FileAccess.get_file_as_string("res://../localization/first-watch-en.json"))
 	if first is Dictionary:table.merge(first,true)
+	var voice=JSON.parse_string(FileAccess.get_file_as_string("res://../localization/second-voice-en.json"))
+	if voice is Dictionary:table.merge(voice,true)
 	zh_resource.locale="zh_CN"
 	var doors=JSON.parse_string(FileAccess.get_file_as_string("res://../world/wards/text.json"))
 	if doors is Dictionary:

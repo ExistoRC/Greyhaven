@@ -32,6 +32,7 @@ func _init(scene)->void:
 	sphere.rings=6
 	sphere.radial_segments=12
 	primitives.append(sphere)
+	primitives.append(preload("res://town09/leaves.gd").cluster())
 
 func at(x:float,z:float,yaw:float=0.,height:float=0.)->Transform3D:
 	return Transform3D(Basis(Vector3.UP,yaw),Vector3(x,root.ground(x,z)+height,z))
@@ -106,7 +107,10 @@ func commit()->void:
 		var obj:=MultiMeshInstance3D.new()
 		obj.multimesh=batch
 		obj.material_override=material
-		if key.z>=8:
+		if key.z%8==5:
+			obj.visibility_range_end=49.
+			obj.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		elif key.z>=8:
 			obj.visibility_range_end=53.
 			obj.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(obj)

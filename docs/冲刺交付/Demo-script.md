@@ -86,7 +86,7 @@ Use footage of the fourth edition with English captions over the Chinese interfa
 
 ### Capture notes for the 114-second archive cut
 
-- Launch `玩法重铸/04-谁替谁出面.cmd`. Leave character AI off. Use F at the desk, C to wait for copies, B to compare them and M to travel. Use `Esc → 保存与读档` to keep a separate recording save before submitting the ledger. Prepare the invitation shot from the same playthrough. Translation captions should follow the recorded result.
+- Launch `rehearsals/04-谁替谁出面.cmd`. Leave character AI off. Use F at the desk, C to wait for copies, B to compare them and M to travel. Use `Esc → 保存与读档` to keep a separate recording save before submitting the ledger. Prepare the invitation shot from the same playthrough. Translation captions should follow the recorded result.
 - Keep the terminal off camera. Use these offline checks to verify the figures from the Greyhaven directory with Node.js 24. The test suite uses mock responses and needs project dependencies installed. Both replay commands work with the published fixtures alone.
 
 ```powershell

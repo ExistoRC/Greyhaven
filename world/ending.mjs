@@ -1,3 +1,4 @@
+import {withheld,officeOutcome} from './first-watch/voice-ledger.mjs'
 import {z} from 'zod'
 import {heardShift,memory} from './evolution.mjs'
 import {marginConfidence} from './margin.mjs'
@@ -9,13 +10,13 @@ export const routes={
 }
 export function resolve(w){
  const witnesses=w.signed.filter(id=>memory(w,id).some(x=>x.object==='testimony'))
- const record=w.act.verdict==='thirteen'&&(w.official?.shares===13||w.act.copy||w.act.trace||w.signed.length>=2||w.verifiedBy.some(id=>memory(w,id).some(x=>x.object==='double-check')))
+ const record=officeOutcome(w)
  const proof=record&&w.hasName&&w.sawBell
  const edward=w.people.find(p=>p.id==='edward')
  const press=memory(w,'edward').some(r=>r.object==='private-press-pressure')
  const confidence=Number(w.act.pledge&&!w.act.breached)+Number(w.invited)+Number(w.act.survey)+
   Number(w.signed.length>0)+Number(w.privateHearing)-Number(heardShift(w,edward))-Number(press)+marginConfidence(w)
- const responds=proof&&w.invited&&confidence>=2&&witnesses.length>0
+ const responds=proof&&w.invited&&confidence>=2&&witnesses.length>0&&!withheld(w)
  return {route:responds?(w.privateHearing?'private':'public'):'echo',proof,responds,confidence}
 }
 const schema=z.object({

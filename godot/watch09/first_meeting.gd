@@ -76,6 +76,9 @@ func tone(s:String)->String:
 
 func select(cmd:Dictionary,text:String)->void:
 	if is_instance_valid(action_list):last_scroll=action_list.scroll_vertical
+	if cmd.type=="second":
+		u.sv.enter(cmd.id)
+		return
 	var k:=tone(text)
 	if k:
 		promise={"what":text,"cmd":cmd,"risk":k}
@@ -158,6 +161,10 @@ func page(p:Dictionary)->void:
 	if at_door:intro="先听来意"
 	u.label(intro,844,164,511,50,23,u.GOLD)
 	var actions:Array=[]
+	if p.id=="martha" and (u.sv.ops.has("borrow") or u.sv.ops.has("trace")):
+		actions.append(["Z   您拿着工钱袋，只比一下门牌，行吗？",{"type":"second","id":"carbon"}])
+	if p.id=="joel" and (u.sv.ops.has("counter") or u.sv.ops.has("joel")):
+		actions.append(["Z   我想查四一三号用过的字盘。",{"type":"second","id":"handler" if u.sv.ops.has("joel") else "carbon"}])
 	if at_door:
 		actions.append(["先听他道明来意" if p.gender else "先听她道明来意",{"type":"respond","choice":"listen","eventId":current.id}])
 	elif current.get("status","")=="heard" and current.outcome=="absent":
@@ -170,7 +177,7 @@ func page(p:Dictionary)->void:
 	for row in actions:
 		var cmd:Dictionary=row[1]
 		var asked:bool=cmd.type=="talk" and history.any(func(e):return e.get("q")==cmd.text)
-		var lit:bool=not asked and (cmd.type=="respond" or guide and guide in row[0])
+		var lit:bool=not asked and (cmd.type in ["respond","second"] or guide and guide in row[0])
 		var b:Button=u.btn(("已问    ·    " if asked else "")+row[0],0,0,488,select.bind(cmd,row[0]),lit,55,18)
 		if asked:b.add_theme_color_override("font_color",u.GREY)
 		b.reparent(rows,false)

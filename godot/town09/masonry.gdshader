@@ -13,6 +13,9 @@ void vertex(){
 	pattern=floor(INSTANCE_CUSTOM.r*16.+.5);
 	paint=COLOR.rgb;
 	centre=MODEL_MATRIX[3].xyz;
+	if(pattern>12.5 && pattern<13.5){
+		VERTEX.x+=.024*sin(TIME*1.08+world.z*3.+centre.x)*abs(VERTEX.y);
+	}
 }
 float hash(vec2 p){
 	vec3 p3=fract(p.xyx*vec3(.1031,.1030,.0973));
@@ -51,6 +54,19 @@ void fragment(){
 		vec3 joint=k==1?vec3(.205,.176,.139):c*.25;
 		float lip=((1.-smoothstep(.009,.032,d.y))*sign(.5-f.y)+(1.-smoothstep(.008,.025,d.x))*sign(.5-f.x))*.14;
 		c=mix(c*value,mix(joint,c*(value+lip),inside),near_d);
+		float fleck=noise(uv*17.)-.5;
+		float wet=(k==5||k==6)?smoothstep(.32,.66,noise(uv*.74)+.16*fleck):0.;
+		vec2 edge=(1.-smoothstep(vec2(.003),vec2(.024),d))*sign(f-.5);
+		vec3 off=n.y>.67?vec3(edge.x,0.,edge.y):(n.z>n.x?vec3(edge,0.):vec3(0.,edge.y,edge.x));
+		float mask=near_d*(1.-smoothstep(.006,.036,length(fwidth(uv))));
+		NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*off*(.168-.041*wet)*mask);
+		c*=mix(1.,.958+.30*fleck,near_d);
+		if(k==1||k==2){
+			float foot=1.-smoothstep(.02,1.06,world.y-(.65*smoothstep(-38.6,-29.4,world.z)+1.15*smoothstep(-4.6,4.6,world.z)+.95*smoothstep(29.4,38.6,world.z)));
+			c*=1.-foot*(.33+.12*fleck);
+		}
+		c=mix(c,c*vec3(.68,.75,.78),wet);
+		r=mix(r,.23,wet*.82);
 	} else if(k==4){
 		c*=.71+.45*noise(uv*vec2(42.,2.3));
 		r=.61;
@@ -65,7 +81,13 @@ void fragment(){
 		r=.18;
 		METALLIC=.32;
 	} else if(k==9){
-		EMISSION=c*(2.8+night*1.7);
+		EMISSION=c*(.69+night*2.73);
+	} else if(k==12||k==13){
+		float autumn=clamp((world.y-centre.y)*.72+.46,.0,1.);
+		c=mix(c*.42,c*vec3(1.56,1.22,.78),autumn);
+		c*=.74+.57*hash(floor(world.xz*11.)+floor(world.y*11.));
+		if(k==13)EMISSION=c*.135*(1.-night);
+		r=.89;
 	} else if(k==11){
 		c*=.73+.46*noise(uv*5.);
 	}

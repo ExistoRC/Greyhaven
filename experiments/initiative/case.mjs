@@ -1,8 +1,8 @@
 import {plan,traveler,step,account,clockAt,when} from '../../world/port/travel.mjs'
-import {evaluate,decision,option,local} from '../../docs/灰港纪事/情绪/模型.mjs'
-import {play} from '../../docs/灰港纪事/回声会/议事.mjs'
-import {start} from '../../docs/灰港纪事/日常生活/名户.mjs'
-import {hour,sequence,simulate} from '../../docs/灰港纪事/日常生活/过日子.mjs'
+import {evaluate,decision,option,local} from '../../docs/chronicles/emotions/model.mjs'
+import {play} from '../../docs/chronicles/echo/deliberations.mjs'
+import {start} from '../../docs/chronicles/daily-life/households.mjs'
+import {hour,sequence,simulate} from '../../docs/chronicles/daily-life/daily.mjs'
 
 // 作者试算。首周只取原排班，不将后续事件或临时缺勤写回名户。
 const week=simulate(start(),'原路',2)

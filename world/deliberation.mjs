@@ -8,6 +8,7 @@ import {suggestAction} from './intent.mjs'
 import {clean,languages,topicFor} from './conversation.mjs'
 import {visitView} from './delivery.mjs'
 import {actorContext} from './worldbook.mjs'
+import {localFollowUp} from './first-watch/friend-talk.mjs'
 import {sensitive} from './savant.mjs'
 import {view,command} from './watch.mjs'
 
@@ -114,9 +115,10 @@ export async function resolveTalk(w,job,answer){
  // Generated prose can express an opinion but cannot carry an acceptance,
  // grant a clue or make an assertion on a sealed commission.
  const speech=valid&&spoken(packet,answer.reply,m.lang)
- const fallback=packet.context.knowledge.some(k=>k.id==='nephew')?
+ const table=topicFor(w,p.id,m.text)==='local'&&localFollowUp(w,p.id,m.text,m.lang)
+ const fallback=table||(packet.context.knowledge.some(k=>k.id==='nephew')?
   '嗐，都是我外甥说的，说他们拿红线拴名签，哄人替旁人答一声「到」。我追着问他见没见过，他倒溜了。':
-  '这话我没把握。您能换个说法吗？'
+  '这话我没把握。您能换个说法吗？')
  const line={id:p.id,name:p.name,q:m.text,a:speech||fallback,language:m.lang,
   event:'',topic:topicFor(w,p.id,m.text)}
  let source=speech?'savant':'fallback'

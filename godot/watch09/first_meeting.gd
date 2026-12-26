@@ -79,6 +79,20 @@ func select(cmd:Dictionary,text:String)->void:
 	if cmd.type=="second":
 		u.sv.enter(cmd.id)
 		return
+	if cmd.type=="friends":
+		var row:Dictionary=friend_op(cmd.op)
+		if not row:
+			u.show_page("talk")
+			return
+		if row.risk:
+			promise={"what":text,"cmd":cmd,"risk":"friends"}
+			aside=""
+			writing=false
+			u.show_page("talk")
+			return
+		last_scroll=0
+		g.send(cmd)
+		return
 	var k:=tone(text)
 	if k:
 		promise={"what":text,"cmd":cmd,"risk":k}
@@ -95,11 +109,16 @@ func agree(cmd:Dictionary)->void:
 	last_scroll=0
 	g.send(cmd)
 
+func friend_op(op:String)->Dictionary:
+	for row in f.friends.card.get("menu",[]):
+		if row.op==op and row.id==actor:return row
+	return {}
+
 func speech(words:String)->void:
 	var area:=ScrollContainer.new()
 	u.body.add_child(area)
-	area.position=Vector2(76,651)
-	area.size=Vector2(677,157)
+	area.position=Vector2(76,630)
+	area.size=Vector2(677,156)
 	area.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	var line:Label=u.label(words,0,0,648,0,23,u.PAPER,false,true)
 	line.reparent(area,false)
@@ -114,6 +133,10 @@ func page(p:Dictionary)->void:
 		actor=p.id
 	var current:Dictionary=d.visit if d.visit and d.visit.local and d.visit.actorId==p.id else {}
 	var history:Array=d.chat.filter(func(row):return row.id==p.id)
+	for card in f.friends.people:
+		if card.id==p.id:
+			history=card.history
+			break
 	var words:String=history.back().a if history else "对方抬眼打量了你一下，静静等着你先开口。"
 	var at_door:bool=current.get("status","") in ["pending","deferred"]
 	if at_door:words={"accepted":"我就坐一会儿，维尔先生。十一点那班厂车，我得赶上。","absent":"先生，这趟的回执我照规矩填了。可有件事没地方写。","refused":"先生，您看看这张罚单。上头这个时辰，能对吗？"}[current.outcome]
@@ -122,14 +145,23 @@ func page(p:Dictionary)->void:
 		elif current.status=="checked":words=u.RETURN_NOTE
 	u.rect(811,56,581,795,Color("0a1b1ef6"))
 	u.rect(811,56,119,3,u.GOLD)
-	u.rect(45,556,746,295,Color("0b1a1cee"))
-	u.rect(45,556,4,295,u.SEA)
-	u.label(p.name,74,572,473,65,34,u.GOLD,false,true)
-	u.label(p.job+"    /    "+g.NAMES[d.where],75,615,671,38,17,u.SEA)
+	var replied:bool=not at_door and not history.is_empty() and words==history.back().a
+	var top:=490 if replied else 537
+	u.rect(45,top,746,851-top,Color("0b1a1cf2"))
+	u.rect(45,top,4,851-top,u.SEA)
+	u.label(p.name,74,top+12,469,48,29,u.GOLD,false,true)
+	u.label(p.job,76,top+56,245,32,17,u.SEA)
+	u.label(g.NAMES[d.where],316,top+56,213,32,17,u.GREY)
+	if replied:
+		u.btn("人物往来",579,top+21,176,f.friends.enter.bind("contacts",p.id),false,41,17)
+		u.label(history.back().q,76,top+88,686,49,18,u.SEA)
+
 	speech(words)
 	var last:String=history.back().get("event","") if history else ""
 	if not last and history and history.back().get("source","")=="interview":last="这段话我记在手记里了。"
-	if last:u.label(last,76,803,686,41,16,u.GOLD)
+	if last and replied:
+		u.rect(75,790,681,1,f.DULL)
+		u.label(last,76,794,684,49,17,u.GOLD)
 	u.btn("人物与行迹",841,86,168,toggle.bind("person"),aside=="person",43,17)
 	u.btn("翻看谈话",1019,86,155,toggle.bind("history"),aside=="history",43,17)
 	u.btn("告辞  Esc",1185,86,172,g.back,false,43,17)
@@ -154,12 +186,17 @@ func page(p:Dictionary)->void:
 		return
 	if promise:
 		if promise.cmd.get("type")=="talk" and not promise.cmd.text in p.options:promise={}
+		elif promise.cmd.get("type")=="friends" and not friend_op(promise.cmd.op):promise={}
 		else:
 			commit(promise.what,promise.risk,promise.cmd)
 			return
 	var intro:String="接着问" if history else "开口之前"
 	if at_door:intro="先听来意"
-	u.label(intro,844,164,511,50,23,u.GOLD)
+	var around:Array=f.friends.card.get("menu",[]).filter(func(row):return row.id==p.id)
+	if at_door:around=[]
+	u.label(intro,844,164,232,50,23,u.GOLD)
+	if around or f.friends.card and p.id in ["grace","r139","stan"] and not at_door:
+		u.btn("夜校借桌    /    手记",1080,166,275,f.friends.enter.bind("case"),false,42,17)
 	var actions:Array=[]
 	if p.id=="martha" and (u.sv.ops.has("borrow") or u.sv.ops.has("trace")):
 		actions.append(["Z   您拿着工钱袋，只比一下门牌，行吗？",{"type":"second","id":"carbon"}])
@@ -170,14 +207,27 @@ func page(p:Dictionary)->void:
 	elif current.get("status","")=="heard" and current.outcome=="absent":
 		actions.append(["同去翻查退件簿  /  5 分钟",{"type":"respond","choice":"check","eventId":current.id}])
 	var guide:String=d.get("guide",{}).get("option","") if d.get("guide",{}).get("id","")==p.id else ""
+	# Keep a main-line prompt and the newest follow-up above previously asked questions.
+	var asked_rows:Array=[]
 	for text in p.options:
+		var row:=[u.cost(text),{"type":"talk","id":p.id,"text":text}]
+		if history.any(func(e):return e.get("q")==text or e.get("asked","")==text):asked_rows.append(row)
+		elif guide and guide in text:actions.append(row)
+	var ordered:Array=["host","worker","correct","foreman","slip","sent","promise","apron","coin","ferry"]
+	for op in ordered:
+		for a in around:
+			if a.op!=op:continue
+			actions.append([a.q+"    /    %d 分钟"%a.minutes,{"type":"friends","op":op}])
+	for text in p.options:
+		if guide and guide in text or history.any(func(e):return e.get("q")==text or e.get("asked","")==text):continue
 		actions.append([u.cost(text),{"type":"talk","id":p.id,"text":text}])
+	actions.append_array(asked_rows)
 	var end:int=658 if writing else 682
 	var rows:=list_box(220,end-220)
 	for row in actions:
 		var cmd:Dictionary=row[1]
-		var asked:bool=cmd.type=="talk" and history.any(func(e):return e.get("q")==cmd.text)
-		var lit:bool=not asked and (cmd.type in ["respond","second"] or guide and guide in row[0])
+		var asked:bool=cmd.type=="talk" and history.any(func(e):return e.get("q")==cmd.text or e.get("asked","")==cmd.text)
+		var lit:bool=not asked and (cmd.type in ["respond","second"] or guide and guide in row[0] or cmd.type=="friends" and cmd.op in ["host","worker","correct","foreman","sent"])
 		var b:Button=u.btn(("已问    ·    " if asked else "")+row[0],0,0,488,select.bind(cmd,row[0]),lit,55,18)
 		if asked:b.add_theme_color_override("font_color",u.GREY)
 		b.reparent(rows,false)
@@ -216,6 +266,7 @@ func commit(label:String,key:String,cmd:Dictionary,refuse:Dictionary={})->void:
 	u.label("说出口以前",843,185,507,60,24,u.GOLD)
 	u.label(label,843,255,512,113,22,u.PAPER)
 	var meaning:String=REASONS.get(key,"点头后我才开口托付。对方可以拒绝。")
+	if key=="friends":meaning=friend_op(cmd.op).get("risk",meaning)
 	u.label(meaning,843,385,512,166,20,u.SEA)
 	var rest:String=""
 	if key=="wages":rest="这一时段还能请 %d 人核工资。"%f.data.cash.asks

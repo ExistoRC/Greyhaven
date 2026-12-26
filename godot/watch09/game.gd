@@ -297,7 +297,7 @@ func check_sight(dt:float)->void:
 		send({"type":"observe","stage":int(data.tail.stage)})
 
 func frozen()->bool:
-	if page=="voice" or busy and sent.get("type")=="voice":return true
+	if page in ["voice","friends"] or busy and sent.get("type") in ["voice","friends"]:return true
 	if page in wards.PAGES or (busy and sent.get("type","")=="ward"):return true
 	if lodgings.inside(self) or page in lodgings.BUSINESS or (busy and sent.get("type","")=="lodging"):return true
 	if page in ["council","continuation","samples","access","hours","travel"]:return true
@@ -375,7 +375,7 @@ func send(cmd:Dictionary)->void:
 			shift_failed("未能取得本次授权，未发送档案。")
 		return
 	req.timeout=255. if shift_live else 110.
-	if key in ["step","search","observe","letter","yard","tide","works","cape","bookmark","ward","voice"]:
+	if key in ["step","search","observe","letter","yard","tide","works","cape","bookmark","ward","voice","friends"]:
 		cmd.x=field.feet.x
 		cmd.z=field.feet.y
 	busy=true
@@ -477,7 +477,7 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 			archive.failed(self,"没有收到核准回执。可以继续手动核账。")
 			return
 		if test:print("request diagnostic ",result," ",status," ",str(res).left(150))
-		connection(res.get("error","无法读取案卷。") if res is Dictionary else "本地服务未连接。请用「启动灰港-轮值官」打开。")
+		connection(res.get("error","无法读取案卷。") if res is Dictionary else "本地服务未连接。请运行 Chinese.cmd 重新启动。")
 		return
 	var key:String=sent.get("type","")
 	var pending:=queued
@@ -551,6 +551,12 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 		if data.get("recoveredVolume",false):ui.notice("本机原卷无法读取，已打开独立恢复卷。原文件已保留。",9.)
 		elif data.get("recovered",false):ui.notice("最近一页损坏，已恢复较早的可读记录。",9.)
 		return
+	if key=="friends" and not data.route:
+		if status>=400 or data.get("stopped","") or data.conflict or not data.has("folio"):
+			open("report" if data.turn!=old.get("turn",0) else "")
+			ui.notice(data.get("error","时辰或地点变了。请翻开手记，看看谁还在当班。"),6.)
+		else:ui.watch.friends.new_result(sent.op)
+		return
 	if key=="voice" and not data.route:
 		if status>=400 or data.get("stopped","") or data.conflict or not data.has("voice"):
 			open("report" if data.turn!=old.get("turn",0) else "")
@@ -619,6 +625,10 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 		if page=="margin" and data.margin.edition==4 and ui.margin_page.unread(data.margin):
 			ui.notice("新回执    /    "+data.margin.history.back().title)
 	var changed:bool=old.get("turn",-1)!=data.turn or old.get("knock","")!=data.knock
+	var old_table:Dictionary=old.get("folio",{}).get("friends",{}).get("table",{})
+	var new_table:Dictionary=data.get("folio",{}).get("friends",{}).get("table",{})
+	if new_table and old_table and new_table.status!=old_table.status and not changed and not key in ["chime","rewind"]:
+		ui.notice(new_table.status+"    ·    J",6.)
 	if data.has("bell") and data.bell.delivered and not data.bell.read and not old.get("bell",{}).get("delivered",false):
 		ui.notice("小钟的回话已送到档案馆。按 J 查看口信。",5.)
 	if key=="readBell":
@@ -637,7 +647,7 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 			if old.boundary!=data.boundary:ui.show_page("clock")
 			else:ui.watch_face.refresh(visual_ms)
 		elif page=="thread" and old.get("bell",{})!=data.get("bell",{}):ui.show_page("thread")
-		elif page=="talk" and (old.chat!=data.chat or old.suggestion!=data.suggestion or old.visit!=data.visit):
+		elif page=="talk" and (old.chat!=data.chat or old.suggestion!=data.suggestion or old.visit!=data.visit or old_table!=new_table):
 			ui.show_page("talk")
 		elif page=="agency" and old.get("agency",{})!=data.get("agency",{}):
 			ui.show_page("agency")
@@ -655,7 +665,7 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 	elif (key=="chime" or data.get("stopped","")) and not changed:
 		open("")
 		var stop:String=data.get("stopped",sent.get("until",""))
-		ui.notice({"fileReady":"存根已备妥。回馆按 R 领取。","bellPost":"小钟的回话已送到档案馆。按 J 查看口信。","lastCall":"九点三十八分。距封袋还剩三分钟。","visit":"约见还有六分钟。","shiftStart":"厂车已经开走。","shiftEnd":"工厂下班了。","deskClosing":"值房五分钟后收班。按 R 查看回音。","deskOpening":"值房开门了。按 R 查看昨日积压的回音。","hearingCall":"复查快截止了。按 C 看路程，另留六分钟问本人。" if data.has("folio") else "还有八分钟。按 G 看是谁要你替他出面。","marginBell":"交接的钟响了。按 G 查看页边回执。"}.get(stop,"已恢复正常走时。"))
+		ui.notice({"tableReply":new_table.get("status",""),"tableEnd":new_table.get("status",""),"tableHost":"格蕾丝已到北堤酒馆。","tableWorker":"克莱尔回到后柜了。","tableSupper":"夜校散课。去北堤酒馆收桌，按 J 翻开这件事。","tableLast":"还剩五分钟可以开始收桌。","fileReady":"存根已备妥。回馆按 R 领取。","bellPost":"小钟的回话已送到档案馆。按 J 查看口信。","lastCall":"九点三十八分。距封袋还剩三分钟。","visit":"约见还有六分钟。","shiftStart":"厂车已经开走。","shiftEnd":"工厂下班了。","deskClosing":"值房五分钟后收班。按 R 查看回音。","deskOpening":"值房开门了。按 R 查看昨日积压的回音。","hearingCall":"复查快截止了。按 C 看路程，另留六分钟问本人。" if data.has("folio") else "还有八分钟。按 G 看是谁要你替他出面。","marginBell":"交接的钟响了。按 G 查看页边回执。"}.get(stop,"已恢复正常走时。"))
 	elif key=="respond" and sent.choice=="listen" and talking:
 		open("talk")
 	elif changed or key in ["wait","case","search","advance","ledger","respond"]:

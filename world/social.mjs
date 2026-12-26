@@ -116,7 +116,7 @@ export function settleThread(w){
   job.done=true
   const checks=other.nature[4]+other.trust*24>=40||other.temper==='讲规矩'
   const reply=checks?finding(other):'我只听人说过小钟。您再问，街面上明天就得传成我亲手敲的了。'
-  leaveReport(w,other,reply,checks?'亲自核过小钟的传闻':'不肯拿耳闻作证')
+  leaveReport(w,other,reply,checks?'去查过小钟的来历':'不肯拿耳闻作证')
   return checks?other.name+'捎话来，说有件事得当面告诉你。':other.name+'把问话的纸条退了回来，没在上面签字。'
  }
  if(!memory(w,owner.id).some(m=>m.object==='private-thread-brief'))return

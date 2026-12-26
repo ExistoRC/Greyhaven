@@ -1,10 +1,16 @@
 import {at,MINUTE} from '../schedule.mjs'
 import {get,publicPost,leaf,mayCover,areaNames,short,stamp,inkCases,visibleDemand,outstanding} from './records.mjs'
 import {bellReceipt} from '../wards/bell.mjs'
+import {extraQuestions} from './friend-talk.mjs'
+import {notebook} from './friend-view.mjs'
+import {tableChapter} from './old-friends.mjs'
 import {itinerary,journeys} from './routes.mjs'
 import {tasks,cashier} from './tasks.mjs'
 
 const publicRoles={
+ r139:'在北堤酒馆后柜做工。午饭后上工，六点歇十分钟。想请她加班，得跟她谈工钱。',
+ r088:'夜校的告示上留着她的名字。她替学生借桌，谁来收拾要另外商量。',
+ stan:'旧井的退休领班。矿难那一夜，他经手过酒馆送去的账单。',
  lin:'见习员负责找卷号。她能替我核公账，不能替我向来人许诺。',
  ruth:'替档案馆保管来件。她只收封件，不会代我读信。',
  noah:'见习邮差。投递时间听排班，收不收由收信人决定。',
@@ -15,7 +21,7 @@ const publicRoles={
  joel:'邮电所电报员。分拣窗登记留下签字人的姓名，领件还得亲自去。',
  edward:'港口工程师。愿不愿意参加点名，要由他自己答复。'
 }
-const aliases={b0819:['内莉·费恩','Madeline Foster'],nelly:['奈礼','奈礼·沃克','奈莉','梨贩','Nelly Walker','Nellie'],hermann:['守钟人','Hermann Ward'],martha:['遗孀','里德太太','Martha Reed'],noah:['邮差','Noah'],lin:['档案见习员','Lin Mason'],joel:['电报员','Joel Thompson'],grace:['酒馆掌柜','Grace'],ruth:['保管人','Ruth']}
+const aliases={r139:['克莱尔','Claire Hawkins'],r088:['伊夫琳','Evelyn Kestrel'],stan:['斯坦','Stan Perry'],b0819:['内莉·费恩','Madeline Foster'],nelly:['奈礼','奈礼·沃克','奈莉','梨贩','Nelly Walker','Nellie'],hermann:['守钟人','Hermann Ward'],martha:['遗孀','里德太太','Martha Reed'],noah:['邮差','Noah'],lin:['档案见习员','Lin Mason'],joel:['电报员','Joel Thompson'],grace:['酒馆掌柜','Grace'],ruth:['保管人','Ruth']}
 const pubs={...publicPost}
 function trace(w,rows){
  const f=leaf(w),records=new Map()
@@ -118,6 +124,7 @@ function chapters(w,warning,v){
    r?(r.seen?'我在场。':'我只见了回条。')+r.act:edited?'已经改送。交接尚未发生。':!ink?'余墨耗尽。':warning.refused&&!option?'维尔合上了页边，拒绝再写。':m.ward?'净线能替下一笔挡一次盐。':'改送会留下盐印。也可以不动笔，自己去问。',!closed&&option?option.id:'')
  }
  if(w.turn>=4)put('register','oldname','教区寄养簿 · 开柜时间',w.turn>4?'sealed':!w.hasName&&ink?'write':'locked','开柜时刻　按期 → 今晚','旧簿已经送进柜子，铜锁还没扣死。','赶在关柜前查出旧名。','教区开柜会留下痕迹。也可去酒馆问格蕾丝。','1 滴墨 · 今晚决定',leaf(w).registerOpened?'柜门提前打开了。':w.hasName?'已有旧名，省下这滴墨。':w.turn>4?'没有提前开柜。':'只能改开柜时间，不能改写旧名。',w.turn===4&&!w.hasName&&ink?'register':'')
+ tableChapter(w,put)
  return chapters
 }
 function tutorial(w){
@@ -129,6 +136,8 @@ function tutorial(w){
  }
  if(w.turn===1)return ['维尔 · 听谁说，亲眼见','信能照常投递。我若去东街，就能分清亲眼见到的和后来听说的。','M 去东街　·　T 查已知行迹']
  if(outstanding(w))return {accepted:['林 · 有人来找你','玛莎带着旧铜币来问亡夫最后一班的工钱。她要赶十一点的厂车，先听她说。','R 看来意　·　E 当面谈'],refused:['林 · 东街的罚单','玛莎没收信。她连假都没请过，为什么厂里已经给她开了罚单？','M 去东街　·　J 查口信'],absent:['林 · 邮差有话没写','诺亚带着原信在分拣窗等你。回执只写无人签收，听见的事得问他本人。','R 看来意　·　M 去分拣窗']}[w.visit.outcome]
+ if(leaf(w)?.tracked==='table'&&leaf(w).friends&&!leaf(w).friends.end)return []
+ if(w.turn===2&&!leaf(w)?.friends&&!leaf(w)?.tracked)return ['林 · 夜校来了张告示','掌柜肯借桌，伙计却把排班纸退了。您想过问就按 G。先办工钱账也行，夜校等到明晚。','G 民间委托　·　J 人物往来']
  if(w.turn===2)return ['林 · 接下来由你安排','R 是值房公务，G 是街坊求助。答应过的私事收在 J 里。夜里想研究那本书，得先回房闩门。','J 调查手记　·　N 住处与休息']
  return []
 }
@@ -136,7 +145,7 @@ function tutorial(w){
 // actually mentioned that subject. No private memories enter a follow-up.
 export function provenance(w,id){
  const said=w.chat.filter(c=>c.id===id)
- const out=[]
+ const out=extraQuestions(w,id)
  const add=(q,a)=>out.push([q,a])
  if(id==='hermann'&&said.some(c=>/祭台|钟舌/.test(c.a))){
   add('那口钟是您亲眼见的，还是别人告诉您的？','我在圣维尔堂收拾祭台时见的，钟口朝下，底下压着红线。至于谁放的，我开门时屋里已经没人了。')
@@ -167,6 +176,6 @@ export function atlas(w,v){
  const id=(selected??defaultTask)?.id??''
  for(const card of rows)card.pins=pins(w,card,people)
  const warn=warning(w)
- return {tasks:rows,id,tracked:selected?.id??'',people,slots,...journeys(w,slots),cash:cashier(w),warning:warn,
+ return {tasks:rows,id,friends:notebook(w,people),tracked:selected?.id??'',people,slots,...journeys(w,slots),cash:cashier(w),warning:warn,
   chapters:chapters(w,warn,v),cover:fol.cover,mayCover:mayCover(w),delivered:fol.follow,lesson:tutorial(w),pump:!!w.wards?.asked}
 }

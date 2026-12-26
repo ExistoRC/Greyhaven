@@ -146,6 +146,7 @@ function received(w,p){
  })
 }
 
+import {tableKnowledge} from './first-watch/friend-talk.mjs'
 const newsTurn={'public-route':1,'public-shift':2,'public-shift-rumour':2,'public-ledger':3,
  'public-meal':4,'public-seal':5,'public-press':6,'public-bell':7,'public-morning':8,
  'public-thread':1,'thread-question':1}
@@ -225,6 +226,7 @@ function events(w,p){
   else if(report.value==='独自拆开一枚红线结')add('knot','独自解开红线，看见「代答」两个字。不知缘故。')
   else add('enquiry','问过小钟的事，不能拿传闻作证。')
  }
+ tableKnowledge(w,p.id,add)
  // Public is a permission to relay, not a town-wide broadcast. Keep the
  // most recent messages, separate from the resident's own observations.
  for(const r of records.filter(r=>Object.hasOwn(newsTurn,r.object)&&w.turn>=newsTurn[r.object]).slice(-4))

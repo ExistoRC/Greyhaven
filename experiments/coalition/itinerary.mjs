@@ -1,6 +1,6 @@
 // 只取六人的原路时格。会面点是新拟的，住处用所在片区的公共地标近似。
-import {start} from '../../docs/灰港纪事/日常生活/名户.mjs'
-import {simulate} from '../../docs/灰港纪事/日常生活/过日子.mjs'
+import {start} from '../../docs/chronicles/daily-life/households.mjs'
+import {simulate} from '../../docs/chronicles/daily-life/daily.mjs'
 import {clockAt,when,traveler,plan,dayOf,local} from '../../world/port/travel.mjs'
 
 export const ids={海蒂:'b0817',蒂莉:'b0834',玛蒂:'b0824',卢克:'b0706',沃尔特:'b0764',奥利弗:'r049'}

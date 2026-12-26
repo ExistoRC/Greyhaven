@@ -1,5 +1,5 @@
 import {clockAt as c,when,dayOf} from '../../world/port/travel.mjs'
-import {evaluate,decision,option,local} from '../../docs/灰港纪事/情绪/模型.mjs'
+import {evaluate,decision,option,local} from '../../docs/chronicles/emotions/model.mjs'
 import {rehearse} from '../initiative/case.mjs'
 import {walk,visit,atWork} from './itinerary.mjs'
 

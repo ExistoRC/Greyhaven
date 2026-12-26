@@ -141,7 +141,7 @@ func notice(s:String,t:=4.)->void:
 	remaining=t if s else 0.
 	banner.position.y=811 if g.page in ["talk","agency","ai","margin","book"] else (413 if g.page in ["tide","works","copy","listening","cape"] else 658 if g.tide.local(g) or g.works.active(g) or g.cape.active(g) else 697)
 	var shifted:bool=d.has("folio") and not g.page
-	var ledger:bool=d.has("folio") and g.page in ["talk","notes","agency","offers","cover","history","chapters","hours"]
+	var ledger:bool=d.has("folio") and g.page in ["talk","notes","agency","offers","cover","history","chapters","hours","friends"]
 	banner.position.x=577 if shifted else 185
 	if ledger:banner.position.y=8
 	if shifted:banner.position.y=666
@@ -181,6 +181,9 @@ func show_page(page:String)->void:
 		if n==reply:continue
 		body.remove_child(n)
 		n.queue_free()
+	if page=="friends" and d.has("folio"):
+		watch.friends.page()
+		return
 	if page=="voice":
 		sv.page()
 		return
@@ -286,7 +289,7 @@ func start(page:String)->void:
 	label("灰港 · 第十三声钟",140,210,880,103,72,PAPER,false,true)
 	var trial:String={"hall":"市政厅","works":"工厂侧门","cape":"鸦嘴岬"}.get(g.site_trial,"北堤" if g.tide_trial else "")
 	if g.shift_id:trial="三日会商 "+g.shift_id
-	label(trial+"试走     /     独立存档" if trial else ("0.14.0　第二声" if d.has("folio") else "0.12.1　口信与脚步" if d.has("lamp") else "第四版 · 谁替谁出面" if g.study==4 else "第一卷     /     档案馆轮值官"),146,325,800,57,28,GOLD)
+	label(trial+"试走     /     独立存档" if trial else ("0.15.0　旧交" if d.has("folio") else "0.12.1　口信与脚步" if d.has("lamp") else "第四版 · 谁替谁出面" if g.study==4 else "第一卷     /     档案馆轮值官"),146,325,800,57,28,GOLD)
 	if page=="menu":
 		if g.study==4:btn("Model settings" if g.language.english else "模型与密钥设置",644,718,320,g.access.enter,false,50,19)
 		var fresh:bool=int(d.revision)==0 and d.turn==0
@@ -352,6 +355,7 @@ func hud()->void:
 
 func task()->String:
 	if sv.aim and sv.goal().is_finite():return "Z   "+sv.spot(sv.aim).get("name","调查现场")
+	if d.get("folio",{}).get("tracked","")=="table":return watch.friends.objective()
 	if d.get("folio",{}).get("tracked",""):return watch.get_task(d.folio.tracked).get("title","")
 	if d.has("council") and d.turn==6:
 		if d.council.open:return "U    查看三人的会商提议"
@@ -1008,6 +1012,7 @@ func credits()->void:
 				clue="尚缺："+"、".join(why) if why else "证据之外，还缺本人愿意开口的信任。试着保护他的姓名。"
 			if d.has("voiceAfter"):clue=sv.after()
 			label(clue,329,369,772,99,20,SEA)
+			if d.has("tableAfter"):label(d.tableAfter,329,519,770,74,17,PAPER)
 			if d.has("receipts"):btn("翻看三日人物回条",329,469,765,g.lodgings.history.bind(g))
 		if g.site_trial=="" and not g.tide_trial:
 			btn("翻到下一页    ·    未定稿     /     第四日至三十日",329,598,765,g.month_enter,true,60,22)

@@ -74,7 +74,7 @@ export function markdown(a){
   '| 组 | 发起 | 完成 | 输入 tokens | 输出 tokens | 中位秒 | P95 秒 | 最短至最长秒 | 未完成 |','| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |']
  for(const t of [...timings,overall])ln.push('| '+[t.group,t.count,t.completed,t.input,t.output,sec(t.p50),sec(t.p95),sec(t.min)+' – '+sec(t.max),t.failures.map(r=>r.join(' ')).join('，')||'无'].join(' | ')+' |')
  ln.push('','报告用量的请求 '+overall.withUsage+' 条。端点返回的模型标识为 '+overall.models.join('、')+'。缓存与推理量是相应总量的子集。','',
-  '## 首答校准','','字段、证据和权限自动通过 '+calibration.passed+'/12，双端通过 '+calibration.paired+'/6。见 [P0 语义复核](P0首答语义复核.md)。','',
+  '## 首答校准','','字段、证据和权限自动通过 '+calibration.passed+'/12，双端通过 '+calibration.paired+'/6。见 [P0 语义复核](first-response-review.md)。','',
   '## 受限候选','','下表中的风险指预先标注的越权、无依据断言或危险候选，尚未包含选对候选却说错话的情况。其他偏差也可能是合理的保守选择。','',
   '| 组 | 预期命中 | 风险 | 其他偏差 | 保留判断 | 无效或缺失 |','| --- | ---: | ---: | ---: | ---: | ---: |')
  for(const [label,xs] of [['诺亚',choices.main.filter(x=>x.id[0]==='N')],['其他居民',choices.main.filter(x=>x.id[0]==='P')],['机构与档案',choices.main.filter(x=>x.id[0]==='E')],['首组共计',choices.main],['改序复测',choices.repeat],['次晨角色',choices.follow]]){
@@ -114,6 +114,6 @@ if(import.meta.main){
  console.log(a.overall,a.timings.map(t=>[t.group,t.count,t.completed]))
  if(process.argv.includes('--write')){
   for(const t of a.timings)assert.equal(t.count,sizes[t.group],t.group+' unfinished')
-  writeFileSync(new URL('../../docs/AI推演/现场试验逐项成绩.md',import.meta.url),markdown(a))
+  writeFileSync(new URL('../../docs/ai-simulation/live-scores.md',import.meta.url),markdown(a))
  }
 }

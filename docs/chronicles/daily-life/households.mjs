@@ -1,9 +1,9 @@
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8')
-const {sectors,named}=JSON.parse(read('../镇务核算/规模.json'))
-const {people,visitors}=JSON.parse(read('../编剧名册.json'))
-const roster=read('../镇务核算/具名主业.md').split('\n').filter(s=>/^\| [a-z0-9]+ \| /.test(s)).map(s=>s.split('|').slice(1,-1).map(x=>x.trim()))
+const {sectors,named}=JSON.parse(read('../census/size.json'))
+const {people,visitors}=JSON.parse(read('../roster.json'))
+const roster=read('../census/occupations.md').split('\n').filter(s=>/^\| [a-z0-9]+ \| /.test(s)).map(s=>s.split('|').slice(1,-1).map(x=>x.trim()))
 const num=(n,k=3)=>String(n).padStart(k,'0')
 const hash=s=>Array.from(s).reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261)
 const sort=(a,key)=>a.sort((x,y)=>hash(key+x.id)-hash(key+y.id))

@@ -8,9 +8,9 @@ import {formatTime} from '../../world/clock.mjs'
 import {DAY,MINUTE} from '../../world/schedule.mjs'
 import {duty} from '../../world/duty-catalog.mjs'
 import {marginView} from '../../world/margin.mjs'
-import scale from '../../docs/灰港纪事/镇务核算/规模.json' with {type:'json'}
-import police from '../../docs/灰港纪事/警署/三十日值勤.json' with {type:'json'}
-import office from '../../docs/灰港纪事/护佑处/驻港值勤.json' with {type:'json'}
+import scale from '../../docs/chronicles/census/size.json' with {type:'json'}
+import police from '../../docs/chronicles/police/thirty-day-duty.json' with {type:'json'}
+import office from '../../docs/chronicles/protection/harbour-duty.json' with {type:'json'}
 
 // Only public occupations, structural capacity and elapsed duty slots are
 // projected from the town census. No private lore, future scripts or roster.

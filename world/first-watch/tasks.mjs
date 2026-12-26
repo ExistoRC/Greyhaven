@@ -140,10 +140,11 @@ export function readable(s){
   .replaceAll('具名申复','签字申请复查').replaceAll('申复席','正式复查名额').replaceAll('申复','申请复查').replaceAll('联名','共同签名')
   .replaceAll('具名借阅','签字确认借阅').replaceAll('具名','签字确认').replaceAll('签收补核单','拿回缺材料的通知').replaceAll('签领回条','收下核准凭据')
 }
+import {tableTask} from './old-friends.mjs'
 import {voiceTasks} from './voice.mjs'
 export function tasks(w){
  const all=[]
  const add=(list,id,title,status,data)=>all.push({list,id,title,status,...data,due:stamp(data.end),people:[...new Set(data.people??[])]})
- duties(w,add);inquiries(w,add);voiceTasks(w,add);civil(w,add)
+ duties(w,add);inquiries(w,add);voiceTasks(w,add);civil(w,add);tableTask(w,add)
  return all
 }

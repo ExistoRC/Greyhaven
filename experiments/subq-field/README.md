@@ -1,10 +1,10 @@
 # 灰港 · SubQ 现场试验工具
 
-参见[开发结论](../../docs/AI推演/SubQ现场实测.md)和[逐项成绩](../../docs/AI推演/现场试验逐项成绩.md)。本目录为独立试验，不是游戏启动项。所有命令都在 Greyhaven 根目录运行，使用本机 Node 24。
+参见开发结论（开发资料，未随包提供）和逐项成绩（开发资料，未随包提供）。本目录为独立试验，不是游戏启动项。所有命令都在 Greyhaven 根目录运行，使用本机 Node 24。
 
 ## 只读复核
 
-随源码发布的十五道跨卷试验已附[脱敏答卷](evidence-receipts.json)。从 Greyhaven 根目录运行下列命令即可重算，使用 Node 24，无需凭证、网络、数据库或私有试验目录。详见[证据与限制](../../docs/冲刺交付/Savant证据.md)。
+随源码发布的十五道跨卷试验已附[脱敏答卷](evidence-receipts.json)。从 Greyhaven 根目录运行下列命令即可重算，使用 Node 24，无需凭证、网络、数据库或私有试验目录。详见[证据与限制](../../docs/submission/savant-evidence.md)。
 
 ```powershell
 node experiments/subq-field/replay-public.mjs
@@ -20,7 +20,7 @@ node --test tests/*.test.mjs experiments/subq-field/*.test.mjs
 node experiments/greyhaven-v1/engine-check.mjs
 ```
 
-`audit.mjs` 以现有题库逐题重建正文，比较采集指纹，原始答卷保留在 [data/subq-field-1218](../../data/subq-field-1218/) 中。该目录按工程原约定不进 Git。缺少记录的其他机器可运行上文的十五道题和离线用例测试。显式添加 `--write` 会用完整记录重建逐项成绩 Markdown。复核不调用模型。旧版 P0 的 inputHash 为一题输入的散列，采集器 hash 为整份 HTTP 请求正文的散列，二者口径不同。P0 的原始十二题 ID、输入与顺序均可在 [旧登记表](../greyhaven-v1/lock.json)核对。
+`audit.mjs` 以现有题库逐题重建正文，比较采集指纹，原始答卷保留在 data/subq-field-1218（开发资料，未随包提供） 中。该目录按工程原约定不进 Git。缺少记录的其他机器可运行上文的十五道题和离线用例测试。显式添加 `--write` 会用完整记录重建逐项成绩 Markdown。复核不调用模型。旧版 P0 的 inputHash 为一题输入的散列，采集器 hash 为整份 HTTP 请求正文的散列，二者口径不同。P0 的原始十二题 ID、输入与顺序均可在 旧登记表（开发资料，未随包提供）核对。
 
 ## 可重复的试验顺序
 

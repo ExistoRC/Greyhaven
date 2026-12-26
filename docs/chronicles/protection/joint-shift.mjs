@@ -1,6 +1,6 @@
 // 编剧试验。先排试航、值艇与递信，再接入旧的两次调度。只向护佑处回传现场状态。
-import {run} from '../警署/夜车簿.mjs'
-import {solve} from './差票.mjs'
+import {run} from '../police/night-log.mjs'
+import {solve} from './warrant.mjs'
 
 export const roy='b0816', jane='b0809'
 export const core=['b0625','b0626','b0627','b0632','b0804','b0808','b0766','b0767','b0760']

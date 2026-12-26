@@ -1,4 +1,4 @@
-import {runVote} from '../综合建模/表决.mjs'
+import {runVote} from '../event-model/ballot.mjs'
 
 // 本场作者假定。谁有票按五个班核，四人旧题只借相互听见的顺序。
 // 时间分开求值。事后拿到的答复不会回填会前的票。

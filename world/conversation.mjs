@@ -6,6 +6,7 @@ import {localConfig} from './ending.mjs'
 import previous from '../localization/source-aliases.json' with {type:'json'}
 import {cast} from '../server/voices.mjs'
 import replies from '../localization/thread-replies.json' with {type:'json'}
+import {localFollowUp} from './first-watch/friend-talk.mjs'
 import {suggestAction} from './intent.mjs'
 import intent from '../localization/intent.json' with {type:'json'}
 import {visitView} from './delivery.mjs'
@@ -196,11 +197,15 @@ export async function improvise(w,p,q,code,speak,options=[]){
   source:'intent',topic:'intent',suggestion
  }
  const topic=topicFor(w,p.id,q)
+ if(!speak&&topic==='local'){
+  const answer=localFollowUp(w,p.id,q,code)
+  if(answer)return {id:p.id,name:p.name,q,a:answer,event:'',source:'table',language:code,topic}
+ }
  let a='',rejected=false
  if(speak)try{
   const input=dialogueInput(w,p,q,code,topic)
   a=clean(await speak(input),code,input.conversation.at(-1)?.yourReply,input)
   rejected=!a
  }catch{/* Model failures never block an offline turn or modify a story flag. */}
- return {id:p.id,name:p.name,q,a:a||fallback(w,p,q,topic,code),event:'',source:a?'live':'fallback',rejected,language:code,topic}
+ return {id:p.id,name:p.name,q,a:a||(topic==='local'&&localFollowUp(w,p.id,q,code))||fallback(w,p,q,topic,code),event:'',source:a?'live':'fallback',rejected,language:code,topic}
 }

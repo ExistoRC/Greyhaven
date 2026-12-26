@@ -6,9 +6,9 @@ import {circlePractice} from '../worldbook.mjs'
 import {sensitive} from '../savant.mjs'
 import {submit,model,fingerprint} from '../subq-transport.mjs'
 import en from '../../localization/release-en.json' with {type:'json'}
-import police from '../../docs/灰港纪事/警署/三十日值勤.json' with {type:'json'}
-import harbour from '../../docs/灰港纪事/护佑处/驻港值勤.json' with {type:'json'}
-import census from '../../docs/灰港纪事/镇务核算/规模.json' with {type:'json'}
+import police from '../../docs/chronicles/police/thirty-day-duty.json' with {type:'json'}
+import harbour from '../../docs/chronicles/protection/harbour-duty.json' with {type:'json'}
+import census from '../../docs/chronicles/census/size.json' with {type:'json'}
 import {z} from 'zod'
 
 const cast=population()
@@ -67,7 +67,9 @@ const lines=(seed,view)=>{
   const id=p.id
   const name=id==='edward'&&seed.route!=='public'?'匿名工程师':p.name
   const t=seed.trust?.[id]
-  out.push([alias(id),name,p.age,p.job,circles[p.org],p.literacy,p.temper,p.goal,'关系只供联络 '+p.relations.map(alias).join(','),'首卷信任 '+(Number.isFinite(t)?t:0)].join(' / '))
+  const partner=seed.table==='paid'?({grace:'r139',r139:'grace'})[id]:null
+  const contacts=partner?[partner,...p.relations.filter(x=>x!==partner)]:p.relations
+  out.push([alias(id),name,p.age,p.job,circles[p.org],p.literacy,p.temper,p.goal,'关系只供联络 '+contacts.map(alias).join(','),'首卷信任 '+(Number.isFinite(t)?t:0)].join(' / '))
  }
  for(const row of census.sectors)out.push('产业 '+str(row.join(' ')))
  const [h,m]=view.time.match(/\d+/g)?.map(Number)??[7,20]

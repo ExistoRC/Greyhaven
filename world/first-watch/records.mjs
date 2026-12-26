@@ -1,3 +1,4 @@
+import {validTable,availableTable} from './friend-ledger.mjs'
 import {validVoice} from './voice-ledger.mjs'
 import {at,DAY,MINUTE,nextEvent} from '../schedule.mjs'
 import {formatTime} from '../clock.mjs'
@@ -64,7 +65,7 @@ export function validRegister(w){
  if(f===undefined)return true
  const valid=t=>Number.isSafeInteger(t)&&t>=0&&t<=w.clock.nowMs
  const ids=new Set([...w.people.map(x=>x.id),...Object.keys(streetPeople)])
- if(!active(w)||!validVoice(w)||!f.accepted||typeof f.accepted!=='object'||Array.isArray(f.accepted)||typeof f.tracked!=='string'||f.tracked.length>90||
+ if(!active(w)||!validVoice(w)||!validTable(w)||!f.accepted||typeof f.accepted!=='object'||Array.isArray(f.accepted)||typeof f.tracked!=='string'||f.tracked.length>90||
     !['none','lin','ruth'].includes(f.cover)||!['','return','sealed'].includes(f.follow)||
     ![f.file,f.collected].every(valid)||f.collected&&(!f.file||f.collected<f.file+13*MINUTE)||
     f.follow&&(!f.file||w.visit?.outcome!=='accepted'||f.cover!==(f.follow==='return'?'lin':'ruth'))||
@@ -89,6 +90,7 @@ export function visibleDemand(w,c){
 export const waterKnown=w=>w.turn===2&&w.clock.nowMs>=at(10,26)&&w.clock.nowMs<at(21)&&(!outstanding(w)||w.wards?.seen?.includes('pump')||w.wards?.asked||w.where==='alley')
 export function canTake(w,key){
  if(!isShift(w)||leaf(w).accepted[key])return false
+ if(key==='table')return availableTable(w)
  if(key==='water')return !!waterKnown(w)&&!w.wards?.asked
  const c=inkCases.find(x=>x.key===key)
  return !!c&&visibleDemand(w,c)&&!w.margin.request
@@ -141,6 +143,12 @@ export async function handleRegister(w,m,settle,menu){
  const log=text=>w.events.push({turn:w.turn,time:stamp(w.clock.nowMs),text})
  if(m.op==='accept'){
   if(!canTake(w,m.id))throw Error('这项请求已撤下或已经答应了。')
+  if(m.id==='table'){
+   f.friends={version:15,branch:w.work.branchId,offer:now}
+   f.tracked=m.id
+   log('我揭下了夜校的告示。北堤酒馆愿意借桌，还得有人肯收桌。去问问掌柜和当班的克莱尔。')
+   return w
+  }
   f.accepted[m.id]=now
   f.tracked=m.id
   const c=inkCases.find(x=>x.key===m.id)

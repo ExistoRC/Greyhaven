@@ -55,6 +55,13 @@ export function start(seed, copy={}) {
     (seed.aid?'教区认得上一笔接济单，可按原约安排陪护。':'教区可以安排陪护，先得备一顿饭。'))
   morningMail(s)
   districtMail(s)
+  if(seed.table)note(s,({
+    paid:'北堤寄来两家店的签收条。掌柜亲自说清了当年那笔汤钱。晚班的工钱如今写在排班纸上。',
+    helped:'夜校寄来一块洗净的围裙。那晚我收了桌，酒馆的旧事却还没人肯开口。',
+    missed:'说好去收桌的人失了约。夜校这次借桌，把第二个帮手的名字也写下了。',
+    declined:'酒馆退来的收据上多了一行小字。补回的是钱，丢掉的两份差事怎么算？',
+    shut:'夜校换了地方。这回的借桌告示上，收碗的人和工钱各占一行。'
+  })[seed.table])
   const heard=seed.voice
   if(heard){
     if(heard.notice==='open')note(s,'印房回了公函。那一盒铅字已经入柜，往后要查得凭编号领副本。')

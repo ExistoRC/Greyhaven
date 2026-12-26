@@ -167,7 +167,7 @@ func _valid_position(p: Vector2, place: String, occupied: Array) -> bool:
 	if place=="mine":
 		# Keep the inspection apron clear, including the turn back to the
 		# street from the wheel and the eastbound footpath along the wall.
-		if p.x<57.2 and p.y< -70.43:return false
+		if p.x<57.2 and p.y< -70.43 and p!=Pit.FOREMAN:return false
 		if p.distance_to(Geometry2D.get_closest_point_to_segment(p,Pit.VALVE,Vector2(74.85,-74.75)))<1.:return false
 	if place=="chapel" and p.distance_to(Geometry2D.get_closest_point_to_segment(p,Vector2(-19,46.8),Parish.STOP))<1.:return false
 	if place=="gate" and state.get("margin") is Dictionary and state.margin.get("edition")==4:
@@ -192,6 +192,10 @@ func _assign(person: Dictionary, occupied: Array) -> void:
 	var p := home
 	if person.id=="noah" and place=="post" and int(state.get("turn",0))==0:
 		p = Round.STATIONS[0]
+	# Ida takes the right side of the gate. Stan stands north of the wheel
+	# path, clear of the inspection apron and visible from the same stop.
+	elif person.id=="stan" and place=="mine" and _valid_position(Pit.FOREMAN,place,occupied) and not town.occludes(home,Pit.FOREMAN):
+		p=Pit.FOREMAN
 	elif person.get("x") is float or person.get("x") is int:
 		p = Vector2(person.x,person.get("z",home.y))
 		if not p.is_finite() or Plan.zone(p)!=place or not town.can_walk(p):return

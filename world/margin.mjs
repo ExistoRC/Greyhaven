@@ -83,7 +83,7 @@ function choices(w){
  }
  return list
 }
-function touch(w){
+export function touch(w){
  const s=w.margin
  if(s.ward){
   s.ward=false

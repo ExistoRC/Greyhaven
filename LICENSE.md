@@ -12,7 +12,7 @@ Manflux万象漫流 licenses its rights in the following Work under the Apache L
 
 - All first-party code, documentation, tests and data in [social-core/](social-core/), including the reusable SQLite schema, 200 fictional resident rows and 397 directed contacts. That directory runs independently.
 - `world/activity.mjs`, `world/clock.mjs`, `world/release-memory.mjs`, `world/session.mjs`, `world/volume.mjs`, `world/continuation/store.mjs`.
-- `docs/灰港纪事/情绪/模型.mjs` and `docs/灰港纪事/日常生活/过日子.mjs`.
+- `docs/chronicles/emotions/model.mjs` and `docs/chronicles/daily-life/daily.mjs`.
 
 **Backend code in mixed files** included in the Work
 
@@ -25,7 +25,7 @@ The following table grants Apache-2.0 for the listed computational portions, inc
 | `world/agency.mjs`, `world/desk-effects.mjs`, `world/consequences.mjs`, `world/council.mjs`, `world/deliberation.mjs`, `world/intent.mjs`, `world/duty-packet.mjs`, `world/schedule.mjs` | Duty queues, time windows, eligibility, pay and relief accounts, seat allocation, generic action selection and vote or evidence validation |
 | `world/service.mjs`, `world/town-service.mjs`, `world/bookmarks.mjs`, `world/simulation.mjs`, `world/town.mjs`, `world/continuation/service.mjs`, `world/continuation/bridge.mjs` | Database schema and queries, transactions, revisions, save and restore, branch isolation, handling of social state and transfer of the social ledger |
 | `world/continuation/director.mjs`, `world/continuation/neighbours.mjs`, `world/continuation/mail.mjs`, `world/continuation/rounds.mjs`, `world/continuation/business.mjs`, `world/continuation/engine.mjs` | Social context assembly, checks of directed referral paths, actor availability, evidence and dispatch schedules, appointment conflicts and resource accounting |
-| `docs/灰港纪事/日常生活/名户.mjs`, `docs/灰港纪事/综合建模/表决.mjs`, `docs/灰港纪事/互助会/三次发薪.mjs`, `docs/灰港纪事/警署/夜车簿.mjs` | Household allocation, generic quorum and vote counting, pay calculations and shift scheduling |
+| `docs/chronicles/daily-life/households.mjs`, `docs/chronicles/event-model/ballot.mjs`, `docs/chronicles/mutual-aid/paydays.mjs`, `docs/chronicles/police/night-log.mjs` | Household allocation, generic quorum and vote counting, pay calculations and shift scheduling |
 
 In those **mixed** files the grant excludes authored story and dialogue strings, narrative prompts, cast and setting tables, authored incidents, quests, routes, clues, ending conditions and occult mechanics, even where embedded inside a function. Replace those inputs and scenarios with your own when reusing that logic. An import, reference, serialized field or database column does not change the license of its payload or dependency. A save containing game text is not part of the open database. The standalone release memory adapter is covered as specified above. No external writing engine is included.
 

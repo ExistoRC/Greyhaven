@@ -1,14 +1,14 @@
 import {readFileSync} from 'node:fs'
-import {join,backing,jane,roy} from '../../docs/灰港纪事/护佑处/合班.mjs'
-import {decide,normal,portKey} from '../../docs/灰港纪事/互助会/三次发薪.mjs'
+import {join,backing,jane,roy} from '../../docs/chronicles/protection/joint-shift.mjs'
+import {decide,normal,portKey} from '../../docs/chronicles/mutual-aid/paydays.mjs'
 import {clockAt,plan,traveler,when} from '../../world/port/travel.mjs'
 import {run as coach} from '../coalition/story.mjs'
 import {month} from '../associations/desks.mjs'
 import {handover} from '../associations/handover.mjs'
 import {hearing} from '../absence/hearing.mjs'
 
-const json=p=>JSON.parse(readFileSync(new URL('../../docs/灰港纪事/'+p,import.meta.url),'utf8'))
-const roster=json('护佑处/驻港值勤.json'),police=json('警署/三十日值勤.json')
+const json=p=>JSON.parse(readFileSync(new URL('../../docs/chronicles/'+p,import.meta.url),'utf8'))
+const roster=json('protection/harbour-duty.json'),police=json('police/thirty-day-duty.json')
 export function buildData(){
  // 清点旧模型真实给付，试航艇与特别班不共用名额。先将四种上岸条件分开。
  const ports={},boats={},wages={}

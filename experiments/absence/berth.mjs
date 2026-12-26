@@ -1,5 +1,5 @@
 // 只重算 6.1 第 28 日的三个交接点。试航已成，缺员原因由外部事件给定。
-import {assign, backing, roy} from '../../docs/灰港纪事/护佑处/合班.mjs'
+import {assign, backing, roy} from '../../docs/chronicles/protection/joint-shift.mjs'
 
 // 能否到场、上艇、跑岸线分别检查。缺勤只说明这一班没到。
 const abilities={

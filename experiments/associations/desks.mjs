@@ -1,7 +1,7 @@
 // 第十张桌。这里的组织、委托和授权均为试拟，只以现存人物、生活表和先前试演作底。
 import {readFileSync} from 'node:fs'
-import {start} from '../../docs/灰港纪事/日常生活/名户.mjs'
-import {simulate,sequence,hour} from '../../docs/灰港纪事/日常生活/过日子.mjs'
+import {start} from '../../docs/chronicles/daily-life/households.mjs'
+import {simulate,sequence,hour} from '../../docs/chronicles/daily-life/daily.mjs'
 import {run as carriage} from '../coalition/story.mjs'
 import {traveler,plan,when,clockAt,local} from '../../world/port/travel.mjs'
 

@@ -101,5 +101,5 @@ if(town){
 })
 const server=app.listen(port,'127.0.0.1',error=>{
  if(error)throw error
- console.log('Greyhaven '+(shared?'0.14.0':watch?'0.9.1':town?'0.8':'0.7')+' • http://127.0.0.1:'+port+'/ready')
+ console.log('Greyhaven '+(shared?'0.15.0':watch?'0.9.1':town?'0.8':'0.7')+' • http://127.0.0.1:'+port+'/ready')
 })

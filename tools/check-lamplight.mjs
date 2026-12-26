@@ -12,6 +12,10 @@ mkdirSync(out,{recursive:true})
 const env={...process.env,APPDATA:out,SUBQ_API_KEY:'',OPENAI_API_KEY:'',GH_LOCAL_SESSION:'',GH_END_MODEL:''}
 const hooks={cwd:root,env,windowsHide:true}
 const routes={
+ friends:['old_friends_play','OLD FRIENDS PASS'],
+ friends_en:['old_friends_play','OLD FRIENDS PASS','--en','--audit-en'],
+ foreman:['old_friends_play','OLD FRIENDS PASS','--foreman','--en','--audit-en'],
+ supper:['old_friends_play','OLD FRIENDS PASS','--promise'],
  transit:['transit_play','TRANSIT PASS'],
  second:['second_voice_play','SECOND VOICE PASS'],
  second_en:['second_voice_play','SECOND VOICE PASS','--en','--audit-en'],

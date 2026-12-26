@@ -10,6 +10,8 @@ import {syncAgency,openFirstShifts} from './agency.mjs'
 import {ringMargin} from './margin.mjs'
 import {setRequest,nextRelay,processRelay} from './wards/relay.mjs'
 import {linked} from './wards/routine.mjs'
+import {nextTable} from './first-watch/friend-ledger.mjs'
+import {resolveTable} from './first-watch/old-friends.mjs'
 import {nextBell,processBell,nextPost,dispatchBell} from './wards/bell.mjs'
 
 export const stops={desk:'档案馆',post:'邮局门前',counter:'分拣窗',east:'东街三号',alley:'东街后巷',gate:'罐头厂侧门',pier:'北堤码头',street:'石板街'}
@@ -88,8 +90,8 @@ export async function settleTime(w,targetMs){
  // A trip can straddle multiple contacts. Advance to each handoff, preserving
  // the original clock's priority for decisions and the knock on equal times.
  for(let n=0;n<64;n++){
-  const relay=nextRelay(w),bell=nextBell(w),post=nextPost(w)
-  const when=Math.min(relay??Infinity,bell??Infinity,post??Infinity)
+  const relay=nextRelay(w),bell=nextBell(w),post=nextPost(w),table=nextTable(w)
+  const when=Math.min(relay??Infinity,bell??Infinity,post??Infinity,table??Infinity)
   if(when<w.clock.nowMs)throw Error('街巷记录的时刻不一致，请读取较早的存档。')
   const until=Math.min(targetMs,when)
   events.push(...await advanceTo(w.clock,until,event=>due(w,event)))
@@ -98,7 +100,8 @@ export async function settleTime(w,targetMs){
   if(when===relay)processRelay(w)
   if(when===bell)processBell(w)
   if(when===post)dispatchBell(w)
-  events.push({kind:'streetContact',atMs:when})
+  if(when===table)resolveTable(w,events)
+  if(when===relay||when===bell||when===post)events.push({kind:'streetContact',atMs:when})
  }
  syncDate(w)
  if(w.agency?.ledger)syncAgency(w)

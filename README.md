@@ -1,12 +1,12 @@
 # Greyhaven · The Thirteenth Bell
 
-## Second Voice · 第二声 · 0.14.0
+## Old Friends · 旧交 · 0.15.0
 
-[Second Voice · 第二声](SECOND-VOICE.md)　·　[First Watch · 第一班轮值](FIRST-WATCH.md)　·　[Footsteps guide · 口信与脚步](FOOTSTEPS.md)　·　[Three Wards guide](THREE-WARDS.md) · [三街灯火试玩指引](THREE-WARDS.md)
+[Old Friends · 旧交](OLD-FRIENDS.md)　·　[Second Voice · 第二声](SECOND-VOICE.md)　·　[First Watch · 第一班轮值](FIRST-WATCH.md)　·　[Footsteps guide · 口信与脚步](FOOTSTEPS.md)　·　[Three Wards guide](THREE-WARDS.md) · [三街灯火试玩指引](THREE-WARDS.md)
 
-Begin a new three-day case. **F** inspects the letter. **R** explains your duties, **J** tracks inquiries and **G** lists requests. **B** shows changes to the book. **M** and **I** locate tasks and doors, **T** finds people, **C** shows deadlines and **N** arranges rest. After the receipt, **Z** follows the new investigation. **F8** in the pause menu cycles graphics quality.
+Begin a new three-day case. **F** inspects the letter. **R** explains your duties, **J** tracks inquiries and **G** lists requests. **B** shows changes to the book. **M** and **I** locate tasks and doors, **T** finds people, **C** shows deadlines and **N** arranges rest. After the receipt, **G** offers **Who Clears the Last Table?** See **J → People & Promises** to read both accounts. **Z** follows Second Voice. **F8** in the pause menu cycles graphics quality.
 
-新开三日调查。桌边按 **F** 验信。**R** 看值房公务，**J** 查手记，**G** 看民间委托，**B** 看可改的篇章。**M** 查任务地点，**I** 找门牌，**T** 找人，**C** 看时限，**N** 安排休息。回执到手后按 **Z** 追查第二声。暂停菜单按 **F8** 切换画质。
+新开三日调查。桌边按 **F** 验信。**R** 看值房公务，**J** 查手记，**G** 看民间委托，**B** 看可改的篇章。**M** 查任务地点，**I** 找门牌，**T** 找人，**C** 看时限，**N** 安排休息。拿到投递回执后，按 **G** 接下《谁来收最后一张桌？》，按 **J → 人物往来** 对读原话。按 **Z** 追查第二声。暂停菜单按 **F8** 切换画质。
 
 See [RUN.md](RUN.md) for setup and [THREE-WARDS.md](THREE-WARDS.md) for test commands. 安装与测试见这两份说明。
 
@@ -68,7 +68,7 @@ Savant can recommend an available errand and cite a record. The game checks the 
 
 **What we tested.** In [one separate live Day 4 test](experiments/continuation/README.md), we asked who could carry an anonymous wage claim after a fictional private hearing. The game accepted the proposed messenger. The test then took that action locally and recorded a reply on Day 5. The [receipt](experiments/continuation/receipt.json) records 15,207 input tokens, 1,274 output tokens and 22.252 seconds for that single request. To check the recorded choice and its consequences offline, run `node experiments/continuation/probe.mjs --verify` after installing dependencies.
 
-The bilingual release has a separate 30-second preview. The [guide to the earlier 154-second English demo](docs/冲刺交付/Demo-script.md) identifies the source of each scene. The gameplay was captured offline. The Day 4 suggestion on screen came from local matching. Both the captures and the separate Day 4 test predate the final Chinese text revisions. The earlier 09 council data and archive result below come from separate tests.
+The bilingual release has a separate 30-second preview. The [guide to the earlier 154-second English demo](docs/submission/Demo-script.md) identifies the source of each scene. The gameplay was captured offline. The Day 4 suggestion on screen came from local matching. Both the captures and the separate Day 4 test predate the final Chinese text revisions. The earlier 09 council data and archive result below come from separate tests.
 
 ## Compare two recorded council decisions in 09
 
@@ -95,7 +95,7 @@ When the delivery report arrives, return to the archive desk. Open the ledger wi
 
 The backend checks model availability, then sends nine fictional records and the reconciliation question. The archive request excludes player conversations and saves. The game checks the four supporting document IDs, total and share count before showing a verified result. A failed check leaves the manual route available. You still enter the count, obtain testimony, invite a claimant and choose who can hear the case. Live character conversations, where enabled, have separate consent and may send dialogue and relevant character context.
 
-On December 19 we called the game’s `checkArchive` function directly against the live API. In one run `subq-savant-1.4` returned 39 pence, 13 shares and all four required references in 11.939 seconds, with 428 input and 471 output tokens. [Inspect the recorded result](docs/冲刺交付/archive-receipt.json). Gameplay footage was captured offline. This single live check and the recorded 46-page experiment exercise different paths.
+On December 19 we called the game’s `checkArchive` function directly against the live API. In one run `subq-savant-1.4` returned 39 pence, 13 shares and all four required references in 11.939 seconds, with 428 input and 471 output tokens. [Inspect the recorded result](docs/submission/archive-receipt.json). Gameplay footage was captured offline. This single live check and the recorded 46-page experiment exercise different paths.
 
 ## Through the first hearing
 

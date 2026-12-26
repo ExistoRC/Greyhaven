@@ -118,5 +118,5 @@ const overall={primary:ledger.length,additional:extra.length,total:all.length,su
 lines.push('## 全部实际请求','',
  '首测 '+overall.primary+' 次，另发 '+overall.additional+' 次，共 '+overall.total+' 次。其中 '+overall.success+' 次有效，'+overall.fail+' 次失败。成功调用耗时中位数 '+(overall.p50/1000).toFixed(2)+' 秒，第 95 百分位 '+(overall.p95/1000).toFixed(2)+' 秒。已知输入 '+overall.input+' token、输出 '+overall.output+' token。失败请求的费用和用量未知。','')
 writeFileSync(new URL('summary.json',root),JSON.stringify({overall,summary,sensitivity},null,2)+'\n')
-writeFileSync(new URL('../../docs/AI推演/七日消融数值附录.md',root),lines.join('\n'))
+writeFileSync(new URL('../../docs/ai-simulation/seven-day-metrics.md',root),lines.join('\n'))
 console.log(JSON.stringify({overall,info},null,2))

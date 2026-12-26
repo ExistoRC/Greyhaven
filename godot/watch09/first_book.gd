@@ -32,7 +32,7 @@ func cancel()->bool:
 		if prior=="book":
 			g.book()
 			return true
-		g.open(prior if prior in ["margin","notes","offers","agency",""] else "")
+		g.open(prior if prior in ["margin","notes","offers","agency","friends",""] else "")
 		return true
 	return false
 
@@ -92,7 +92,7 @@ func page()->void:
 	u.label("选一件事，查看能改的那一笔。",166,252,301,55,17,u.SEA)
 	for i in list.size():
 		var item:Dictionary=list[i]
-		u.btn(item.title,166,311+i*55,298,set_entry.bind(item.id),item.id==chosen and not reading,45,17)
+		u.btn(item.title,166,307+i*(48 if list.size()>5 else 55),298,set_entry.bind(item.id),item.id==chosen and not reading,42 if list.size()>5 else 45,17)
 	trace(w,166,603)
 	u.btn("回到这一笔" if reading else "辨认预警",166,711,297,see_warnings,false,46,18)
 	if reading:
@@ -114,6 +114,9 @@ func page()->void:
 		var txt:String="请守钟人见证改送" if entry.op=="pledge" else "改送原件"
 		u.btn(txt,526,711,359,g.send.bind({"type":"margin","op":entry.op,"stamp":g.data.margin.stamp}),true,46,19)
 		u.btn("先看交接办法",895,711,370,g.open.bind("margin"),false,46,19)
+	elif entry.op=="table":
+		u.btn("提前拆阅副联",526,711,359,f.friends.decision.bind("ink"),true,46,19)
+		u.btn("回到夜校借桌",895,711,370,f.friends.enter.bind("case"),false,46,19)
 	elif entry.op=="register":
 		u.btn("今晚提前开柜",526,711,359,u.decide.bind(0),true,46,19)
 		u.btn("回去想想",895,711,370,g.open.bind("book"),false,46,19)

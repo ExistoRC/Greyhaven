@@ -85,7 +85,8 @@ export function bookshelf(db,stops){
    const gates=m?.type==='voice'&&m.op==='begin'
    if((gates||decision&&!prior.watch?.folio?.voice?.begin)&&!prior.pendingChapter&&!(prior.turn===0&&prior.order))write(slot,'phase'+prior.turn,prior)
    const held=!prior.watch.returns?.inside&&game.watch.returns?.inside
-   if(held||m?.type==='council'||m?.type==='margin'||m?.type==='agency'||m?.type==='cape'&&['keeper','sister'].includes(m.op)||
+   const promise=m?.type==='friends'&&['ink','sent','correct','promise','covered'].includes(m.op)
+   if(held||promise||m?.type==='council'||m?.type==='margin'||m?.type==='agency'||m?.type==='cape'&&['keeper','sister'].includes(m.op)||
       m?.type==='chime'&&!decision||game.margin.attention>prior.margin.attention||
       game.margin.index!==prior.margin.index&&!decision||
       prior.petitionAt!==game.petitionAt)write(slot,'risk',prior)

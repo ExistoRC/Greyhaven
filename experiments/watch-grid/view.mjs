@@ -16,8 +16,8 @@ const actions = {
 const arms = ['assist','abstain']
 const levels = [0,1,2,3]
 const baseline = 'A3B0'
-const firstRun = {label:'首测', source:'results.json', file:'七日消融对照.html'}
-const followUp = {label:'补测复算', source:'supplement.json', file:'七日消融对照-补测.html'}
+const firstRun = {label:'首测', source:'results.json', file:'seven-day-comparison.html'}
+const followUp = {label:'补测复算', source:'supplement.json', file:'seven-day-rerun.html'}
 const escape = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const join = (list, render) => list.map(render).join('')
 const title = id => id === baseline ? '正式版' : '实验组'
@@ -293,7 +293,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const data = JSON.parse(readFileSync(new URL(edition.source, import.meta.url), 'utf8'))
   assert.equal(data.live, true, '正式报告需要完整的实测记录')
   assert.equal(data.phase === 'supplement', supplement, '实测记录与报告批次不符')
-  const path = new URL('../../docs/AI推演/' + edition.file, import.meta.url)
+  const path = new URL('../../docs/ai-simulation/' + edition.file, import.meta.url)
   writeFileSync(path, render(data))
-  console.log('已生成 docs/AI推演/' + edition.file)
+  console.log('已生成 docs/ai-simulation/' + edition.file)
 }

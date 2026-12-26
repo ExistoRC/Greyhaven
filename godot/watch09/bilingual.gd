@@ -70,6 +70,8 @@ func _ready()->void:
 	if first is Dictionary:table.merge(first,true)
 	var voice=JSON.parse_string(FileAccess.get_file_as_string("res://../localization/second-voice-en.json"))
 	if voice is Dictionary:table.merge(voice,true)
+	var friends=JSON.parse_string(FileAccess.get_file_as_string("res://../localization/old-friends-en.json"))
+	if friends is Dictionary:table.merge(friends,true)
 	zh_resource.locale="zh_CN"
 	var doors=JSON.parse_string(FileAccess.get_file_as_string("res://../world/wards/text.json"))
 	if doors is Dictionary:

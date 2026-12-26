@@ -5,7 +5,7 @@ import {menuText} from '../server/voices.mjs'
 import {townCommand,townView,townWorld,settleTime,waiting} from './town.mjs'
 import {placeOf,memory} from './evolution.mjs'
 import {formatTime,nextEvent,at} from './clock.mjs'
-import {beginMargin,marginBoundary,marginView,playMargin,marginInterview,hearingCall} from './margin.mjs'
+import {touch,beginMargin,marginBoundary,marginView,playMargin,marginInterview,hearingCall} from './margin.mjs'
 import {capeInput,capeAction,capeView} from './cape.mjs'
 import {worksInput,worksAction,worksView,OTTO} from './works.mjs'
 import {tideInput,tideAction,tideView,ADA} from './tide.mjs'
@@ -22,7 +22,15 @@ import {courierReceipt} from './wards/relay.mjs'
 import {applyOccupations} from './wards/neighbours.mjs'
 import {streetZone} from './wards/presence.mjs'
 import {wardAction,wardView,wardInput} from './wards/service.mjs'
-export {motionChanged as wardMotion} from './wards/routine.mjs'
+import {motionChanged} from './wards/routine.mjs'
+import {askFriends,friendsInput,onDuty,resolveTable,tableHorizon,results as tableResults} from './first-watch/old-friends.mjs'
+import {recordOf,afterTable,firstShift,lastOffer,lastSeat,supper} from './first-watch/friend-ledger.mjs'
+export function wardMotion(w,previous){
+ if(motionChanged(w,previous))return true
+ if(!isShift(w)||w.turn<2)return false
+ const a=recordOf(w)
+ return (a?[supper,lastSeat,at(11)]:[firstShift(w),lastOffer]).some(t=>previous<t&&t<=w.clock.nowMs)
+}
 export {yardStep,yardView} from './yard.mjs'
 export {lampVitals} from './lamplight.mjs'
 export const marginPulse=w=>marginView(w,waiting(w))
@@ -45,7 +53,7 @@ export const action=z.discriminatedUnion('type',[
  z.object({type:z.literal('rewind'),id:z.string().regex(/^(?:hand[123]|phase[0-7]|risk|old|back|rest|dawn)$/),token:z.string().uuid()}).strict(),
  z.object({type:z.literal('readBell')}).strict(),
  z.object({type:z.literal('folio'),op:z.enum(['accept','track','cover','recover']),id:z.string().max(90)}).strict(),
- voiceInput,tideInput,worksInput,capeInput,
+ friendsInput,voiceInput,tideInput,worksInput,capeInput,
  z.object({type:z.literal('yard'),op:z.enum(['permit','show']),...point}).strict(),
  z.object({type:z.literal('margin'),op:z.string().max(20),stamp:z.string().max(48)}).strict(),
  z.object({type:z.literal('chime'),until:z.string().max(24)}),
@@ -149,6 +157,7 @@ export function boundary(w){
   before('waterLastPail',at(6,50,1),'轮到四号的外婆了','六点五十轮到她。过几分钟，到水柱或四号家门口问问。')
   before('waterDone',at(6,56,1),'水桶应已提回家','可以去看看外婆是否顺利烧上了早饭。')
  }
+ tableHorizon(w,before)
  const reminder=hearingCall(w,isShift(w)?key=>fare(w,key).minutes:null)
  if(reminder)before('hearingCall',reminder.atMs,reminder.name,reminder.detail)
  if(w.agency?.ledger?.cases.some(c=>!c.closed)){
@@ -304,6 +313,7 @@ export async function settle(w,ms){
 export async function command(w,m,speak){
  const prior=w.chat.length,turn=w.turn
  const game=await perform(w,m,speak)
+ resolveTable(game)
  if(isShift(game)){
   onExchange(game,prior,m)
   if(m.type==='advance'&&m.choice===0&&turn===4&&game.turn>4)game.watch.folio.registerOpened=true
@@ -330,6 +340,12 @@ async function perform(w,m,speak){
   delete a.works.feet
  }
  switch(m.type){
+ case 'friends':{
+  const parsed=friendsInput.parse(m),prior=[w.where,a.pos,a.at]
+  locate(w,parsed)
+  try{return after(await askFriends(w,parsed.op,settle,touch))}
+  catch(e){[w.where,a.pos,a.at]=prior;throw e}
+ }
  case 'voice':{
   const parsed=voiceInput.parse(m),prior=[w.where,a.pos,a.at]
   locate(w,parsed)
@@ -488,7 +504,7 @@ export function view(w){
   const place=placeOf(w,model)
   // A moving cast member retains the story conversation only where that
   // person and the player have actually met. No second standing body.
-  const scheduled=Object.hasOwn(slots,p.id),contact=w.thread?.other===p.id
+  const scheduled=Object.hasOwn(slots,p.id),contact=w.thread?.other===p.id||p.id==='r139'&&!!recordOf(w)&&onDuty(w)
   if(scheduled&&!(slots[p.id]&&!slots[p.id].indoor&&(model.initial||contact||model.tier>=1)&&place===w.where&&
    p.options.length&&zone(pointNow(w,p.id))===place))continue
   if(!Object.hasOwn(stops,place)&&place!=='route')continue
@@ -555,6 +571,7 @@ export function view(w){
   extra.folio=atlas(w,{...v,...extra})
   if(w.turn>=2)extra.voice=voiceView(w)
  }
+ if(w.verdict&&hasRegister(w)&&afterTable(recordOf(w)))extra.tableAfter=tableResults[afterTable(recordOf(w))]
  if(w.verdict&&hasRegister(w)&&voiceAfter(w))extra.voiceAfter=voiceAfter(w)
  return {...v,...extra,people,knock,dossier,boundary:boundary(w),body:{x:a.pos[0],z:a.pos[1]},marks:a.marks,inspected:a.sites,inferred:a.inferred,
   tail:{stage,seconds:Math.max(0,(w.clock.nowMs-a.leg)/1000)},hasBell:w.sawBell}

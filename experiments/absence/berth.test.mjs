@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {backing,jane,roy,join} from '../../docs/灰港纪事/护佑处/合班.mjs'
+import {backing,jane,roy,join} from '../../docs/chronicles/protection/joint-shift.mjs'
 import {berth} from './berth.mjs'
 
 test('两人能到班时，与旧版 48 组艇班、移送和分项接管一致',()=>{
-  const read=p=>JSON.parse(readFileSync(new URL('../../docs/灰港纪事/'+p,import.meta.url),'utf8'))
-  const roster=read('护佑处/驻港值勤.json'),police=read('警署/三十日值勤.json')
+  const read=p=>JSON.parse(readFileSync(new URL('../../docs/chronicles/'+p,import.meta.url),'utf8'))
+  const roster=read('protection/harbour-duty.json'),police=read('police/thirty-day-duty.json')
   for(const fund of backing)for(let i=0;i<16;i++){
     const x={fund,stay:!!(i&1),kin:!!(i&2),watch:!!(i&4)},removed=!!(i&8)
     const {deck,office}=join(roster,police,{...x,leak:removed})

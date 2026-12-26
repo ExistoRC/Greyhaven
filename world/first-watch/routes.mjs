@@ -1,3 +1,4 @@
+import {voiceSlots} from './voice.mjs'
 import {at,MINUTE,DAY} from '../schedule.mjs'
 import {points,lanes} from '../wards/routine.mjs'
 import {quote} from '../wards/service.mjs'
@@ -46,6 +47,7 @@ export function itinerary(w){
  if(w.turn===4&&!w.hasName)add('name',at(21,0,1),'教区关柜','inn',0,'先问格蕾丝那碗汤给谁。')
  if(w.turn===5&&!w.pendingChapter)add('press',at(10,0,2),'晚报截稿','',0,'不选就不公开。')
  if(w.turn===6)add('roll',at(23,58,2),'档案馆纪念点名','desk',0,'请柬要先寄，见证者也要赶回来。')
+ voiceSlots(w,add)
  return slots.sort((a,b)=>a.at-b.at)
 }
 export function journeys(w,slots){

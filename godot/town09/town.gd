@@ -11,12 +11,14 @@ var lamps:Array[OmniLight3D]=[]
 var built:=false
 var night:=false
 var material:ShaderMaterial
+var sea:ShaderMaterial
 var letter:=Node3D.new()
 var hands:Array[Node3D]=[]
 var clock_ms:=29100000
 
 func set_clock(now_ms:int)->void:
 	clock_ms=now_ms
+	_light_clock()
 	var hour:float=fposmod(float(now_ms),43200000.)/43200000.
 	var minute:float=fposmod(float(now_ms),3600000.)/3600000.
 	for i in hands.size():
@@ -135,17 +137,115 @@ func light(pos:Vector3,energy:float=2.,reach:float=6.)->void:
 	add_child(lamp)
 	lamps.append(lamp)
 
+var lens:MeshInstance3D
+var grade:=ShaderMaterial.new()
+var cloud:=ShaderMaterial.new()
+var halo:=ShaderMaterial.new()
+var beacon:=ShaderMaterial.new()
+var lamp_base:=[]
+var atmosphere:=2
+var light_slot:=-1
+
+func _coast()->void:
+	cloud.shader=preload("res://town09/marine_sky.gdshader")
+	env.sky.sky_material=cloud
+	env.sky.radiance_size=Sky.RADIANCE_SIZE_64
+	env.fog_sky_affect=.24
+	env.fog_aerial_perspective=.18
+	env.fog_sun_scatter=.075
+	grade.shader=preload("res://town09/film.gdshader")
+	grade.render_priority=-115
+	halo.shader=preload("res://town09/gaslight.gdshader")
+	var mesh:=QuadMesh.new()
+	mesh.size=Vector2(2.,2.)
+	mesh.flip_faces=true
+	lens=MeshInstance3D.new()
+	lens.name="Coastal exposure"
+	lens.mesh=mesh
+	lens.material_override=grade
+	lens.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	lens.extra_cull_margin=400.
+	add_child(lens)
+	var lampset:=MultiMesh.new()
+	lampset.transform_format=MultiMesh.TRANSFORM_3D
+	var glass:=QuadMesh.new()
+	glass.size=Vector2(3.6,3.6)
+	lampset.mesh=glass
+	lampset.instance_count=lamps.size()
+	for i in lamps.size():
+		var light:OmniLight3D=lamps[i]
+		lamp_base.append(light.light_energy)
+		var pos:=light.position
+		pos.y+=.116
+		lampset.set_instance_transform(i,Transform3D(Basis.IDENTITY,pos))
+	var haze:=MultiMeshInstance3D.new()
+	haze.multimesh=lampset
+	haze.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	haze.material_override=halo
+	add_child(haze)
+	set_atmosphere(atmosphere)
+
+func set_atmosphere(level:int)->void:
+	atmosphere=clampi(level,0,2)
+	if not is_instance_valid(lens):return
+	lens.visible=atmosphere>0
+	if sea:sea.set_shader_parameter("fine",float(atmosphere!=0))
+	if is_inside_tree():
+		get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][atmosphere]
+	grade.set_shader_parameter("shade",float(atmosphere==2))
+	sun.directional_shadow_max_distance=55. if atmosphere==0 else 75.
+	sun.directional_shadow_blend_splits=atmosphere>0
+
+func _light_clock(force:=false)->void:
+	var slot:=int(clock_ms/300000)%288
+	if not built or not lens or slot==light_slot and not force:return
+	light_slot=slot
+	var h:=slot/12.
+	var edge:=minf(absf(h-6.),absf(h-18.))
+	var low:=1.-smoothstep(.2,3.4,edge)
+	var sunset:=smoothstep(14.1,17.3,h)*(1.-smoothstep(17.65,18.95,h))
+	var moon:=smoothstep(17.25,19.25,h) if h>=12. else 1.-smoothstep(5.,7.,h)
+	# Direct previews can request night without changing the investigation clock.
+	if night!=(h>=18. or h<6.):
+		moon=1. if night else 0.
+		low=0.
+		sunset=0.
+	var fire:=maxf(sunset,low*.58)*(1.-moon)
+	var key:=Color("ffead3").lerp(Color("ffa665"),fire).lerp(Color("b2d1ff"),moon)
+	var fog:=Color("b1c5ca").lerp(Color("e1b691"),fire).lerp(Color("284357"),moon)
+	var top:=Color("3f6f85").lerp(Color("776578"),fire).lerp(Color("07182c"),moon)
+	sun.rotation_degrees=Vector3(lerpf(-47.+29.*low,-36.,moon),lerpf(clampf((h-12.)*14.-16.,-80.,71.),-31.,moon),0.)
+	sun.light_color=key
+	sun.light_energy=lerpf(.86-.19*low,.31,moon)
+	env.ambient_light_color=Color("bdd4df").lerp(Color("a4c9e2"),moon)
+	env.ambient_light_energy=lerpf(.57,.39,moon)
+	env.fog_light_color=fog
+	env.fog_density=.00555+.00265*low+.0048*moon
+	env.tonemap_exposure=1.02+.085*moon
+	if sea:
+		sea.set_shader_parameter("marine_haze",fog)
+		sea.set_shader_parameter("vault",top)
+		sea.set_shader_parameter("sunlight",sun.basis.z)
+		sea.set_shader_parameter("dark",moon)
+		sea.set_shader_parameter("dusk",fire)
+	cloud.set_shader_parameter("light_axis",sun.basis.z)
+	cloud.set_shader_parameter("ceiling",top)
+	cloud.set_shader_parameter("haze",fog)
+	cloud.set_shader_parameter("dark",moon)
+	cloud.set_shader_parameter("copper",fire)
+	grade.set_shader_parameter("dark",moon)
+	halo.set_shader_parameter("lightness",.145+.746*moon+.07*low)
+	beacon.set_shader_parameter("lightness",.075+.925*moon+.08*low)
+	if material:material.set_shader_parameter("night",moon)
+	for j in lamps.size():
+		var lamp:OmniLight3D=lamps[j]
+		var outside:=lamp.omni_range>7.45
+		lamp.light_color=Color("ffbd78") if outside else Color("ffcb91")
+		lamp.light_energy=lamp_base[j]*(lerpf(.07,1.78,moon) if outside else lerpf(.81,1.08,moon))
+
 func set_night(value:bool)->void:
 	night=value
-	if not built:return
-	sun.light_color=Color("aac9ff" if night else "ffe4bf")
-	sun.light_energy=.35 if night else 1.12
-	env.ambient_light_energy=.32 if night else .68
-	env.fog_light_color=Color("344763" if night else "9eaeb8")
-	env.fog_density=.009 if night else .0044
-	env.sky.sky_material.sky_top_color=Color("0c1327" if night else "547696")
-	env.sky.sky_material.sky_horizon_color=env.fog_light_color
-	if material:material.set_shader_parameter("night",1. if night else 0.)
+	_light_clock(true)
 
 func build()->void:
 	if built:return
@@ -178,5 +278,6 @@ func build()->void:
 	preload("res://town09/pumphouse.gd").new().build(kit)
 	preload("res://town09/wards.gd").new().build(kit)
 	kit.commit()
+	_coast()
 	set_clock(clock_ms)
 	set_night(night)

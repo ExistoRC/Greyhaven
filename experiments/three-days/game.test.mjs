@@ -5,7 +5,7 @@ import {create} from './game.mjs'
 import {buildData} from './fixtures.mjs'
 const data=buildData()
 const {play,preset,calendar}=create(data)
-const doc=readFileSync(new URL('../../docs/玩法重铸/差二十九秒.html',import.meta.url),'utf8')
+const doc=readFileSync(new URL('../../docs/gameplay/差二十九秒.html',import.meta.url),'utf8')
 const web=new Function(doc.split('<script>')[1].split('const el=id')[0]+';return game')()
 const route=(...ids)=>[...preset,...ids]
 const pick=(f,id)=>f.options.find(x=>x.id===id)

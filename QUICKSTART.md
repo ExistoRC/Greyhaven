@@ -1,12 +1,12 @@
 # Greyhaven · The Thirteenth Bell
 
-## First Watch · 第一班轮值 · 0.13.0
+## Second Voice · 第二声 · 0.14.0
 
-[First Watch · 第一班轮值](FIRST-WATCH.md)　·　[Footsteps guide · 口信与脚步](FOOTSTEPS.md)　·　[Three Wards guide](THREE-WARDS.md) · [三街灯火试玩指引](THREE-WARDS.md)
+[Second Voice · 第二声](SECOND-VOICE.md)　·　[First Watch · 第一班轮值](FIRST-WATCH.md)　·　[Footsteps guide · 口信与脚步](FOOTSTEPS.md)　·　[Three Wards guide](THREE-WARDS.md) · [三街灯火试玩指引](THREE-WARDS.md)
 
-Begin a new three-day case. **F** inspects the letter. **R** explains your duties, **J** tracks inquiries and **G** lists requests. **B** shows changes to the book. **M** and **I** locate tasks and doors, **T** finds people, **C** shows deadlines and **N** arranges rest.
+Begin a new three-day case. **F** inspects the letter. **R** explains your duties, **J** tracks inquiries and **G** lists requests. **B** shows changes to the book. **M** and **I** locate tasks and doors, **T** finds people, **C** shows deadlines and **N** arranges rest. After the receipt, **Z** follows the new investigation. **F8** in the pause menu cycles graphics quality.
 
-新开三日调查。桌边按 **F** 验信。**R** 看值房公务，**J** 查手记，**G** 看民间委托，**B** 看可改的篇章。**M** 查任务地点，**I** 找门牌，**T** 找人，**C** 看时限，**N** 安排休息。
+新开三日调查。桌边按 **F** 验信。**R** 看值房公务，**J** 查手记，**G** 看民间委托，**B** 看可改的篇章。**M** 查任务地点，**I** 找门牌，**T** 找人，**C** 看时限，**N** 安排休息。回执到手后按 **Z** 追查第二声。暂停菜单按 **F8** 切换画质。
 
 See [RUN.md](RUN.md) for setup and [THREE-WARDS.md](THREE-WARDS.md) for test commands. 安装与测试见这两份说明。
 

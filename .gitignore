@@ -6,6 +6,7 @@ data/
 music/
 outputs/
 godot/.godot/
+godot/cache14/
 tools/godot451/
 *.log
 *.db*

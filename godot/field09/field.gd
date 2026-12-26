@@ -102,6 +102,7 @@ func set_crouched(value: bool) -> void:
 func stand(p: Vector2) -> void:
 	if knocking():return
 	if not p.is_finite() or not town.can_walk(p):return
+	if feet.distance_squared_to(p)>REACH*REACH:wardrobe.births=0
 	feet = p
 	_place_camera()
 	_stream()
@@ -270,9 +271,10 @@ func _step_locals(dt: float) -> void:
 			leg.dwell = 3.8+absf(hash(id)%31)*.1
 		else:leg.moving = true
 
-func update_state(data: Dictionary) -> void:
+func update_state(data: Dictionary, changing_street:=false) -> void:
 	state = data
 	var hour := int(state.get("nowMs",9*3600000)/3600000)%24
+	if data.has("nowMs"):town.set_clock(int(data.nowMs))
 	if town.night != (hour >= 18 or hour < 6):town.set_night(hour >= 18 or hour < 6)
 	var progress: Dictionary = data.get("tail",{}) if data.get("tail") is Dictionary else {}
 	courier.sync(int(progress.get("stage",4)),float(progress.get("seconds",-1.)))
@@ -299,7 +301,7 @@ func update_state(data: Dictionary) -> void:
 	_errands()
 	walkers.attach(self,data)
 	for id in actors:actors[id].sync(state)
-	_stream()
+	if not changing_street:_stream()
 
 func _in_view(p: Vector2) -> bool:
 	if distant_view:return false
@@ -345,14 +347,17 @@ func _stream() -> void:
 		for dx in range(-2,3):
 			var cell := base+Vector2i(dx,dz)
 			if grid.has(cell):near_ids.append_array(grid[cell])
-	if courier.active() and positions.has("noah"):near_ids.append("noah")
+	if courier.active() and positions.has("noah") and "noah" not in near_ids:near_ids.append("noah")
 	for id in walkers.legs:
-		if positions[id].distance_squared_to(feet)<=DRAW_RADIUS*DRAW_RADIUS:near_ids.append(id)
+		if positions[id].distance_squared_to(feet)<=DRAW_RADIUS*DRAW_RADIUS and id not in near_ids:near_ids.append(id)
 	for id in near_ids:
 		var p: Vector2 = positions[id]
 		var d := feet.distance_squared_to(p)
-		if d>DRAW_RADIUS*DRAW_RADIUS or not _in_view(p):continue
-		candidates.append({"id":id,"score":-2. if people[id].get("priority",false) else (-1. if id=="noah" else d)})
+		if d<.32*.32 or d>DRAW_RADIUS*DRAW_RADIUS or not _in_view(p):continue
+		var bias:=(-2000. if id==speaker else -1000. if d<=REACH*REACH else 0.)
+		if people[id].get("priority",false) or id=="noah":bias-=730.
+		if actors.has(id):bias-=minf(2.,d*.08)
+		candidates.append({"id":id,"score":bias+d})
 	candidates.sort_custom(func(a,b):return a.score<b.score)
 	var wanted := {}
 	for i in mini(candidates.size(),MODEL_LIMIT):wanted[candidates[i].id] = true
@@ -360,19 +365,26 @@ func _stream() -> void:
 		if wanted.has(id):continue
 		actors[id].free()
 		actors.erase(id)
+	wardrobe.begin_frame()
 	var generated := false
 	for id in wanted:
 		if not actors.has(id):
-			if not wardrobe.stock.has(id):
+			var immediate:bool=id==speaker or feet.distance_squared_to(positions[id])<=REACH*REACH
+			if not wardrobe.eligible(id,immediate):continue
+			if not wardrobe.stock.has(id) and not wardrobe.catalog.has(id):
 				if generated:continue
 				generated = true
+			var begin_create:=Time.get_ticks_usec()
 			var actor := Actor.new(people[id],_heading(id),state,wardrobe)
 			add_child(actor)
 			actors[id] = actor
+			wardrobe.births+=1
+			wardrobe.spent+=Time.get_ticks_usec()-begin_create
 		var p: Vector2 = positions[id]
 		actors[id].position = Vector3(p.x,_sole(p),p.y)
 		var slope := atan2(town.ground(p.x,p.y+.32)-town.ground(p.x,p.y-.32),.64)
 		actors[id].shadow.basis = actors[id].basis.inverse()*Basis(Vector3.RIGHT,-slope)
+	wardrobe.nearby(near_ids,positions,feet)
 	target = _aimed()
 
 func _aimed() -> String:

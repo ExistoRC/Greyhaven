@@ -163,9 +163,32 @@ func world_port()->int:
 	if study==4:return 47847
 	return 47844 if study else 47843
 
+var visual_level:=2
+const VISUAL_OPTIONS=["流畅","均衡","精细"]
+const VISUAL_FILE="user://visual14.cfg"
+
+func visual_title()->String:
+	return "F8   /   "+( ["Economy","Balanced","Fine detail"][visual_level] if language.english else "画面 · "+VISUAL_OPTIONS[visual_level])
+
+func cycle_visual()->void:
+	visual_level=(visual_level+1)%3
+	field.town.set_atmosphere(visual_level)
+	if not test:
+		var prefs:=ConfigFile.new()
+		prefs.set_value("graphics","coast",visual_level)
+		prefs.save(VISUAL_FILE)
+	if page=="pause":ui.show_page(page)
+	elif not page:ui.notice(visual_title(),1.9)
+
 func _ready() -> void:
 	add_child(language)
 	add_child(access)
+	if not test:
+		var prefs:=ConfigFile.new()
+		if prefs.load(VISUAL_FILE)==OK:
+			var v=prefs.get_value("graphics","coast",2)
+			if v is int:visual_level=clampi(v,0,2)
+	field.town.set_atmosphere(visual_level)
 	add_child(field)
 	field.visible=false
 	select_study(OS.get_cmdline_user_args())
@@ -274,6 +297,7 @@ func check_sight(dt:float)->void:
 		send({"type":"observe","stage":int(data.tail.stage)})
 
 func frozen()->bool:
+	if page=="voice" or busy and sent.get("type")=="voice":return true
 	if page in wards.PAGES or (busy and sent.get("type","")=="ward"):return true
 	if lodgings.inside(self) or page in lodgings.BUSINESS or (busy and sent.get("type","")=="lodging"):return true
 	if page in ["council","continuation","samples","access","hours","travel"]:return true
@@ -281,6 +305,14 @@ func frozen()->bool:
 
 func _process(dt:float)->void:
 	score.tick(self,dt)
+	ui.sv.frame(dt)
+	if field.built:
+		var warm:=Vector2.INF
+		if page=="travel" and Plan.STOPS.has(travel):warm=Plan.STOPS[travel]
+		elif page=="voice" and ui.sv.stage=="travel":
+			var dest:Dictionary=ui.sv.spot(ui.sv.preview)
+			if dest:warm=Vector2(dest.x,dest.z)
+		field.wardrobe.anticipate(warm,field.positions)
 	var now:=Time.get_ticks_msec()
 	var delta:=maxi(0,now-tick_at)
 	tick_at=now
@@ -343,7 +375,7 @@ func send(cmd:Dictionary)->void:
 			shift_failed("未能取得本次授权，未发送档案。")
 		return
 	req.timeout=255. if shift_live else 110.
-	if key in ["step","search","observe","letter","yard","tide","works","cape","bookmark","ward"]:
+	if key in ["step","search","observe","letter","yard","tide","works","cape","bookmark","ward","voice"]:
 		cmd.x=field.feet.x
 		cmd.z=field.feet.y
 	busy=true
@@ -502,7 +534,9 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 	if data.get("stopped","") or old.get("turn",0)!=data.turn:pace=1
 	var complete:bool=not data.turn and old.get("tail",{}).get("stage",4)<4 and data.tail.stage==4
 	if complete:pace=1
-	if field.built:refresh_field()
+	# A confirmed map ride installs the new snapshot before the camera warp.
+	# Do not create a fresh crowd at the departed location in between.
+	if field.built:refresh_field(key=="travel" and not data.conflict and not data.get("ejected",false) and data.where in Plan.STOPS)
 	if key!="pulse" and key!="step":ui.notice("")
 	if field.built:
 		tide.update(self)
@@ -516,6 +550,12 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 		open("menu")
 		if data.get("recoveredVolume",false):ui.notice("本机原卷无法读取，已打开独立恢复卷。原文件已保留。",9.)
 		elif data.get("recovered",false):ui.notice("最近一页损坏，已恢复较早的可读记录。",9.)
+		return
+	if key=="voice" and not data.route:
+		if status>=400 or data.get("stopped","") or data.conflict or not data.has("voice"):
+			open("report" if data.turn!=old.get("turn",0) else "")
+			ui.notice(data.get("error","交接有变，请再看一下时间。"),5.)
+		else:ui.sv.result(sent)
 		return
 	if key=="folio" and status<400 and not data.conflict and data.has("folio"):
 		cue("paper")
@@ -566,6 +606,7 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 		else:play_film(0)
 		return
 	if key=="travel" and not data.conflict:
+		ui.sv.aim=""
 		wards.pin=""
 		field.warp(data.where)
 	if key=="letter":cue("answer" if sent.part=="tide" else "paper")
@@ -638,6 +679,7 @@ func _returned(result:int,status:int,_headers:PackedStringArray,body:PackedByteA
 	if pending and not changed:send(pending)
 
 func reset_playback()->void:
+	ui.sv.reset()
 	ui.watch.reset()
 	wards.reset()
 	lodgings.reset()
@@ -662,8 +704,8 @@ func reset_playback()->void:
 		stop_audio=false
 	visual_ms=int(data.nowMs)
 
-func refresh_field()->void:
-	field.update_state(data)
+func refresh_field(moving:=false)->void:
+	field.update_state(data,moving)
 	field.town.show_letter(data.turn==0 and data.marks.size()<3)
 
 func play_film(index:int)->void:
@@ -701,6 +743,7 @@ func begin()->void:
 	field.stand(Vector2(data.body.x,data.body.z))
 	yard.build(self)
 	tide.build(self)
+	prepare_directions()
 	field.tick(0.)
 	active=true
 	tick_at=Time.get_ticks_msec()
@@ -724,6 +767,7 @@ func open(which:String)->void:
 	if which=="lodgings" and yard.inside(self):
 		ui.notice("先离开分拣侧院。")
 		return
+	if page=="voice" and which!="voice":ui.sv.leave()
 	if page=="access" and which!="access":access.leave()
 	if (which in wards.PAGES or which in ["map","travel","agency","book","deduce","margin","clock","overlook","talk","notes","thread","cases","tide","works","listening","copy","cape"]) and yard.inside(self):
 		ui.notice("先回到街上。侧院里可以按 Esc 暂停。")
@@ -834,6 +878,7 @@ func observe()->void:
 	else:ui.notice("这处已经记过了。按 J 翻看见闻。")
 
 func point_at()->Vector2:
+	if ui.sv.aim and ui.sv.goal().is_finite():return ui.sv.goal()
 	if wards.pin and wards.enabled(self):return wards.goal(self)
 	if cape.pinned and cape.active(self):return cape.goal(self)
 	if works.pinned and works.active(self):return works.target(self)
@@ -875,21 +920,28 @@ func has_appointment()->bool:
 	var visit:Dictionary=data.visit
 	return visit.status in ["pending","deferred"] and visual_ms<visit.get("expiresAtMs",0) and visit.place in Plan.STOPS
 
+# Build once, after all permanent foreground obstacles have been placed and
+# before the watch is running. Closing or permitting the yard only changes
+# its own cells. The first trip must not survey the whole town in a live frame.
+func prepare_directions()->void:
+	if map_built:return
+	directions.region=Rect2i(-81,-100,181,174)
+	directions.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	directions.update()
+	for x in range(-81,100):
+		for z in range(-100,74):
+			if not field.town.can_walk(Vector2(x,z)):directions.set_point_solid(Vector2i(x,z))
+	map_built=true
+
 # Guide the player to the next visible turn or doorway, without giving
 # control of their movements to the quest. Reuse the survey collision grid.
 func bearing()->Vector2:
 	var goal:=point_at()
 	var avoid:bool=yard.restricted and not yard.lane(field.feet) and not yard.armed()
+	if field.feet==route_start and goal==route_goal and avoid==bypass_yard:return waypoint
 	if not goal.is_finite() or not field.town.occludes(field.feet,goal) and not (avoid and yard.crosses(field.feet,goal)):return goal
 	if avoid==bypass_yard and waypoint.is_finite() and goal.distance_to(route_goal)<1.2 and field.feet.distance_to(route_start)<1.25 and field.feet.distance_to(waypoint)>1. and not (avoid and yard.crosses(field.feet,waypoint)):return waypoint
-	if not map_built:
-		map_built=true
-		directions.region=Rect2i(-81,-100,181,174)
-		directions.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
-		directions.update()
-		for x in range(-81,100):
-			for z in range(-100,74):
-				if not field.town.can_walk(Vector2(x,z)):directions.set_point_solid(Vector2i(x,z))
+	if not map_built:prepare_directions()
 	if avoid!=bypass_yard:
 		bypass_yard=avoid
 		for x in range(floori(yard.bounds.position.x),ceili(yard.bounds.end.x)+1):
@@ -921,6 +973,10 @@ func switch_language()->void:
 	ui.show_page(page)
 
 func _input(event:InputEvent)->void:
+	if event is InputEventKey and event.keycode==KEY_F8 and event.pressed and not event.echo and (page=="pause" or (not page and active)) and not closing:
+		get_viewport().set_input_as_handled()
+		cycle_visual()
+		return
 	if page in ["talk","overlook"] and data.has("folio") and event is InputEventKey and event.keycode==KEY_ESCAPE and event.pressed and not event.echo and ui.get_viewport().gui_get_focus_owner() is LineEdit:
 		get_viewport().set_input_as_handled()
 		ui.watch.cancel()
@@ -950,6 +1006,18 @@ func _unhandled_input(event:InputEvent)->void:
 		else:observe()
 		return
 	if not event is InputEventKey or not event.pressed or event.echo:return
+	if page=="voice":
+		match event.keycode:
+			KEY_ESCAPE,KEY_Z:back()
+			KEY_ENTER,KEY_KP_ENTER:ui.sv.action()
+			KEY_J:open("notes")
+			KEY_C:open("hours")
+		get_viewport().set_input_as_handled()
+		return
+	if event.keycode==KEY_Z and page in ["","notes","map","book","report","talk"] and data.has("voice") and not get_viewport().gui_get_focus_owner() is LineEdit:
+		ui.sv.enter()
+		get_viewport().set_input_as_handled()
+		return
 	if page=="council":
 		if shift_locked():return
 		if event.keycode in [KEY_ESCAPE,KEY_U]:back()
@@ -1034,6 +1102,7 @@ func _unhandled_input(event:InputEvent)->void:
 		KEY_B, KEY_SPACE:book()
 		KEY_P:open("pause")
 		KEY_Q:
+			if ui.sv.point():return
 			if wards.aim(self):return
 			if not wards.pin and (cape.aim(self) or works.aim(self) or tide.aim(self)):return
 			var p:=bearing()

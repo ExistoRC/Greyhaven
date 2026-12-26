@@ -69,12 +69,15 @@ func _gardens():
 			var p:=Vector3(spread,height,0)
 			g.beam(a,Vector3(0,h*.31,0),p,.157,"503824",4)
 			var diameter:=rng.randf_range(1.223,2.331)
-			g.ball(a,p,Vector3(diameter,diameter*(1.14 if clipped else .73),diameter*.849),colors[j%3],11)
+			var crown:=Vector3(diameter,diameter*(1.14 if clipped else .73),diameter*.849)
+			g.ball(a,p,crown*.78,colors[j%3],12)
+			g.part(5,a,p,crown,["967636","b18a3f","ba7335"][j%3] if pear else colors[(j+1)%3],13)
 			for f in 3:
 				var tip:=p+Vector3(rng.randf_range(.355,1.08),rng.randf_range(-.69,.735),rng.randf_range(-.64,.669))
-				g.ball(a,tip,Vector3(.97,.928,.831),colors[(j+f)%3],11)
+				g.ball(a,tip,Vector3(.75,.696,.645),colors[(j+f)%3],12)
+				g.part(5,a,tip,Vector3(1.08,1.03,.88),["ba7c3e","ab9f59","8f7634"][(f+j)%3] if pear else colors[j%3],13,Basis(Vector3.UP,float(f)))
 				if pear:
-					g.ball(a,tip+Vector3(.277,-.366,.1),Vector3(.143,.188,.152),"e1ac42",11)
+					g.ball(a,tip+Vector3(.277,-.366,.1),Vector3(.143,.188,.152),"c28133",11)
 	for p in [Vector2(-53,-37),Vector2(-64,-34),Vector2(-40,-45),Vector2(34,-14),Vector2(47,3),Vector2(3,-46),Vector2(10,32)]:
 		if not _room(p,1.81):continue
 		_cart(g.at(p.x,p.y))
@@ -148,8 +151,37 @@ func _stall(t:Transform3D,i:int):
 			var c:String=paint if j%2 else "d6c6a6"
 			g.box(t,Vector3((j-5.5)*.37,2.711,d*.604),Vector3(.373,.098,1.478),c,0,Vector3(d*.486,0,0))
 			g.box(t,Vector3((j-5.5)*.37,2.243,d*1.216),Vector3(.37,.27,.062),c)
+	_stall_lamp(t,i)
 	for k in 3:
 		var color:String=["993725","dfac46","7f8d41","8b4e46","3c634a","a38362"][(k+i)%6]
 		for j in 6:
 			for z in 3:g.ball(t,Vector3((k-1)*1.282+(j-2.5)*.199,1.136,.473+.207*z),Vector3(.196,.21,.216),color,11)
-		g.box(t,Vector3((k-1)*1.282,1.114,1.093),Vector3(1.228,.204,.072),OAK)
+		g.box(t,Vector3((k-1)*1.282,1.102,1.093),Vector3(1.228,.169,.072),OAK,4)
+		for j in 5:
+			var x:float=(k-1)*1.282+(j-2)*.199
+			for z in 2:
+				var p:=Vector3(x,1.277,.57+z*.207)
+				g.ball(t,p,Vector3(.2,.192,.204),color,11)
+				if (k+j+i)%3!=0:g.beam(t,p+Vector3(0,.085,0),p+Vector3(.027,.127,0),.012,"523320")
+		var label:=Vector3((k-1)*1.282+.27,1.058,1.154)
+		g.box(t,label,Vector3(.234,.131,.015),"f0d49a",0,Vector3(0,0,.08))
+		for q in 2:g.box(t,label+Vector3(.01,q*.04-.021,.011),Vector3(.07+.046*q,.012,.008),INK_DARK)
+
+const INK_DARK="3d3526"
+func _stall_lamp(t:Transform3D,i:int):
+	var side:float=1. if i%2 else -1.
+	var a:=t.translated_local(Vector3(1.321*side,1.81,.861))
+	g.beam(a,Vector3(0,.16,0),Vector3(0,.734,0),.021,IRON,7)
+	g.pole(a,Vector3(0,.134,0),.30,.103,IRON,7,3)
+	g.pole(a,Vector3(0,-.142,0),.239,.042,BRASS,7)
+	g.ball(a,Vector3.ZERO,Vector3(.221,.32,.221),"ffbb67",9)
+	for d in [-1,1]:
+		g.beam(a,Vector3(.103*d,-.142,.03),Vector3(.103*d,.12,.03),.016,IRON,7)
+	town.light(a*Vector3(0,-.121,.136),1.89,5.25)
+	var brace:=t.translated_local(Vector3(-1.484*side,1.071,.208))
+	g.pole(brace,Vector3(0,.299,0),.043,.613,BRASS,7)
+	g.pole(brace,Vector3.ZERO,.179,.1,IRON,7)
+	g.beam(brace,Vector3(-.343,.57,0),Vector3(.343,.614,0),.033,BRASS,7)
+	for k in [-1,1]:
+		g.pole(brace,Vector3(k*.304,.324+k*.022,0),.237,.04,"ab7e44",7)
+		for z in [-1,1]:g.beam(brace,Vector3(k*.304,.592+k*.022,0),Vector3(k*.304,.331+k*.022,z*.103),.009,BRASS)

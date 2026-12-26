@@ -77,6 +77,7 @@ func guide(canvas)->void:
 		canvas.aim=g.Plan.STOPS[r.place]
 		canvas.next_key=r.place
 	elif r.get("door","") in g.wards.points:canvas.aim=g.wards.points[r.door]
+	if r.get("action","")=="voice" and u.sv.goal(r.id).is_finite():canvas.aim=u.sv.goal(r.id)
 	u.label("此刻身处    /    "+g.wards.neighbourhood(g),414,148,498,54,19,u.SEA)
 	u.btn("I    "+g.wards.text(g,"common.street"),945,158,221,g.wards.directory.bind(g),false,44,17)
 	u.label("任务地点    ·    %d / %d"%[maxi(0,all.find(r)+1),all.size()],947,252,207,36,17,u.SEA)
@@ -95,7 +96,8 @@ func guide(canvas)->void:
 		link.tooltip_text=p.line
 	if not pins:u.label("还不知道去哪儿。先看手记里的来路。",947,364,338,81,19,u.GREY)
 	u.btn("再看其他地点" if pins.size()>4 else "查看这件事",947,586,165,flip_pins if pins.size()>4 else f.jump.bind(r.get("id","")),false,42,16).disabled=not r
-	if r.get("door",""):u.btn("查看门牌",1123,586,165,g.wards.directory.bind(g,r.door),true,42,16)
+	if r.get("action","")=="voice":u.btn("Z   调查现场",1123,586,165,u.sv.enter.bind(r.id),true,42,16)
+	elif r.get("door",""):u.btn("查看门牌",1123,586,165,g.wards.directory.bind(g,r.door),true,42,16)
 	else:u.btn("T   查相关人",1123,586,165,for_task.bind(r.get("id","")),false,42,16).disabled=not r.get("people",[])
 	u.label("斜纹是禁区。先去分拣窗登记。点地名看用时，岗位不保证人在场。" if canvas.restricted.has_area() else "点地名看用时。岗位、旧讯和转述都不能保证人在场。",948,642,344,78,17,u.GREY)
 	u.btn("T   俯瞰灰港",947,729,166,g.open.bind("overlook"),false,44,17)

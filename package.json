@@ -1,6 +1,6 @@
 {
-  "name": "greyhaven-first-watch",
-  "version": "0.13.0",
+  "name": "greyhaven-second-voice",
+  "version": "0.14.0",
   "private": true,
   "license": "SEE LICENSE IN LICENSE.md",
   "type": "module",
@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "node world/launch.mjs --watch09 --margin-4",
+    "cast": "node tools/build-wardrobe.mjs",
     "shift": "node world/launch.mjs --watch09 --margin-4 --council-B",
     "month": "node world/launch.mjs --watch09 --margin-4 --month",
     "council": "node experiments/long-town/replay.mjs && node experiments/long-town/audit.mjs",

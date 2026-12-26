@@ -34,7 +34,16 @@ void fragment(){
 		float seam=smoothstep(.001,.012,min(d.x,d.y));
 		vec3 base=k==1?vec3(.096,.104,.106):(k==2?vec3(.189,.168,.136):(k==3?vec3(.163,.132,.108):vec3(.287,.259,.197)));
 		c=base*(.67+value*.37+g*.27)*mix(.53+.47*seam,1.,smoothstep(8.,47.,length(VERTEX)));
-		rough=.58+value*.31;
+		float puddle=smoothstep(.51,.735,g+.12*grain(ground*1.4)-.1*value)*(1.-.72*smoothstep(8.,32.,length(VERTEX)));
+		float near=1.-smoothstep(11.,34.,length(VERTEX));
+		vec2 bevel=(1.-smoothstep(vec2(.0015),vec2(.023),d))*sign(f-.5);
+		vec2 tap=grain(p*27.)*vec2(.088,-.063)-vec2(.044,-.032);
+		vec2 xy=(bevel*.185+tap)*near*(1.-.58*puddle);
+		NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*vec3(xy.x,0.,xy.y));
+		c*=mix(vec3(.99,.99,1.),vec3(.58,.69,.75),puddle);
+		c*=.89+.23*grain(ground*7.);
+		rough=mix(.68+value*.19,.21+.16*value,puddle);
+		METALLIC=.044+.12*puddle;
 	}
 	ALBEDO=c;
 	ROUGHNESS=rough;
